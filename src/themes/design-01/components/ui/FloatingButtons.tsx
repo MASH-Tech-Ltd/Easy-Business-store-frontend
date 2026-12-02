@@ -1,22 +1,24 @@
-﻿import React from 'react';
-import { MessageCircle } from 'lucide-react';
+import React from 'react';
+import { FaWhatsapp, FaFacebookMessenger } from 'react-icons/fa';
 
 export default function FloatingButtons() {
   return (
-    <div className="fixed bottom-6 right-6 flex flex-col space-y-4 z-50">
-      <a 
-        href="#" 
-        className="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform hover:scale-10"
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 flex flex-col items-end gap-3 z-[9990]">
+      <a
+        href="#"
+        className="w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.38)] transition-transform hover:scale-105"
         title="WhatsApp"
+        aria-label="WhatsApp"
       >
-        <MessageCircle size={28} />
+        <FaWhatsapp className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
       </a>
-      <a 
-        href="#" 
-        className="w-14 h-14 bg-[#ff0000] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#e60000] transition-transform hover:scale-10"
+      <a
+        href="#"
+        className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-tr from-[#006AFF] via-[#0084FF] to-[#00B2FF] text-white rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(0,132,255,0.38)] transition-transform hover:scale-105"
         title="Messenger"
+        aria-label="Messenger"
       >
-        <MessageCircle size={28} />
+        <FaFacebookMessenger className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
       </a>
     </div>
   );

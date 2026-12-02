@@ -20,6 +20,7 @@
     "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "react-icons": "^5.7.0",
     "react-leaflet": "^5.0.0",
     "react-toastify": "^11.1.0",
     "recharts": "^3.10.1",
@@ -46,6 +47,7 @@
     "minimatch": "^11.0.3",
     "follow-redirects": "^1.16.2",
     "source-map-js": "^1.2.2",
-    "re2js": "^2.9.1"
+    "re2js": "^2.9.1",
+    "ws": "^8.23.0"
   }
 }
