@@ -35,7 +35,7 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
             )}
             <h1
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-              className="store-title-font text-xl font-bold tracking-tight text-gray-900 uppercase"
+              className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-tight text-gray-900 uppercase truncate max-w-[150px] sm:max-w-none"
             >
               {info?.name || tenantSlug}
             </h1>

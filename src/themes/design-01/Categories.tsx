@@ -42,7 +42,7 @@ export default async function Design01Categories({ tenantSlug }: { tenantSlug: s
       </div>
 
       <main className="max-w-[1400px] mx-auto px-6 py-12 flex-1 w-full">
-        <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-8">All Categories</h1>
+        <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight mb-5 sm:mb-8">All Categories</h1>
         
         {categories.length === 0 ? (
           <div className="text-center py-32 bg-white rounded-xl border border-gray-100 text-gray-500 font-medium">

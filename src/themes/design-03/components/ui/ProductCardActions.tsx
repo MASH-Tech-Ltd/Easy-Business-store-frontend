@@ -41,11 +41,11 @@ export default function ProductCardActions03({ product, theme }: { product: any;
   const buyNowColor = theme?.buttonColors?.buyNow || primaryColor;
 
   return (
-    <div className="flex flex-col gap-2 w-full bg-black/90 p-4 border border-white/20 backdrop-blur-md shadow-2xl">
+    <div className="flex flex-col gap-1.5 sm:gap-2 w-full bg-black/90 p-2 sm:p-4 border border-white/20 backdrop-blur-md shadow-2xl">
       <button
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
         disabled={isOutOfStock}
-        className={`w-full font-black py-2 px-2 border transition-all text-[10px] uppercase tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
+        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
         style={!isOutOfStock ? { backgroundColor: addToCartColor, borderColor: addToCartColor } : {}}
       >
         [ ADD TO DATABANK ]
@@ -53,7 +53,7 @@ export default function ProductCardActions03({ product, theme }: { product: any;
       <button
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
         disabled={isOutOfStock}
-        className={`w-full font-black py-2 px-2 border transition-all text-[10px] uppercase tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
+        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
         style={!isOutOfStock ? { backgroundColor: buyNowColor, borderColor: buyNowColor } : {}}
       >
         [ INITIATE PURCHASE ]

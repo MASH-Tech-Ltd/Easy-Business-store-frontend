@@ -52,7 +52,7 @@ export default async function Header03({ storeInfo }: { storeInfo?: any }) {
             )}
             <span
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-              className="store-title-font font-black text-xl tracking-tighter uppercase leading-none text-white group-hover:text-cyan-400 transition-colors"
+              className="store-title-font font-black text-sm sm:text-lg md:text-xl tracking-tighter uppercase leading-none text-white group-hover:text-cyan-400 transition-colors truncate max-w-[160px] sm:max-w-none"
             >
               {storeInfo?.name || 'Premium Store'}
             </span>

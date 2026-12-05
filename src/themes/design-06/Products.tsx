@@ -68,7 +68,7 @@ export default async function ProductsPage06({ searchParams }: any) {
       {/* Header Banner & Breadcrumbs */}
       <div className="bg-[#FAFAFA] border-b border-gray-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-12">
         <div className="max-w-[1400px] mx-auto text-center">
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-3">
+          <h1 className="font-heading text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-2 sm:mb-3">
             Shop All Collections
           </h1>
           <div className="flex items-center justify-center text-xs font-semibold text-gray-400 uppercase tracking-widest gap-2">

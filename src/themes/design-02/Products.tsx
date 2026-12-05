@@ -78,7 +78,7 @@ export default async function Design02ProductsPage({ searchParams }: any) {
           <span className="mx-3">/</span>
           <span className="text-gray-900 font-semibold">{t('allProducts') || 'All Products'}</span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-light tracking-tight text-gray-900">
+        <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-gray-900">
           {t('allProducts') || 'All Products'}
         </h1>
         <p className="mt-4 text-gray-500 font-light max-w-2xl mx-auto text-sm sm:text-base">

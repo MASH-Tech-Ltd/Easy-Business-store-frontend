@@ -5,7 +5,8 @@ import Link from "next/link";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCartClient03 from "./AddToCartClient";
 import { getTheme, getStoreInfo } from "@/core/api/store";
-import { getProductBySlug } from "@/core/api/product";
+import { getProductBySlug, getRelatedProducts } from "@/core/api/product";
+import ProductCard03 from "./components/ui/ProductCard";
 import Header03 from "./components/layout/Header";
 import Footer03 from "./components/layout/Footer";
 
@@ -42,26 +43,28 @@ export default async function Design03ProductPage({
     notFound();
   }
 
+  const relatedProducts = await getRelatedProducts(tenantSlug, product, 4);
+
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-cyan-500/30 flex flex-col">
       <Header03 storeInfo={storeInfo} />
 
-      <main className="lg:ml-64 flex flex-col min-h-screen border-l border-white/10 bg-[#050505]">
+      <main className="lg:ml-64 flex flex-col min-h-screen border-l border-white/10 bg-[#050505] overflow-x-hidden">
         {/* Breadcrumbs - Brutalist */}
-        <div className="w-full px-8 py-4 flex items-center text-xs font-mono uppercase tracking-widest text-gray-500 gap-3 border-b border-white/10 bg-black">
+        <div className="w-full px-4 sm:px-8 py-3 sm:py-4 flex items-center text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest text-gray-500 gap-2 sm:gap-3 border-b border-white/10 bg-black overflow-hidden">
           <Link
             prefetch={false}
             href="/"
-            className="hover:text-cyan-400 transition-colors"
+            className="hover:text-cyan-400 transition-colors shrink-0"
           >
             ROOT
           </Link>
-          <span className="text-white/20">/</span>
-          <span className="hover:text-cyan-400 transition-colors cursor-pointer">
+          <span className="text-white/20 shrink-0">/</span>
+          <span className="hover:text-cyan-400 transition-colors cursor-pointer shrink-0 max-w-[100px] sm:max-w-none truncate">
             {product.categoryId?.name || "CATALOG"}
           </span>
-          <span className="text-white/20">/</span>
-          <span className="text-white truncate">
+          <span className="text-white/20 shrink-0">/</span>
+          <span className="text-white truncate flex-1 min-w-0">
             ITEM_
             {product._id?.substring(0, 6) || product.id?.substring(0, 6) || "X"}
           </span>
@@ -69,7 +72,7 @@ export default async function Design03ProductPage({
 
         {/* Product Top Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-white/10 bg-black">
-          <div className="lg:order-1 relative bg-[#0a0a0a] border-b lg:border-b-0 lg:border-r border-white/10 p-8 md:p-16 flex items-center justify-center">
+          <div className="lg:order-1 min-w-0 relative bg-[#0a0a0a] border-b lg:border-b-0 lg:border-r border-white/10 p-4 sm:p-8 md:p-16 flex items-center justify-center">
             {/* Tech crosshairs */}
             <div className="absolute top-8 left-8 w-4 h-4 border-t-2 border-l-2 border-cyan-400/50" />
             <div className="absolute top-8 right-8 w-4 h-4 border-t-2 border-r-2 border-cyan-400/50" />
@@ -81,8 +84,8 @@ export default async function Design03ProductPage({
             </div>
           </div>
 
-          <div className="lg:order-2 flex flex-col bg-[#050505]">
-            <div className="p-8 md:p-12 border-b border-white/10">
+          <div className="lg:order-2 min-w-0 flex flex-col bg-[#050505]">
+            <div className="p-4 sm:p-8 md:p-12 border-b border-white/10">
               {/* Badges */}
               {(product.brand || product.isAuthentic || product.badgeText) && (
                 <div className="flex flex-wrap gap-2 mb-6 font-mono text-[10px] uppercase tracking-widest">
@@ -104,20 +107,20 @@ export default async function Design03ProductPage({
                 </div>
               )}
 
-              <h1 className="text-4xl lg:text-5xl font-black tracking-tighter leading-[1] uppercase mb-8">
+              <h1 className="text-xl sm:text-3xl lg:text-5xl font-black tracking-tighter leading-[1.05] uppercase mb-4 sm:mb-8 break-words">
                 {product.title}
               </h1>
 
               {/* Price */}
               <div className="flex items-end gap-4">
-                <span className="text-5xl font-black text-cyan-400 tracking-tighter">
+                <span className="text-2xl sm:text-3xl md:text-5xl font-black text-cyan-400 tracking-tighter">
                   {theme?.currencySymbol || "৳"}{" "}
                   {product.discountedPrice ||
                     product.originalPrice ||
                     product.price}
                 </span>
                 {product.originalPrice > (product.discountedPrice || 0) && (
-                  <span className="text-xl text-gray-600 line-through font-mono mb-1">
+                  <span className="text-sm sm:text-lg md:text-xl text-gray-600 line-through font-mono mb-1">
                     {theme?.currencySymbol || "৳"} {product.originalPrice}
                   </span>
                 )}
@@ -184,7 +187,7 @@ export default async function Design03ProductPage({
         {product.specifications && product.specifications.length > 0 && (
           <div className="border-b border-white/10">
             <div className="p-8 md:p-12 border-b border-white/10 bg-[#050505]">
-              <h3 className="text-2xl font-black text-white uppercase tracking-tighter">
+              <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white uppercase tracking-tighter">
                 {t("specifications") || "SPECIFICATIONS"}
               </h3>
             </div>
@@ -279,6 +282,29 @@ export default async function Design03ProductPage({
               })}
             </div>
           </div>
+        )}
+
+        {/* Dynamic Related Products */}
+        {relatedProducts.length > 0 && (
+          <section className="w-full px-4 sm:px-8 py-12 sm:py-16 border-t border-white/10">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-tighter text-white">
+                {language === "bn" ? "আপনার আরও পছন্দ হতে পারে" : "You May Also Like"}
+              </h2>
+              <Link
+                prefetch={false}
+                href="/products"
+                className="text-xs font-mono uppercase tracking-widest text-cyan-400 hover:text-white transition-colors"
+              >
+                {language === "bn" ? "সব দেখুন" : "View All"} &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {relatedProducts.map((p: any) => (
+                <ProductCard03 key={p._id || p.id} product={p} theme={theme} />
+              ))}
+            </div>
+          </section>
         )}
 
         <Footer03 storeInfo={storeInfo} theme={theme} />

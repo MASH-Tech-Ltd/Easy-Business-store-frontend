@@ -173,20 +173,20 @@ export default function Design02ProductCard({
             )}
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 p-2 bg-white/40 backdrop-blur-md border-t border-white/20 flex flex-col justify-end transition-all duration-300 translate-y-0 opacity-100 lg:translate-y-full lg:opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 bg-white/40 backdrop-blur-md border-t border-white/20 flex flex-col justify-end transition-all duration-300 translate-y-0 opacity-100 lg:translate-y-full lg:opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
           <ProductCardActions product={product} theme={theme} />
         </div>
       </div>
-      <h4 className="text-lg font-medium text-gray-900 group-hover:underline truncate">
+      <h4 className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-900 group-hover:underline truncate">
         {product.title || product.name}
       </h4>
-      <div className="mt-2 flex items-center gap-3">
-        <span className="font-semibold text-gray-900">
+      <div className="mt-1 sm:mt-2 flex items-center gap-2 sm:gap-3">
+        <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">
           {theme?.currencySymbol || "৳"}{" "}
           {product.discountedPrice || product.originalPrice || product.price}
         </span>
         {product.originalPrice > (product.discountedPrice || 0) && (
-          <span className="text-sm text-gray-400 line-through">
+          <span className="text-[11px] sm:text-xs md:text-sm text-gray-400 line-through">
             {theme?.currencySymbol || "৳"} {product.originalPrice}
           </span>
         )}

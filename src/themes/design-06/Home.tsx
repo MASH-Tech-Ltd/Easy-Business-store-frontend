@@ -56,7 +56,7 @@ export default async function Design06Home({
           <section className="px-4 sm:px-6 lg:px-12 py-10 lg:py-16 max-w-[1400px] mx-auto w-full">
             {/* Category Header */}
             <div className="flex items-center justify-between mb-6 sm:mb-8">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900">
+              <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900">
                 {isBn ? 'ক্যাটাগরি সমূহ' : 'Category Section'}
               </h2>
               <Link
@@ -116,7 +116,7 @@ export default async function Design06Home({
         <section className="px-4 sm:px-6 lg:px-12 py-10 lg:py-16 max-w-[1400px] mx-auto w-full">
           {/* Centered Section Header */}
           <div className="text-center mb-8 sm:mb-12">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
+            <h2 className="font-heading text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
               {isBn ? 'বিশেষ পণ্যসমূহ' : 'Featured Product'}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1.5">
@@ -152,7 +152,7 @@ export default async function Design06Home({
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-amber-600 block mb-0.5 sm:mb-1">
                   {isBn ? 'গ্রাহকদের পছন্দ' : 'Customer Favorites'}
                 </span>
-                <h3 className="font-heading text-xl sm:text-3xl font-bold tracking-tight text-gray-900">
+                <h3 className="font-heading text-base sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900">
                   {isBn ? 'সেরা বিক্রিত কালেকশন' : 'Best Selling Collection'}
                 </h3>
               </div>
@@ -187,7 +187,7 @@ export default async function Design06Home({
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-gray-400 block mb-0.5 sm:mb-1">
                   {isBn ? 'নতুন আগমন' : 'Just In'}
                 </span>
-                <h3 className="font-heading text-xl sm:text-3xl font-bold tracking-tight text-gray-900">
+                <h3 className="font-heading text-base sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900">
                   {isBn ? 'লেটেস্ট কালেকশন' : 'Latest Arrivals'}
                 </h3>
               </div>

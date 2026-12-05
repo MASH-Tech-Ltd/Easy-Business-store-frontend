@@ -144,7 +144,7 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
       {/* Details */}
       <div className="flex flex-col flex-1 p-4">
         <Link onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="cursor-default">
-          <h4 className="text-sm font-semibold text-gray-900 line-clamp-2 mb-2 min-h-[40px] hover:text-gray-600 transition-colors">
+          <h4 className="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 mb-1.5 sm:mb-2 min-h-[34px] sm:min-h-[40px] hover:text-gray-600 transition-colors">
             {product.title || product.name}
           </h4>
         </Link>

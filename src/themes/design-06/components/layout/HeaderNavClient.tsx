@@ -100,7 +100,7 @@ export default function HeaderNavClient06({
 
           <span
             style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-            className="store-title-font text-base sm:text-xl font-bold tracking-wider text-gray-900 uppercase group-hover:text-black transition-colors whitespace-nowrap"
+            className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-wider text-gray-900 uppercase group-hover:text-black transition-colors whitespace-nowrap truncate max-w-[140px] sm:max-w-none"
           >
             {brandName}
           </span>

@@ -167,20 +167,20 @@ export default function AddToCartClient({ product, theme }: { product: any, them
       )}
 
       {/* Quantity & Action Buttons */}
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full max-w-lg">
         <div 
-          className={`flex items-center border rounded overflow-hidden h-10 w-28 ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100' : ''}`}
+          className={`flex items-center border rounded-lg overflow-hidden h-9 sm:h-10 w-24 sm:w-28 shrink-0 ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100' : ''}`}
           style={{ borderColor: addToCartColor, color: addToCartColor }}
         >
           <button 
             onClick={isOutOfStock ? undefined : handleDecrease}
             disabled={isOutOfStock || quantity <= 1}
-            className="w-8 h-full flex items-center justify-center hover:bg-[#f9f5ff] transition-colors font-bold text-lg disabled:cursor-not-allowed"
+            className="w-7 sm:w-8 h-full flex items-center justify-center hover:bg-[#f9f5ff] transition-colors font-bold text-sm sm:text-lg disabled:cursor-not-allowed"
           >
             -
           </button>
           <div 
-            className="flex-1 text-center text-sm font-semibold text-gray-900 border-x py-2"
+            className="flex-1 text-center text-xs sm:text-sm font-semibold text-gray-900 border-x py-1.5 sm:py-2"
             style={{ borderColor: addToCartColor }}
           >
             {quantity}
@@ -188,7 +188,7 @@ export default function AddToCartClient({ product, theme }: { product: any, them
           <button 
             onClick={isOutOfStock ? undefined : handleIncrease}
             disabled={isOutOfStock || quantity >= currentStock}
-            className="w-8 h-full flex items-center justify-center hover:bg-[#f9f5ff] transition-colors font-bold text-lg disabled:cursor-not-allowed"
+            className="w-7 sm:w-8 h-full flex items-center justify-center hover:bg-[#f9f5ff] transition-colors font-bold text-sm sm:text-lg disabled:cursor-not-allowed"
           >
             +
           </button>
@@ -196,7 +196,7 @@ export default function AddToCartClient({ product, theme }: { product: any, them
         <button 
           onClick={isOutOfStock ? undefined : handleAddToCart}
           disabled={isOutOfStock}
-          className={`text-white font-bold py-2.5 px-8 rounded text-sm shadow-md transition-all ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-500' : 'hover:shadow-lg hover:opacity-90 cursor-pointer'}`}
+          className={`flex-1 min-w-[100px] max-w-[155px] sm:max-w-[180px] text-white font-bold h-9 sm:h-10 px-3 sm:px-6 rounded-lg text-xs sm:text-sm shadow-sm transition-all whitespace-nowrap text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-500' : 'hover:shadow-md hover:opacity-90 cursor-pointer'}`}
           style={!isOutOfStock ? { backgroundColor: addToCartColor } : { backgroundColor: '#6b7280' }}
         >
           {isOutOfStock ? 'Out of Stock' : t('addToCart')}
@@ -204,7 +204,7 @@ export default function AddToCartClient({ product, theme }: { product: any, them
         <button 
           onClick={isOutOfStock ? undefined : handleBuyNow}
           disabled={isOutOfStock}
-          className={`text-white font-bold py-2.5 px-8 rounded text-sm shadow-md transition-all ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-500' : 'hover:shadow-lg hover:opacity-90 cursor-pointer'}`}
+          className={`flex-1 min-w-[100px] max-w-[155px] sm:max-w-[180px] text-white font-bold h-9 sm:h-10 px-3 sm:px-6 rounded-lg text-xs sm:text-sm shadow-sm transition-all whitespace-nowrap text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-500' : 'hover:shadow-md hover:opacity-90 cursor-pointer'}`}
           style={!isOutOfStock ? { backgroundColor: buyNowColor } : { backgroundColor: '#6b7280' }}
         >
           {isOutOfStock ? 'Out of Stock' : t('buyNow')}

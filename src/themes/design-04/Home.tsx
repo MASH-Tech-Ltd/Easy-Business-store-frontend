@@ -48,7 +48,7 @@ export default async function Design04Home({ tenantSlug }: { tenantSlug: string 
       {displayCategories.length > 0 && (
         <section className="max-w-[1400px] mx-auto px-6 py-8 lg:py-14 w-full">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-black text-gray-900 tracking-tight">{t('categories') || 'Categories'}</h2>
+            <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">{t('categories') || 'Categories'}</h2>
             <Link prefetch={false} href="/categories" className="text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors">View all →</Link>
           </div>
           {/* Masonry-style grid matching screenshot layout */}
@@ -87,7 +87,7 @@ export default async function Design04Home({ tenantSlug }: { tenantSlug: string 
         <section className="bg-gray-50 py-8 sm:py-14">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="text-center mb-6 sm:mb-10">
-              <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight mb-1 sm:mb-2">Best Sellers</h2>
+              <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight mb-1 sm:mb-2">Best Sellers</h2>
               <p className="text-gray-400 text-xs sm:text-sm">Our most popular products this season</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5">
@@ -103,7 +103,7 @@ export default async function Design04Home({ tenantSlug }: { tenantSlug: string 
       {displayNewArrivals.length > 0 && (
         <section className="max-w-[1400px] mx-auto px-6 py-8 sm:py-14 w-full">
           <div className="flex items-center justify-between mb-6 sm:mb-8">
-            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">New Arrivals</h2>
+            <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">New Arrivals</h2>
             <Link prefetch={false} href="/categories" className="text-xs sm:text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors">View all →</Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5">
@@ -119,7 +119,7 @@ export default async function Design04Home({ tenantSlug }: { tenantSlug: string 
         <section className="bg-gray-50 py-14">
           <div className="max-w-[1400px] mx-auto px-6 w-full">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-black text-gray-900 tracking-tight">Discover More Products</h2>
+              <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">Discover More Products</h2>
               <Link prefetch={false} href="/products" className="text-sm font-semibold text-gray-500 hover:text-gray-900 transition-colors">View all →</Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">

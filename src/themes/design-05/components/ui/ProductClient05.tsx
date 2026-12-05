@@ -6,6 +6,7 @@ import { ShoppingCart, Star, Check } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useRouter } from "next/navigation";
 import { getTranslation } from "@/utils/translations";
+import ProductCard05 from "./ProductCard";
 import {
   getProductMainImageUrl,
   getOptimizedImageUrl,
@@ -19,9 +20,11 @@ import {
 export default function ProductClient05({
   product,
   theme,
+  relatedProducts = [],
 }: {
   product: any;
   theme?: any;
+  relatedProducts?: any[];
 }) {
   const language = theme?.language || "en";
   const t = (key: any) => getTranslation(language || "en", key);
@@ -203,9 +206,9 @@ export default function ProductClient05({
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-6 lg:py-12 overflow-hidden">
+    <div className="w-full min-w-0 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-4 sm:py-6 lg:py-12 overflow-x-hidden">
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center text-[11px] sm:text-[13px] font-semibold text-gray-400 uppercase tracking-widest gap-2 mb-6 lg:mb-10 w-full overflow-hidden">
+      <div className="flex items-center flex-nowrap text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider sm:tracking-widest gap-1.5 sm:gap-2 mb-4 sm:mb-6 lg:mb-10 w-full min-w-0 overflow-hidden">
         <Link
           prefetch={false}
           href="/"
@@ -222,15 +225,15 @@ export default function ProductClient05({
           {t("allProducts") || "Products"}
         </Link>
         <span className="text-gray-300 shrink-0">/</span>
-        <span className="text-black truncate min-w-0">
+        <span className="text-black truncate flex-1 min-w-0">
           {product.title || product.name}
         </span>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+      <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 lg:gap-24 w-full min-w-0">
         {/* Images */}
-        <div className="lg:w-1/2 flex flex-col gap-6">
-          <div className="aspect-[4/4] bg-[#F8F9FA] rounded-[2rem] p-6 sm:p-10 flex items-center justify-center overflow-hidden border border-gray-100 group cursor-zoom-in relative">
+        <div className="w-full lg:w-1/2 min-w-0 flex flex-col gap-4 sm:gap-6">
+          <div className="aspect-[4/4] bg-[#F8F9FA] rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 lg:p-10 flex items-center justify-center overflow-hidden border border-gray-100 group cursor-zoom-in relative">
             {activeImage ? (
               <div className="w-full h-full rounded-2xl overflow-hidden relative mix-blend-multiply">
                 {/* Previously loaded Product Card (300px) / Thumbnail image shown immediately as placeholder */}
@@ -305,22 +308,22 @@ export default function ProductClient05({
         </div>
 
         {/* Details */}
-        <div className="lg:w-1/2 flex flex-col justify-center">
-          <div className="mb-8 border-b border-gray-100 pb-8">
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">
+        <div className="w-full lg:w-1/2 min-w-0 flex flex-col justify-center">
+          <div className="mb-6 sm:mb-8 border-b border-gray-100 pb-6 sm:pb-8">
+            <div className="text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">
               {product.brand || "Minimal"}
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight leading-[1.1] mb-6">
+            <h1 className="text-xl sm:text-3xl lg:text-5xl font-bold text-gray-900 tracking-tight leading-[1.15] mb-3 sm:mb-6 break-words">
               {product.title || product.name}
             </h1>
 
-            <div className="flex items-center gap-6 mb-6">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6 mb-4 sm:mb-6">
               <div className="flex items-center gap-3">
-                <span className="text-3xl font-semibold text-gray-900">
+                <span className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900">
                   {theme?.currencySymbol || "৳"} {price.toLocaleString()}
                 </span>
                 {hasDiscount && (
-                  <span className="text-xl text-gray-400 line-through">
+                  <span className="text-sm sm:text-lg md:text-xl text-gray-400 line-through">
                     {theme?.currencySymbol || "৳"}{" "}
                     {product.originalPrice.toLocaleString()}
                   </span>
@@ -338,7 +341,7 @@ export default function ProductClient05({
               )}
             </div>
 
-            <p className="text-gray-500 text-lg leading-relaxed whitespace-pre-line break-words">
+            <p className="text-gray-500 text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed whitespace-pre-line break-words">
               {product.shortDescription ||
                 product.description ||
                 "Premium quality product designed for the modern lifestyle."}
@@ -553,7 +556,7 @@ export default function ProductClient05({
       {/* Specifications */}
       {product.specifications && product.specifications.length > 0 && (
         <div className="mt-24 pt-16 border-t border-gray-100">
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-12 tracking-tight text-center">
+          <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-6 sm:mb-12 tracking-tight text-center">
             {t("specifications") || "Specifications"}
           </h2>
           <div className="max-w-4xl mx-auto space-y-12">
@@ -586,7 +589,7 @@ export default function ProductClient05({
       {/* External Videos Section */}
       {product.videos && product.videos.length > 0 && (
         <div className="mt-24 pt-16 border-t border-gray-100">
-          <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-12 tracking-tight text-center">
+          <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-6 sm:mb-12 tracking-tight text-center">
             {t("productVideos") || "Product Videos"}
           </h2>
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -622,6 +625,29 @@ export default function ProductClient05({
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Dynamic Related Products */}
+      {relatedProducts.length > 0 && (
+        <div className="mt-16 pt-12 border-t border-gray-100">
+          <div className="flex items-center justify-between mb-6 sm:mb-8">
+            <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold text-gray-900 tracking-tight">
+              {language === "bn" ? "আপনার আরও পছন্দ হতে পারে" : "You May Also Like"}
+            </h2>
+            <Link
+              prefetch={false}
+              href="/products"
+              className="text-xs sm:text-sm font-semibold text-gray-700 hover:text-black border-b border-black pb-0.5"
+            >
+              {language === "bn" ? "সব দেখুন" : "View All"}
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {relatedProducts.map((p: any) => (
+              <ProductCard05 key={p._id || p.id} product={p} theme={theme} />
+            ))}
           </div>
         </div>
       )}

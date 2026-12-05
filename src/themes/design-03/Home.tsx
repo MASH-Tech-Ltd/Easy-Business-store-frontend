@@ -56,7 +56,7 @@ export default async function Design03Home({ tenantSlug }: { tenantSlug: string 
             <div className="p-8 md:p-12 md:col-span-3 border-b border-white/10 flex justify-between items-end">
               <div>
                 <h3 className="text-sm text-cyan-400 font-mono mb-2 uppercase tracking-widest">Database</h3>
-                <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">{t('categories') || 'Categories'}</h2>
+                <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter">{t('categories') || 'Categories'}</h2>
               </div>
               <Link prefetch={false} href="/categories" className="text-xs font-bold uppercase tracking-widest hover:text-cyan-400 transition-colors hidden md:block">
                 View Directory [ALL]
@@ -81,7 +81,7 @@ export default async function Design03Home({ tenantSlug }: { tenantSlug: string 
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                 <div className="absolute inset-0 p-6 flex flex-col justify-end">
                   <div className="text-[10px] text-cyan-400 font-mono mb-1 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Sector {index + 1}</div>
-                  <h4 className="text-2xl font-black uppercase tracking-tighter text-white">{category.name}</h4>
+                  <h4 className="text-base sm:text-xl md:text-2xl font-black uppercase tracking-tighter text-white">{category.name}</h4>
                 </div>
               </Link>
             ))}
@@ -93,7 +93,7 @@ export default async function Design03Home({ tenantSlug }: { tenantSlug: string 
           <section className="border-b border-white/10 bg-black">
             <div className="p-8 md:p-12 border-b border-white/10">
               <h3 className="text-sm text-cyan-400 font-mono mb-2 uppercase tracking-widest">Top Tier</h3>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">Bestselling</h2>
+              <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter">Bestselling</h2>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-0">
               {bestsellers.map((product: any, index: number) => (

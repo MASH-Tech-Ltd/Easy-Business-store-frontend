@@ -110,7 +110,7 @@ export default async function Design02CategoryPage({ params, searchParams }: any
             {category?.name || 'Category'}
           </Link>
         </div>
-        <h1 className="text-4xl md:text-5xl font-light tracking-tight">{category?.name || 'Category'}</h1>
+        <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight">{category?.name || 'Category'}</h1>
         {category?.description && (
           <p className="mt-4 text-gray-500 font-light max-w-2xl mx-auto">{category.description}</p>
         )}

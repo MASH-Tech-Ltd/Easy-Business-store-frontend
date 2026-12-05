@@ -7,7 +7,8 @@ import { getTranslation, TranslationKeys } from "@/utils/translations";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { getStoreInfo, getTheme } from "@/core/api/store";
-import { getProductBySlug } from "@/core/api/product";
+import { getProductBySlug, getRelatedProducts } from "@/core/api/product";
+import Design02ProductCard from "./components/ui/ProductCard";
 
 export default async function Design02ProductPage({
   params,
@@ -42,37 +43,39 @@ export default async function Design02ProductPage({
     notFound();
   }
 
+  const relatedProducts = await getRelatedProducts(tenantSlug, product, 4);
+
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans flex flex-col">
       <Header storeInfo={storeInfo} />
 
-      <div className="max-w-7xl mx-auto w-full px-8 py-6 flex items-center text-xs text-gray-400 gap-3">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 py-3.5 sm:py-6 flex items-center text-[10px] sm:text-xs text-gray-400 gap-2 sm:gap-3 overflow-hidden">
         <Link
           prefetch={false}
           href="/"
-          className="hover:text-gray-900 transition-colors"
+          className="hover:text-gray-900 transition-colors shrink-0"
         >
           {t("home") || "Home"}
         </Link>
-        <span>/</span>
+        <span className="shrink-0">/</span>
         <Link
           prefetch={false}
           href={`/category/${product.categoryId?.slug || product.categoryId?._id}`}
-          className="hover:text-gray-900 transition-colors"
+          className="hover:text-gray-900 transition-colors shrink-0 max-w-[100px] sm:max-w-none truncate"
         >
           {product.categoryId?.name || "Category"}
         </Link>
-        <span>/</span>
-        <span className="text-gray-900">{product.title}</span>
+        <span className="shrink-0">/</span>
+        <span className="text-gray-900 truncate flex-1 min-w-0">{product.title}</span>
       </div>
 
-      <main className="max-w-7xl mx-auto px-8 py-8 flex-1 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 mb-8 lg:mb-24">
-          <div className="lg:col-span-7">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-8 flex-1 w-full min-w-0 overflow-x-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 mb-8 lg:mb-24">
+          <div className="lg:col-span-7 min-w-0">
             <ProductGallery images={product.images} image={product.image} title={product.title} />
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-center">
+          <div className="lg:col-span-5 min-w-0 flex flex-col justify-center">
             {/* Badges and Brand */}
             <div className="flex flex-wrap items-center gap-3 mb-4">
               {product.brand && (
@@ -105,11 +108,11 @@ export default async function Design02ProductPage({
                 </span>
               )}
             </div>
-            <h1 className="text-4xl font-light text-gray-900 mb-4 leading-tight">
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-gray-900 mb-3 sm:mb-4 leading-tight break-words">
               {product.title}
             </h1>
 
-            <div className="text-2xl font-medium text-gray-900 mb-8">
+            <div className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-5 sm:mb-8">
               {theme?.currencySymbol || "৳"}{" "}
               {product.discountPrice ||
                 product.discountedPrice ||
@@ -181,14 +184,14 @@ export default async function Design02ProductPage({
         <div className="max-w-4xl mx-auto mb-12 sm:mb-24 mt-8 sm:mt-16 border-t border-gray-100 pt-8 sm:pt-16">
           <div className="space-y-8 sm:space-y-16">
             {product.shortDescription && (
-              <div className="text-gray-600 font-light leading-relaxed text-lg text-center max-w-3xl mx-auto italic whitespace-pre-line break-words">
+              <div className="text-gray-600 font-light leading-relaxed text-xs sm:text-sm md:text-base lg:text-lg text-center max-w-3xl mx-auto italic whitespace-pre-line break-words">
                 "{product.shortDescription}"
               </div>
             )}
 
             {product.specifications && product.specifications.length > 0 && (
               <div>
-                <h3 className="text-xl font-medium text-gray-900 mb-6 border-b border-gray-100 pb-4">
+                <h3 className="text-base sm:text-lg md:text-xl font-medium text-gray-900 mb-4 sm:mb-6 border-b border-gray-100 pb-3 sm:pb-4">
                   {t("specifications") || "Specifications"}
                 </h3>
                 <div className="bg-gray-50 rounded-xl p-6 md:p-8">
@@ -243,7 +246,7 @@ export default async function Design02ProductPage({
             {/* External Videos Section */}
             {product.videos && product.videos.length > 0 && (
               <div>
-                <h3 className="text-xl font-medium text-gray-900 mb-6 border-b border-gray-100 pb-4">
+                <h3 className="text-base sm:text-lg md:text-xl font-medium text-gray-900 mb-4 sm:mb-6 border-b border-gray-100 pb-3 sm:pb-4">
                   {t("productVideos")}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -284,6 +287,29 @@ export default async function Design02ProductPage({
             )}
           </div>
         </div>
+
+        {/* Dynamic Related Products */}
+        {relatedProducts.length > 0 && (
+          <section className="mt-16 pt-12 border-t border-gray-100">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-light tracking-tight text-gray-900">
+                {language === "bn" ? "আপনার আরও পছন্দ হতে পারে" : "You May Also Like"}
+              </h2>
+              <Link
+                prefetch={false}
+                href="/products"
+                className="text-xs sm:text-sm font-medium text-gray-500 hover:text-gray-900"
+              >
+                {language === "bn" ? "সব দেখুন" : "View All"} &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+              {relatedProducts.map((p: any) => (
+                <Design02ProductCard key={p._id || p.id} product={p} theme={theme} />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer storeInfo={storeInfo} theme={theme} />

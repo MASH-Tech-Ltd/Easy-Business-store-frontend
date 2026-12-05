@@ -306,7 +306,7 @@ export default function ProductClient06({
   return (
     <div ref={trackRef} className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-12 w-full">
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 text-xs font-medium text-gray-400 mb-8 overflow-hidden text-ellipsis whitespace-nowrap">
+      <nav className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-medium text-gray-400 mb-4 sm:mb-8 overflow-hidden whitespace-nowrap w-full min-w-0">
         <Link href="/" className="hover:text-black transition-colors shrink-0">
           {t('home') || 'হোম'}
         </Link>
@@ -319,14 +319,14 @@ export default function ProductClient06({
             <span className="shrink-0">/</span>
             <Link
               href={`/category/${encodeURIComponent(categorySlug)}`}
-              className="hover:text-black transition-colors shrink-0"
+              className="hover:text-black transition-colors shrink-0 max-w-[90px] sm:max-w-none truncate"
             >
               {categoryName}
             </Link>
           </>
         )}
         <span className="shrink-0">/</span>
-        <span className="text-gray-900 truncate">{product?.title || product?.name}</span>
+        <span className="text-gray-900 truncate flex-1 min-w-0">{product?.title || product?.name}</span>
       </nav>
 
       {/* Main Product Layout */}
@@ -397,7 +397,7 @@ export default function ProductClient06({
             </span>
           )}
 
-          <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight mb-2">
+          <h1 className="font-heading text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight mb-2 break-words">
             {product?.title || product?.name}
           </h1>
 
@@ -434,7 +434,7 @@ export default function ProductClient06({
 
           {/* Price Block */}
           <div className="flex items-baseline gap-3 mb-6 pb-4 border-b border-gray-100 flex-wrap">
-            <span className="font-bold text-2xl sm:text-3xl text-gray-900">
+            <span className="font-bold text-lg sm:text-2xl md:text-3xl text-gray-900">
               {theme?.currencySymbol || '৳'}{' '}{basePrice.toLocaleString()}
             </span>
             {hasDiscount && (
@@ -733,7 +733,7 @@ export default function ProductClient06({
       {/* Dynamic Product Videos (if any) */}
       {rawVideoList.length > 0 && (
         <div className="mt-16 pt-12 border-t border-gray-100">
-          <h2 className="font-heading text-2xl font-bold text-gray-900 mb-8 text-center">
+          <h2 className="font-heading text-lg sm:text-2xl font-bold text-gray-900 mb-5 sm:mb-8 text-center">
             {t('productVideos') || (language === 'bn' ? 'পণ্যের ভিডিও' : 'Product Videos')}
           </h2>
           <div
@@ -771,7 +771,7 @@ export default function ProductClient06({
       {relatedProducts.length > 0 && (
         <div className="mt-20 pt-16 border-t border-gray-100">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+            <h2 className="font-heading text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900">
               {language === 'bn' ? 'আপনার আরও পছন্দ হতে পারে' : 'You May Also Like'}
             </h2>
             <Link

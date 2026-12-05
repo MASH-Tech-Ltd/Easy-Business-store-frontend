@@ -51,7 +51,7 @@ export default async function Design02Categories({ tenantSlug }: { tenantSlug: s
           <span className="mx-3">/</span>
           <span className="text-gray-900">Collections</span>
         </div>
-        <h1 className="text-4xl md:text-5xl font-light tracking-tight">Shop by Category</h1>
+        <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight">Shop by Category</h1>
         <p className="mt-4 text-gray-500 font-light max-w-2xl mx-auto">
           Explore our curated collections designed for modern living.
         </p>

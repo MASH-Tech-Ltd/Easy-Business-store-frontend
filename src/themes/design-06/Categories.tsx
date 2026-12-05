@@ -27,7 +27,7 @@ export default async function CategoriesPage06() {
 
       {/* Page Title & Breadcrumbs */}
       <div className="pt-8 sm:pt-12 pb-6 px-4 sm:px-6 lg:px-12 text-center max-w-[1400px] mx-auto w-full">
-        <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-3">
+        <h1 className="font-heading text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-2 sm:mb-3">
           All Collections
         </h1>
         <div className="flex items-center justify-center text-xs font-semibold text-gray-400 uppercase tracking-widest gap-2">

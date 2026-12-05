@@ -4,7 +4,7 @@ import ProductClient06 from './components/ui/ProductClient06';
 import Header06 from './components/layout/Header';
 import Footer06 from './components/layout/Footer';
 import { getStoreInfo, getTheme } from '@/core/api/store';
-import { getProductBySlug, getProducts } from '@/core/api/product';
+import { getProductBySlug, getRelatedProducts } from '@/core/api/product';
 
 export default async function ProductPage06({
   tenantSlug,
@@ -31,33 +31,7 @@ export default async function ProductPage06({
     notFound();
   }
 
-  // Fetch related products dynamically from the same category
-  let relatedProducts: any[] = [];
-  const categoryId =
-    product.categoryId?._id ||
-    product.categoryId ||
-    product.category?._id ||
-    product.category;
-
-  if (categoryId) {
-    try {
-      const res: any = await getProducts(tenantSlug, `categoryId=${categoryId}&limit=6`);
-      const list = Array.isArray(res) ? res : [];
-      relatedProducts = list
-        .filter((p: any) => (p._id || p.id) !== (product._id || product.id))
-        .slice(0, 5);
-    } catch {}
-  }
-
-  if (relatedProducts.length === 0) {
-    try {
-      const res: any = await getProducts(tenantSlug, `limit=6&sort=random`);
-      const list = Array.isArray(res) ? res : [];
-      relatedProducts = list
-        .filter((p: any) => (p._id || p.id) !== (product._id || product.id))
-        .slice(0, 5);
-    } catch {}
-  }
+  const relatedProducts = await getRelatedProducts(tenantSlug, product, 5);
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-gray-900">

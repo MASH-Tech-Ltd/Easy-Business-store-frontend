@@ -48,14 +48,14 @@ export default async function Design02Home({
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-12 lg:py-16 space-y-6 sm:space-y-10 lg:space-y-20">
         {/* Category List */}
         <section>
-          <div className="flex items-end justify-between mb-8">
-            <h3 className="text-2xl font-semibold tracking-tight">
+          <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6 lg:mb-8">
+            <h3 className="text-base sm:text-xl md:text-2xl font-semibold tracking-tight">
               Shop by Category
             </h3>
             <Link
               prefetch={false}
               href="/categories"
-              className="text-sm font-medium text-gray-500 hover:text-gray-900"
+              className="text-[11px] sm:text-xs md:text-sm font-medium text-gray-500 hover:text-gray-900 whitespace-nowrap"
             >
               View All Categories &rarr;
             </Link>
@@ -103,8 +103,8 @@ export default async function Design02Home({
         {/* Bestselling Products */}
         {bestsellers && bestsellers.length > 0 && (
           <section>
-            <div className="flex items-end justify-between mb-8 border-b border-gray-100 pb-4">
-              <h3 className="text-3xl font-light tracking-tight text-gray-900">
+            <div className="flex items-center justify-between mb-4 sm:mb-6 lg:mb-8 border-b border-gray-100 pb-3 sm:pb-4">
+              <h3 className="text-lg sm:text-2xl lg:text-3xl font-light tracking-tight text-gray-900">
                 Bestselling
               </h3>
             </div>
@@ -123,14 +123,14 @@ export default async function Design02Home({
 
         {/* Random / Featured Products */}
         <section>
-          <div className="flex items-end justify-between mb-8 border-b border-gray-100 pb-4">
-            <h3 className="text-3xl font-light tracking-tight text-gray-900">
+          <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6 lg:mb-8 border-b border-gray-100 pb-3 sm:pb-4">
+            <h3 className="text-lg sm:text-2xl lg:text-3xl font-light tracking-tight text-gray-900">
               Just For You
             </h3>
             <Link
               prefetch={false}
               href="/products"
-              className="text-sm font-medium text-gray-500 hover:text-gray-900"
+              className="text-[11px] sm:text-xs md:text-sm font-medium text-gray-500 hover:text-gray-900 whitespace-nowrap"
             >
               Shop All &rarr;
             </Link>
@@ -149,8 +149,8 @@ export default async function Design02Home({
 
       <section className="py-16 bg-white border-t border-gray-50">
         <div className="max-w-7xl mx-auto px-8">
-          <div className="flex items-end justify-between mb-8 pb-4">
-            <h3 className="text-3xl font-light tracking-tight text-gray-900">
+          <div className="flex items-center justify-between mb-4 sm:mb-6 lg:mb-8 pb-3 sm:pb-4">
+            <h3 className="text-lg sm:text-2xl lg:text-3xl font-light tracking-tight text-gray-900">
               Discover More
             </h3>
           </div>

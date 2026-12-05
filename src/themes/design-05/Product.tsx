@@ -6,7 +6,7 @@ import Header05 from './components/layout/Header';
 import Footer05 from './components/layout/Footer';
 import { getTranslation } from '@/utils/translations';
 import { getStoreInfo, getTheme } from "@/core/api/store";
-import { getProductBySlug } from "@/core/api/product";
+import { getProductBySlug, getRelatedProducts } from "@/core/api/product";
 
 export default async function ProductPage05({
   tenantSlug,
@@ -37,10 +37,12 @@ export default async function ProductPage05({
     notFound();
   }
 
+  const relatedProducts = await getRelatedProducts(tenantSlug, product, 4);
+
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans">
       <Header05 storeInfo={storeInfo} />
-      <ProductClient05 product={product} theme={theme} />
+      <ProductClient05 product={product} theme={theme} relatedProducts={relatedProducts} />
       <Footer05 storeInfo={storeInfo} theme={theme} />
     </div>
   );

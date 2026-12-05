@@ -232,17 +232,17 @@ export default function ProductCard({
           </div>
         </div>
       ) : (
-        <div className="p-5 flex flex-col flex-1">
-          <h4 className="text-[15px] font-semibold text-gray-900 leading-snug mb-3 group-hover:text-indigo-600 transition-colors line-clamp-2 min-h-[44px]">
+        <div className="p-3 sm:p-5 flex flex-col flex-1">
+          <h4 className="text-xs sm:text-sm md:text-[15px] font-semibold text-gray-900 leading-snug mb-1.5 sm:mb-3 group-hover:text-indigo-600 transition-colors line-clamp-2 min-h-[34px] sm:min-h-[44px]">
             {product.title}
           </h4>
 
-          <div className="flex items-center gap-2 mb-5">
-            <span className="font-black text-indigo-700 text-lg">
+          <div className="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-5">
+            <span className="font-black text-indigo-700 text-sm sm:text-base md:text-lg">
               {product.discountedPrice.toLocaleString()} {t("bdt")}
             </span>
             {product.originalPrice > product.discountedPrice && (
-              <span className="text-[13px] text-gray-400 line-through font-medium">
+              <span className="text-[11px] sm:text-[13px] text-gray-400 line-through font-medium">
                 {product.originalPrice.toLocaleString()}
               </span>
             )}
@@ -266,7 +266,7 @@ export default function ProductCard({
             <button
               onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
               disabled={isOutOfStock}
-              className={`flex-1 sm:w-full flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 rounded-lg transition-opacity shadow-sm font-semibold text-[11px] sm:text-sm ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
+              className={`flex-1 sm:w-full flex items-center justify-center gap-1 sm:gap-2 py-1.5 sm:py-2.5 rounded-lg transition-opacity shadow-sm font-semibold text-[10px] sm:text-xs md:text-sm ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
               title="Buy Now"
               style={!isOutOfStock ? {
                 backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#4f46e5'

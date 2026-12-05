@@ -88,7 +88,7 @@ export default async function Design01Home({
         <div className="bg-white border-b border-gray-100 shadow-sm relative z-20 -mt-4 sm:-mt-6 md:-mt-8 rounded-t-2xl sm:rounded-t-3xl mx-3 sm:mx-4 md:mx-6 lg:mx-auto max-w-[1400px] w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] md:w-[calc(100%-3rem)] lg:w-full">
           <div className="px-4 py-5 sm:px-6 sm:py-6 md:py-8">
             <div className="flex items-center justify-between mb-4 sm:mb-5 md:mb-6">
-              <h2 className="text-[clamp(1.125rem,3vw,1.5rem)] font-black text-gray-900 tracking-tight">
+              <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">
                 {t("topCategories")}
               </h2>
               <Link
@@ -139,7 +139,7 @@ export default async function Design01Home({
         <section>
           <div className="flex items-center justify-between mb-6 sm:mb-8 md:mb-10">
             <div>
-              <h2 className="text-[clamp(1.25rem,4vw,2rem)] font-extrabold text-gray-900 tracking-tight">
+              <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
                 {t("collections")}
               </h2>
               <p className="text-gray-500 mt-1 sm:mt-2 text-xs sm:text-sm md:text-base">

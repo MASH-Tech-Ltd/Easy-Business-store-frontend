@@ -83,3 +83,44 @@ export const getProductBySlug = cache(async (tenantSlug: string, productSlug: st
     return null;
   }
 });
+
+export const getRelatedProducts = cache(async (
+  tenantSlug: string,
+  product: any,
+  limit: number = 5
+): Promise<any[]> => {
+  if (!product) return [];
+  const currentId = String(product._id || product.id || '');
+  const categoryId =
+    product.categoryId?._id ||
+    product.categoryId ||
+    product.category?._id ||
+    product.category;
+
+  let related: any[] = [];
+  if (categoryId) {
+    try {
+      const res: any = await getProducts(tenantSlug, `categoryId=${categoryId}&limit=${limit + 1}`);
+      const list = Array.isArray(res) ? res : [];
+      related = list
+        .filter((p: any) => String(p._id || p.id || '') !== currentId)
+        .slice(0, limit);
+    } catch {
+      // ignore
+    }
+  }
+
+  if (related.length === 0) {
+    try {
+      const res: any = await getProducts(tenantSlug, `limit=${limit + 1}&sort=random`);
+      const list = Array.isArray(res) ? res : [];
+      related = list
+        .filter((p: any) => String(p._id || p.id || '') !== currentId)
+        .slice(0, limit);
+    } catch {
+      // ignore
+    }
+  }
+
+  return related;
+});

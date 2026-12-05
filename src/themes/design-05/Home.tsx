@@ -51,7 +51,7 @@ export default async function Design05Home({
           <section className="px-6 lg:px-12 py-8 max-w-[1400px] mx-auto">
             <div className="flex items-end justify-between mb-6">
               <div>
-                <h3 className="text-2xl font-bold tracking-tight mb-2">
+                <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-1 sm:mb-2">
                   Shop by Category
                 </h3>
                 <p className="text-gray-500">
@@ -120,7 +120,7 @@ export default async function Design05Home({
           <section className="px-6 lg:px-12 py-8 lg:py-20 max-w-[1400px] mx-auto">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <h3 className="text-2xl font-bold tracking-tight mb-2">
+                <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-1 sm:mb-2">
                   Most Wanted
                 </h3>
                 <p className="text-gray-500">Our highest rated products</p>
@@ -142,7 +142,7 @@ export default async function Design05Home({
               <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-6 block">
                 Newsletter
               </span>
-              <h3 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+              <h3 className="text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6">
                 Join the Minimalist Movement
               </h3>
               <p className="text-gray-400 text-lg mb-10">
@@ -171,7 +171,7 @@ export default async function Design05Home({
           <section className="px-6 lg:px-12 py-20 max-w-[1400px] mx-auto border-t border-gray-100/50">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <h3 className="text-2xl font-bold tracking-tight mb-2">
+                <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-1 sm:mb-2">
                   Latest Collection
                 </h3>
                 <p className="text-gray-500">Fresh arrivals this week</p>
@@ -196,7 +196,7 @@ export default async function Design05Home({
           <section className="px-6 lg:px-12 py-20 max-w-[1400px] mx-auto border-t border-gray-100/50 bg-gray-50/50">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <h3 className="text-2xl font-bold tracking-tight mb-2">
+                <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight mb-1 sm:mb-2">
                   Discover More Products
                 </h3>
                 <p className="text-gray-500">Explore items curated for you</p>

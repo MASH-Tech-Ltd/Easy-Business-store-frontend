@@ -266,7 +266,7 @@ export default function ProductCard06({
           </span>
         )}
 
-        <h3 className="font-heading text-sm sm:text-base font-semibold text-gray-900 group-hover:text-black line-clamp-1 transition-colors">
+        <h3 className="font-heading text-xs sm:text-sm md:text-base font-semibold text-gray-900 group-hover:text-black line-clamp-1 transition-colors">
           {product.title || product.name}
         </h3>
 

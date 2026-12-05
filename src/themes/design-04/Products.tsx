@@ -66,7 +66,7 @@ export default async function ProductsPage04({ searchParams }: any) {
 
       {/* Banner */}
       <div className="bg-white border-b border-gray-100 py-12 px-6 text-center">
-        <h1 className="text-4xl font-black text-gray-900 tracking-tight mb-4">{t('allProducts') || 'All Products'}</h1>
+        <h1 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight mb-3 sm:mb-4">{t('allProducts') || 'All Products'}</h1>
         <div className="flex items-center justify-center text-sm font-semibold text-gray-400 gap-2">
           <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
           <span>/</span>

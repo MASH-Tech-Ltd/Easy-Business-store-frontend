@@ -109,7 +109,7 @@ export default async function Design03ProductsPage({ searchParams }: any) {
           {/* Product Grid */}
           <section className="flex flex-col h-full bg-[#050505]">
             <div className="p-8 md:p-12 border-b border-white/10 bg-black">
-              <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase mb-4 text-cyan-400">
+              <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase mb-3 sm:mb-4 text-cyan-400">
                 ALL PRODUCTS
               </h2>
               <p className="text-gray-400 font-mono text-sm max-w-2xl">

@@ -8,7 +8,8 @@ import Header04 from "./components/layout/Header";
 import Footer04 from "./components/layout/Footer";
 import { getTranslation } from "@/utils/translations";
 import { getStoreInfo, getTheme } from "@/core/api/store";
-import { getProductBySlug } from "@/core/api/product";
+import { getProductBySlug, getRelatedProducts } from "@/core/api/product";
+import ProductCard04 from "./components/ui/ProductCard";
 
 export default async function ProductPage04({
   params,
@@ -42,40 +43,42 @@ export default async function ProductPage04({
     notFound();
   }
 
+  const relatedProducts = await getRelatedProducts(tenantSlug, product, 4);
+
   return (
     <div className="min-h-screen bg-gray-50 font-sans flex flex-col">
       <Header04 storeInfo={storeInfo} theme={theme} />
 
       {/* Breadcrumb */}
-      <div className="bg-white border-b border-gray-100 py-6 px-6">
-        <div className="max-w-[1400px] mx-auto flex items-center text-sm font-semibold text-gray-400 gap-2">
+      <div className="bg-white border-b border-gray-100 py-3 sm:py-5 px-4 sm:px-6 overflow-hidden">
+        <div className="max-w-[1400px] mx-auto flex items-center text-[10px] sm:text-xs md:text-sm font-semibold text-gray-400 gap-1.5 sm:gap-2 min-w-0">
           <Link
             prefetch={false}
             href="/"
-            className="hover:text-gray-900 transition-colors"
+            className="hover:text-gray-900 transition-colors shrink-0"
           >
             {t("home") || "Home"}
           </Link>
-          <span>/</span>
-          <span className="hover:text-gray-900 cursor-pointer">
+          <span className="shrink-0">/</span>
+          <span className="hover:text-gray-900 cursor-pointer shrink-0 max-w-[100px] sm:max-w-none truncate">
             {product.categoryId?.name || "Category"}
           </span>
-          <span>/</span>
-          <span className="text-gray-900 truncate">{product.title}</span>
+          <span className="shrink-0">/</span>
+          <span className="text-gray-900 truncate flex-1 min-w-0">{product.title}</span>
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto px-6 py-12 flex-1 w-full">
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 lg:p-12 mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 sm:py-12 flex-1 w-full min-w-0 overflow-x-hidden">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm p-4 sm:p-8 lg:p-12 mb-8 sm:mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 lg:gap-16">
             {/* Gallery */}
-            <div>
+            <div className="min-w-0">
               <ProductGallery images={product.images} image={product.image} title={product.title} />
             </div>
 
             {/* Details */}
             <div className="flex flex-col">
-              <h1 className="text-3xl font-black text-gray-900 leading-tight mb-4">
+              <h1 className="text-lg sm:text-2xl lg:text-3xl font-black text-gray-900 leading-tight mb-3 sm:mb-4 break-words">
                 {product.title}
               </h1>
 
@@ -94,7 +97,7 @@ export default async function ProductPage04({
               </div>
 
               <div className="flex items-end gap-4 mb-8">
-                <span className="text-4xl font-black text-gray-900 tracking-tight">
+                <span className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
                   {theme?.currencySymbol || "৳"}{" "}
                   {product.discountedPrice.toLocaleString()}
                 </span>
@@ -143,7 +146,7 @@ export default async function ProductPage04({
         <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 sm:p-10 lg:p-12 mb-12">
           <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
             <span className="w-2 h-7 rounded-full bg-emerald-500"></span>
-            <h2 className="text-2xl font-black text-gray-900">
+            <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900">
               {t("productDetails") || "Product Details"}
             </h2>
           </div>
@@ -157,7 +160,7 @@ export default async function ProductPage04({
 
           {product.specifications && product.specifications.length > 0 && (
             <div>
-              <h3 className="text-xl font-bold text-gray-900 mb-6">
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-4 sm:mb-6">
                 {t("specifications") || "Specifications"}
               </h3>
               <div className="border border-gray-100 rounded-2xl overflow-hidden divide-y divide-gray-100">
@@ -187,7 +190,7 @@ export default async function ProductPage04({
           {/* External Videos Section */}
           {product.videos && product.videos.length > 0 && (
             <div className="mt-12">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-4 sm:mb-6">
                 Product Videos
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -227,6 +230,29 @@ export default async function ProductPage04({
             </div>
           )}
         </div>
+
+        {/* Dynamic Related Products */}
+        {relatedProducts.length > 0 && (
+          <section className="max-w-[1400px] mx-auto mt-14 pt-12 border-t border-gray-200">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
+              <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">
+                {language === "bn" ? "আপনার আরও পছন্দ হতে পারে" : "You May Also Like"}
+              </h2>
+              <Link
+                prefetch={false}
+                href="/products"
+                className="text-xs sm:text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                {language === "bn" ? "সব দেখুন" : "View All"} &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {relatedProducts.map((p: any) => (
+                <ProductCard04 key={p._id || p.id} product={p} theme={theme} />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer04 storeInfo={storeInfo} theme={theme} />
