@@ -56,26 +56,26 @@ export default async function Design03Categories({ tenantSlug }: { tenantSlug: s
               DATABASE EMPTY
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 border-b border-white/10">
+            <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 border-b border-white/10">
               {categories.map((cat: any, index: number) => (
                 <Link prefetch={false}
                   href={`/category/${cat.slug || cat._id}`}
                   key={cat._id}
-                  className={`group relative h-64 border-b sm:border-r border-white/10 ${index % 4 === 3 ? 'xl:border-r-0' : ''} bg-[#0a0a0a] overflow-hidden`}
+                  className="group relative aspect-[4/5] sm:h-48 lg:h-56 border-b border-r border-white/10 bg-[#0a0a0a] overflow-hidden"
                 >
                   {cat.image?.secure_url ? (
-                    <img src={getCategoryCardImageUrl(cat.image?.secure_url)} alt={cat.name} className="w-full h-full object-cover mix-blend-luminosity opacity-40 group-hover:mix-blend-normal group-hover:opacity-80 transition-all duration-500 group-hover:scale-105" />
+                    <img src={getCategoryCardImageUrl(cat.image?.secure_url)} alt={cat.name} className="w-full h-full object-cover mix-blend-luminosity opacity-45 group-hover:mix-blend-normal group-hover:opacity-80 transition-all duration-500 group-hover:scale-105" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-[#111]">
-                       <span className="text-gray-600 font-mono text-xs uppercase">No Signal</span>
+                       <span className="text-gray-600 font-mono text-[10px] uppercase">No Signal</span>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                  <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                    <div className="text-[10px] text-cyan-400 font-mono mb-1 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Sector {index + 1}</div>
-                    <h3 className="text-2xl font-black uppercase tracking-tighter text-white">{cat.name}</h3>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
+                  <div className="absolute inset-0 p-2 sm:p-4 lg:p-5 flex flex-col justify-end">
+                    <div className="hidden sm:block text-[10px] text-cyan-400 font-mono mb-1 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Sector {index + 1}</div>
+                    <h3 className="text-xs sm:text-base lg:text-lg font-black uppercase tracking-tighter text-white leading-tight break-words">{cat.name}</h3>
                     {cat.description && (
-                      <p className="text-gray-500 font-mono text-[10px] mt-2 line-clamp-2 uppercase">
+                      <p className="hidden sm:line-clamp-1 text-gray-500 font-mono text-[10px] mt-1 uppercase">
                         {cat.description}
                       </p>
                     )}

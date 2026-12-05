@@ -42,7 +42,7 @@ export default async function Design04Categories({ tenantSlug }: { tenantSlug: s
     <div className="min-h-screen bg-gray-50 font-sans flex flex-col">
       <Header04 storeInfo={storeInfo} theme={theme} />
       
-      <div className="bg-white border-b border-gray-100 py-6 md:py-12 px-6 text-center">
+      <div className="bg-white border-b border-gray-100 py-4 md:py-12 px-4 sm:px-6 text-center">
         <h1 className="text-2xl md:text-4xl font-black text-gray-900 tracking-tight mb-2 md:mb-4">{t('categories') || 'Categories'}</h1>
         <div className="flex items-center justify-center text-xs md:text-sm font-semibold text-gray-400 gap-2">
           <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
@@ -51,29 +51,31 @@ export default async function Design04Categories({ tenantSlug }: { tenantSlug: s
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto px-6 py-8 md:py-16 flex-1 w-full">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-8 md:py-16 flex-1 w-full">
         {categories.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-100 text-gray-500 font-semibold shadow-sm">
             No categories found.
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 lg:gap-6">
             {categories.map((cat: any) => (
               <Link prefetch={false} 
                 href={`/category/${cat.slug || cat._id}`} 
                 key={cat._id} 
-                className="group flex flex-col items-center justify-center gap-2 md:gap-4 p-4 md:p-8 bg-white rounded-2xl md:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-gray-200 transition-all cursor-pointer"
+                className="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 md:gap-3 p-2.5 sm:p-4 lg:p-6 bg-white rounded-xl sm:rounded-2xl border border-gray-100 shadow-xs hover:shadow-lg hover:border-gray-200 transition-all cursor-pointer"
               >
-                <div className="w-16 h-16 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden mb-1 md:mb-2 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-300 shrink-0">
                   {cat.image?.secure_url ? (
                     <img src={getCategoryCardImageUrl(cat.image?.secure_url)} alt={cat.name} className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-[10px] md:text-xs text-gray-300">No Image</span>
+                    <span className="text-[10px] text-gray-300">No Image</span>
                   )}
                 </div>
-                <h3 className="text-sm md:text-lg font-bold text-gray-900 text-center tracking-wide group-hover:text-gray-600 transition-colors line-clamp-1">
+                <h3 className="text-[10px] sm:text-xs md:text-sm font-bold text-gray-900 text-center tracking-wide group-hover:text-gray-600 transition-colors leading-snug break-words w-full">
                   {cat.name}
                 </h3>
+
+                
               </Link>
             ))}
           </div>

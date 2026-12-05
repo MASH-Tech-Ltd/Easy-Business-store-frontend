@@ -352,20 +352,19 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                   </div>
                 ))}
               </div>
-              <div className="mb-6">
-                <CouponBox
-                  dark
-                  items={cartItems.map((item) => ({
-                    productId: String(item.productId || item.id || (item as any)._id),
-                    quantity: item.quantity,
-                  }))}
-                  customerPhone={phone}
-                  shippingCharge={deliveryCharge}
-                  appliedCoupon={appliedCoupon}
-                  onApply={(c) => setAppliedCoupon(c)}
-                  onRemove={() => setAppliedCoupon(null)}
-                />
-              </div>
+              <CouponBox
+                dark
+                wrapperClassName="mb-6"
+                items={cartItems.map((item) => ({
+                  productId: String(item.productId || item.id || (item as any)._id),
+                  quantity: item.quantity,
+                }))}
+                customerPhone={phone}
+                shippingCharge={deliveryCharge}
+                appliedCoupon={appliedCoupon}
+                onApply={(c) => setAppliedCoupon(c)}
+                onRemove={() => setAppliedCoupon(null)}
+              />
               <div className="space-y-4 mb-8 text-sm font-medium text-gray-300 border-t border-gray-800 pt-6">
                 <div className="flex justify-between"><span>{t('subtotal') || 'Subtotal'}</span><span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
                 {couponDiscount > 0 && (

@@ -568,19 +568,18 @@ export default function Design02CheckoutClient({ theme,
                 )}
               </div>
   
-              <div className="pt-4 border-t border-gray-200">
-                <CouponBox
-                  items={cartItems.map((item) => ({
-                    productId: String(item.productId || item.id || (item as any)._id),
-                    quantity: item.quantity,
-                  }))}
-                  customerPhone={phone}
-                  shippingCharge={deliveryCharge}
-                  appliedCoupon={appliedCoupon}
-                  onApply={(c) => setAppliedCoupon(c)}
-                  onRemove={() => setAppliedCoupon(null)}
-                />
-              </div>
+              <CouponBox
+                wrapperClassName="pt-4 border-t border-gray-200"
+                items={cartItems.map((item) => ({
+                  productId: String(item.productId || item.id || (item as any)._id),
+                  quantity: item.quantity,
+                }))}
+                customerPhone={phone}
+                shippingCharge={deliveryCharge}
+                appliedCoupon={appliedCoupon}
+                onApply={(c) => setAppliedCoupon(c)}
+                onRemove={() => setAppliedCoupon(null)}
+              />
 
               <div className="space-y-4 pt-6 border-t border-gray-200 text-sm">
                 <div className="flex justify-between text-gray-600">

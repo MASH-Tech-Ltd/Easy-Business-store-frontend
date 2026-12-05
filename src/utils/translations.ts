@@ -179,7 +179,7 @@ export const translations: Record<Language, Record<TranslationKeys, string>> = {
     clearFilters: 'Clear Filters',
     searchForProducts: 'Search for products...',
     searchProducts: 'Search products...',
-    shop: 'SHOP',
+    shop: 'Shop',
     helpAndInfo: 'HELP & INFO',
     trackOrder: 'Track Order',
     welcomeText: 'Welcome to our store, your trusted destination for quality daily essentials, lifestyle products, and authentic goods.',

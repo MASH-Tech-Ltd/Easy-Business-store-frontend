@@ -6,7 +6,7 @@ import GlobalSearch03 from '../ui/GlobalSearch';
 import { getTranslation } from '@/utils/translations';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import { getTheme, getStoreInfo } from '@/core/api/store';
-import { HiOutlineHome, HiOutlineShoppingBag, HiOutlineSquares2X2 } from 'react-icons/hi2';
+import { HiOutlineHome, HiOutlineBuildingStorefront, HiOutlineSquares2X2 } from 'react-icons/hi2';
 
 export default async function Header03({ storeInfo }: { storeInfo?: any }) {
   const headersList = await headers();
@@ -33,18 +33,18 @@ export default async function Header03({ storeInfo }: { storeInfo?: any }) {
               {storeInfo?.name || 'Store'}
             </span>
           </Link>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Link prefetch={false} href="/" aria-label="Home" title="Home" className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white hover:text-cyan-400 transition-all">
-              <HiOutlineHome className="w-4 h-4" />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link prefetch={false} href="/" aria-label="Home" title="Home" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label="Products" title="Products" className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white hover:text-cyan-400 transition-all">
-              <HiOutlineShoppingBag className="w-4 h-4" />
+            <Link prefetch={false} href="/products" aria-label="Products" title="Products" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label="Categories" title="Categories" className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white hover:text-cyan-400 transition-all">
-              <HiOutlineSquares2X2 className="w-4 h-4" />
+            <Link prefetch={false} href="/categories" aria-label="Categories" title="Categories" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white hover:text-cyan-400 transition-all">
-              <ShoppingCart className="w-4 h-4" />
+            <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <ShoppingCart className="w-5 h-5" />
             </Link>
           </div>
         </div>

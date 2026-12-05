@@ -39,14 +39,14 @@ export default async function CategoriesPage06() {
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex-1 w-full">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 py-4 sm:py-8 flex-1 w-full">
         {categories.length === 0 ? (
           <div className="py-24 text-center">
             <h3 className="font-heading text-xl font-semibold text-gray-900 mb-2">No categories found</h3>
             <p className="text-gray-500 text-sm">Check back later for newly curated collections.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 lg:gap-5">
             {categories.map((c: any) => {
               const img = c.image?.secure_url || c.image?.url || c.image;
               return (
@@ -73,7 +73,7 @@ export default async function CategoriesPage06() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
 
                   <div className="relative z-10 w-full flex justify-center">
-                    <span className="w-full bg-white/95 backdrop-blur-md text-gray-900 text-[10px] sm:text-sm font-semibold py-1 sm:py-2 px-1 sm:px-3.5 rounded-lg sm:rounded-xl shadow-md text-center border border-white/60 group-hover:bg-black group-hover:text-white transition-all duration-300 truncate block cursor-pointer">
+                    <span className="w-full bg-white/95 backdrop-blur-md text-gray-900 text-[10px] sm:text-sm font-semibold py-1 sm:py-2 px-1.5 sm:px-3.5 rounded-lg sm:rounded-xl shadow-md text-center border border-white/60 group-hover:bg-black group-hover:text-white transition-all duration-300 leading-snug break-words block cursor-pointer">
                       {c.name}
                     </span>
                   </div>

@@ -41,7 +41,7 @@ export default async function Design01Categories({ tenantSlug }: { tenantSlug: s
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto px-6 py-12 flex-1 w-full">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-8 lg:py-12 flex-1 w-full">
         <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight mb-5 sm:mb-8">All Categories</h1>
         
         {categories.length === 0 ? (
@@ -49,21 +49,21 @@ export default async function Design01Categories({ tenantSlug }: { tenantSlug: s
             No categories found.
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4 lg:gap-6">
             {categories.map((cat: any) => (
               <Link prefetch={false} 
                 href={`/category/${cat.slug || cat._id}`} 
                 key={cat._id} 
-                className="flex flex-col items-center justify-center gap-4 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-green-100 cursor-pointer group transition-all"
+                className="flex flex-col items-center justify-center gap-2 sm:gap-3 p-2.5 sm:p-4 lg:p-6 bg-white rounded-xl sm:rounded-2xl border border-gray-100 shadow-xs hover:shadow-md hover:border-green-100 cursor-pointer group transition-all"
               >
-                <div className="text-gray-600 group-hover:text-green-600 group-hover:-translate-y-2 transition-all duration-300 w-16 h-16 flex items-center justify-center bg-gray-50 rounded-full group-hover:bg-green-50 overflow-hidden">
+                <div className="text-gray-600 group-hover:text-green-600 group-hover:-translate-y-1 transition-all duration-300 w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex items-center justify-center bg-gray-50 rounded-full group-hover:bg-green-50 overflow-hidden shrink-0">
                   {cat.image?.secure_url ? (
                     <img src={getCategoryCardImageUrl(cat.image?.secure_url)} alt={cat.name} className="w-full h-full object-cover" />
                   ) : (
                     getCategoryIcon(cat.name)
                   )}
                 </div>
-                <span className="text-sm font-bold text-gray-900 text-center uppercase tracking-wide group-hover:text-green-600 transition-colors">
+                <span className="text-[10px] sm:text-xs lg:text-sm font-bold text-gray-900 text-center uppercase tracking-wide group-hover:text-green-600 transition-colors leading-snug break-words w-full">
                   {cat.name}
                 </span>
               </Link>

@@ -332,20 +332,19 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
         
         <div className="w-full lg:w-96 bg-black p-8 border-t lg:border-t-0 border-white/10 flex flex-col">
           <h3 className="text-xs font-mono text-white uppercase tracking-widest mb-6 border-b border-white/10 pb-4">Transaction Summary</h3>
-          <div className="mb-6">
-            <CouponBox
-              dark
-              items={cartItems.map((item) => ({
-                productId: String(item.productId || item.id || (item as any)._id),
-                quantity: item.quantity,
-              }))}
-              customerPhone={phone}
-              shippingCharge={deliveryCharge}
-              appliedCoupon={appliedCoupon}
-              onApply={(c) => setAppliedCoupon(c)}
-              onRemove={() => setAppliedCoupon(null)}
-            />
-          </div>
+          <CouponBox
+            dark
+            wrapperClassName="mb-6"
+            items={cartItems.map((item) => ({
+              productId: String(item.productId || item.id || (item as any)._id),
+              quantity: item.quantity,
+            }))}
+            customerPhone={phone}
+            shippingCharge={deliveryCharge}
+            appliedCoupon={appliedCoupon}
+            onApply={(c) => setAppliedCoupon(c)}
+            onRemove={() => setAppliedCoupon(null)}
+          />
           <div className="space-y-4 font-mono text-sm text-gray-400 mb-8 flex-1">
             <div className="flex justify-between uppercase">
               <span>{t('subtotal') || 'Subtotal'}</span>

@@ -636,19 +636,18 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
               </div>
 
               {/* Coupon Code */}
-              <div className="pt-4 border-t border-gray-100">
-                <CouponBox
-                  items={cartItems.map((item) => ({
-                    productId: String(item.productId || item.id || (item as any)._id),
-                    quantity: item.quantity,
-                  }))}
-                  customerPhone={phone}
-                  shippingCharge={deliveryCharge}
-                  appliedCoupon={appliedCoupon}
-                  onApply={(c) => setAppliedCoupon(c)}
-                  onRemove={() => setAppliedCoupon(null)}
-                />
-              </div>
+              <CouponBox
+                wrapperClassName="pt-4 border-t border-gray-100"
+                items={cartItems.map((item) => ({
+                  productId: String(item.productId || item.id || (item as any)._id),
+                  quantity: item.quantity,
+                }))}
+                customerPhone={phone}
+                shippingCharge={deliveryCharge}
+                appliedCoupon={appliedCoupon}
+                onApply={(c) => setAppliedCoupon(c)}
+                onRemove={() => setAppliedCoupon(null)}
+              />
 
               {/* Totals Summary */}
               <div className="space-y-3 pt-4 border-t border-gray-100">

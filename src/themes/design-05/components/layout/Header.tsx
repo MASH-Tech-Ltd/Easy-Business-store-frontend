@@ -7,7 +7,7 @@ import GlobalSearch05 from '../ui/GlobalSearch';
 import { getTranslation } from '@/utils/translations';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import { getTheme, getStoreInfo } from '@/core/api/store';
-import { HiOutlineHome, HiOutlineShoppingBag, HiOutlineSquares2X2 } from 'react-icons/hi2';
+import { HiOutlineHome, HiOutlineBuildingStorefront, HiOutlineSquares2X2 } from 'react-icons/hi2';
 
 export default async function Header05({ storeInfo }: { storeInfo?: any }) {
   const headersList = await headers();
@@ -43,15 +43,15 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}
-          <nav className="flex lg:hidden items-center gap-1.5 sm:gap-2 text-gray-700 shrink-0">
-            <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-black transition-all">
-              <HiOutlineHome className="w-4 h-4" />
+          <nav className="flex lg:hidden items-center gap-2 text-gray-800 shrink-0">
+            <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label={t('collections') || 'Collection'} title={t('collections') || 'Collection'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-black transition-all">
-              <HiOutlineShoppingBag className="w-4 h-4" />
+            <Link prefetch={false} href="/products" aria-label={t('collections') || 'Collection'} title={t('collections') || 'Collection'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-black transition-all">
-              <HiOutlineSquares2X2 className="w-4 h-4" />
+            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
             </Link>
           </nav>
 

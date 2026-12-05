@@ -28,12 +28,10 @@ const checkoutSchema = z.object({
   phone: z.string().regex(/^(?:\+88|88)?01[3-9]\d{8}$/, {
     message: 'Please enter a valid BD phone number (e.g. 01712345678)',
   }),
-  firstName: z
+  fullName: z
     .string()
-    .min(2, { message: 'First name must be at least 2 characters long' }),
-  lastName: z
-    .string()
-    .min(2, { message: 'Last name must be at least 2 characters long' }),
+    .trim()
+    .min(3, { message: 'Full name must be at least 3 characters long' }),
   address: z.string().min(5, { message: 'Please provide a detailed address' }),
   division: z.string().min(1, { message: 'Please select a division' }),
   district: z.string().min(1, { message: 'Please select a district' }),
@@ -69,8 +67,7 @@ export default function CheckoutClient06({
 
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [fullName, setFullName] = useState('');
   const [address, setAddress] = useState('');
   const [division, setDivision] = useState('Dhaka');
   const [district, setDistrict] = useState('');
@@ -83,8 +80,10 @@ export default function CheckoutClient06({
       if (saved) {
         if (saved.email) setEmail(saved.email);
         if (saved.phone) setPhone(saved.phone);
-        if (saved.firstName) setFirstName(saved.firstName);
-        if (saved.lastName) setLastName(saved.lastName);
+        const savedFullName =
+          saved.fullName ||
+          [saved.firstName, saved.lastName].filter(Boolean).join(' ').trim();
+        if (savedFullName) setFullName(savedFullName);
         if (saved.address) setAddress(saved.address);
         if (saved.division) setDivision(saved.division);
         if (saved.district) setDistrict(saved.district);
@@ -113,8 +112,8 @@ export default function CheckoutClient06({
 
   // Lead tracker
   useCheckoutLeadTracker({
-    firstName,
-    lastName,
+    firstName: fullName.trim().split(/\s+/)[0] || fullName,
+    lastName: fullName.trim().split(/\s+/).slice(1).join(' ') || undefined,
     email,
     phone,
     address,
@@ -151,8 +150,7 @@ export default function CheckoutClient06({
     const result = checkoutSchema.safeParse({
       email,
       phone,
-      firstName,
-      lastName,
+      fullName,
       address,
       division,
       district,
@@ -167,7 +165,7 @@ export default function CheckoutClient06({
     setIsProcessing(true);
     try {
       const payload = {
-        customerName: `${firstName} ${lastName}`.trim(),
+        customerName: fullName.trim(),
         customerPhone: phone,
         customerEmail: email || undefined,
         shippingAddress: `${address}, ${upazila}, ${district}, ${division}`,
@@ -204,8 +202,7 @@ export default function CheckoutClient06({
       saveCustomerInfo({
         email,
         phone,
-        firstName,
-        lastName,
+        fullName: fullName.trim(),
         address,
         division,
         district,
@@ -333,40 +330,21 @@ export default function CheckoutClient06({
                 1. Delivery Details
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
-                    First Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="e.g. Fatima"
-                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
-                  />
-                  {fieldErrors.firstName && (
-                    <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.firstName[0]}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
-                    Last Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    placeholder="e.g. Rahman"
-                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
-                  />
-                  {fieldErrors.lastName && (
-                    <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.lastName[0]}</p>
-                  )}
-                </div>
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="e.g. Fatima Rahman"
+                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
+                />
+                {fieldErrors.fullName && (
+                  <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.fullName[0]}</p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -537,19 +515,18 @@ export default function CheckoutClient06({
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-gray-200">
-                <CouponBox
-                  items={items.map((item) => ({
-                    productId: String(item.productId || item.id),
-                    quantity: item.quantity,
-                  }))}
-                  customerPhone={phone}
-                  shippingCharge={shippingEstimate}
-                  appliedCoupon={appliedCoupon}
-                  onApply={(c) => setAppliedCoupon(c)}
-                  onRemove={() => setAppliedCoupon(null)}
-                />
-              </div>
+              <CouponBox
+                wrapperClassName="pt-3 border-t border-gray-200"
+                items={items.map((item) => ({
+                  productId: String(item.productId || item.id),
+                  quantity: item.quantity,
+                }))}
+                customerPhone={phone}
+                shippingCharge={shippingEstimate}
+                appliedCoupon={appliedCoupon}
+                onApply={(c) => setAppliedCoupon(c)}
+                onRemove={() => setAppliedCoupon(null)}
+              />
 
               {/* Price Calculations */}
               <div className="space-y-2.5 pt-4 border-t border-gray-200 text-xs sm:text-sm text-gray-600">

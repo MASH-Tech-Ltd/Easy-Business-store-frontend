@@ -45,7 +45,7 @@ export default async function Design02Categories({ tenantSlug }: { tenantSlug: s
       <Header storeInfo={storeInfo} />
 
       {/* Breadcrumb & Title Area */}
-      <div className="max-w-7xl mx-auto px-8 py-12 text-center border-b border-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-8 lg:py-12 text-center border-b border-gray-50">
         <div className="text-xs font-medium text-gray-400 mb-6 uppercase tracking-widest">
           <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
           <span className="mx-3">/</span>
@@ -57,29 +57,29 @@ export default async function Design02Categories({ tenantSlug }: { tenantSlug: s
         </p>
       </div>
 
-      <main className="max-w-7xl mx-auto px-8 py-16 flex-1 w-full">
+      <main className="max-w-7xl mx-auto px-3 sm:px-8 py-4 sm:py-10 lg:py-16 flex-1 w-full">
         {categories.length === 0 ? (
           <div className="text-center py-24 text-gray-400 font-light text-lg">
             No categories found.
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 min-[400px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-4 lg:gap-6">
             {categories.map((cat: any) => (
               <Link prefetch={false} 
                 href={`/category/${cat.slug || cat._id}`} 
                 key={cat._id} 
-                className="group block text-center border border-transparent hover:border-gray-100 p-8 rounded-xl transition-all duration-300 hover:shadow-sm"
+                className="group block text-center border border-transparent hover:border-gray-100 p-2 sm:p-4 lg:p-6 rounded-xl transition-all duration-300 hover:shadow-sm"
               >
-                <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden bg-gray-50 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
+                <div className="w-14 h-14 sm:w-20 sm:h-20 lg:w-28 lg:h-28 mx-auto mb-2 sm:mb-4 rounded-full overflow-hidden bg-gray-50 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
                   {cat.image?.secure_url ? (
                     <img src={getCategoryCardImageUrl(cat.image?.secure_url)} alt={cat.name} className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-gray-400 font-light text-sm">No Image</span>
+                    <span className="text-gray-400 font-light text-[10px] sm:text-xs">No Image</span>
                   )}
                 </div>
-                <h3 className="text-lg font-medium text-gray-900 uppercase tracking-widest mb-2">{cat.name}</h3>
+                <h3 className="text-[11px] sm:text-sm lg:text-base font-medium text-gray-900 uppercase tracking-wider leading-snug break-words">{cat.name}</h3>
                 {cat.description && (
-                  <p className="text-sm text-gray-500 font-light line-clamp-2">{cat.description}</p>
+                  <p className="hidden sm:block text-xs text-gray-500 font-light line-clamp-1 mt-1">{cat.description}</p>
                 )}
               </Link>
             ))}

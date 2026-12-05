@@ -650,19 +650,18 @@ export default function CheckoutClient05({
               ))}
             </div>
 
-            <div className="mb-6">
-              <CouponBox
-                items={items.map((item) => ({
-                  productId: String(item.productId || item.id),
-                  quantity: item.quantity,
-                }))}
-                customerPhone={phone}
-                shippingCharge={shippingEstimate}
-                appliedCoupon={appliedCoupon}
-                onApply={(c) => setAppliedCoupon(c)}
-                onRemove={() => setAppliedCoupon(null)}
-              />
-            </div>
+            <CouponBox
+              wrapperClassName="mb-6"
+              items={items.map((item) => ({
+                productId: String(item.productId || item.id),
+                quantity: item.quantity,
+              }))}
+              customerPhone={phone}
+              shippingCharge={shippingEstimate}
+              appliedCoupon={appliedCoupon}
+              onApply={(c) => setAppliedCoupon(c)}
+              onRemove={() => setAppliedCoupon(null)}
+            />
 
             <div className="space-y-4 mb-8">
               <div className="flex justify-between text-sm">

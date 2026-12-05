@@ -18,6 +18,7 @@ interface CouponBoxProps {
   onApply: (coupon: AppliedCouponInfo) => void;
   onRemove: () => void;
   dark?: boolean;
+  wrapperClassName?: string;
 }
 
 export default function CouponBox({
@@ -28,10 +29,30 @@ export default function CouponBox({
   onApply,
   onRemove,
   dark = false,
+  wrapperClassName = '',
 }: CouponBoxProps) {
+  const [hasActiveCoupons, setHasActiveCoupons] = useState<boolean | null>(null);
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    const checkActive = async () => {
+      try {
+        const res = await fetch('/api/coupons/has-active', { cache: 'no-store' });
+        const json = await res.json();
+        const active = Boolean(json?.data?.hasActiveCoupons);
+        if (!cancelled) setHasActiveCoupons(active);
+      } catch {
+        if (!cancelled) setHasActiveCoupons(false);
+      }
+    };
+    void checkActive();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const itemsSignature = items.map((i) => `${i.productId}:${i.quantity}`).join('|');
   const prevSigRef = useRef(`${itemsSignature}::${shippingCharge}`);
@@ -103,10 +124,15 @@ export default function CouponBox({
     void validateAndApply(code, false);
   };
 
+  if (!hasActiveCoupons && !appliedCoupon) {
+    return null;
+  }
+
   if (appliedCoupon) {
     return (
-      <div
-        className={`rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs border ${
+      <div className={wrapperClassName}>
+        <div
+          className={`rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-xs border ${
           dark
             ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300'
             : 'bg-emerald-50/90 border-emerald-200 text-emerald-800'
@@ -157,12 +183,14 @@ export default function CouponBox({
         >
           <X className="w-4 h-4" />
         </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className={wrapperClassName}>
+      <div className="space-y-1.5">
       <label
         className={`text-[11px] font-bold uppercase tracking-wide flex items-center gap-1.5 ${
           dark ? 'text-gray-300' : 'text-gray-700'
@@ -211,6 +239,7 @@ export default function CouponBox({
           {error}
         </p>
       )}
+      </div>
     </div>
   );
 }
