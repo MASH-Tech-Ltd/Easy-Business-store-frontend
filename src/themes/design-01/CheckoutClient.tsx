@@ -23,6 +23,7 @@ import { getTranslation } from '@/utils/translations';
 import { getCheckoutThumbnailUrl } from '@/utils/imageOptimizer';
 import { getSavedCustomerInfo, saveCustomerInfo } from '@/utils/customerStorage';
 import { handleCheckoutError } from '@/utils/checkoutErrorHandler';
+import CouponBox, { AppliedCouponInfo } from '@/components/CouponBox';
 
 const checkoutSchema = z.object({
   phone: z.string().regex(/^(?:\+88|88)?01[3-9]\d{8}$/, { message: "Please enter a valid BD phone number (e.g. 01712345678)" }),
@@ -68,6 +69,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
   const [deliveryNote, setDeliveryNote] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   // Auto-fill customer details from localStorage
   React.useEffect(() => {
@@ -137,7 +139,9 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
   const upazilasList = districtsList.find(d => d.district === district)?.upazilas || [];
 
   const { cost: deliveryCharge, zoneName: shippingZoneName } = computeShipping(division, district, theme?.shippingZones || [], theme?.defaultShippingCost ?? 120);
-  const grandTotal = totalPrice > 0 ? totalPrice + deliveryCharge : 0;
+  const effectiveDeliveryCharge = appliedCoupon?.waivedShipping ? 0 : deliveryCharge;
+  const couponDiscount = appliedCoupon?.discountAmount || 0;
+  const grandTotal = totalPrice > 0 ? Math.max(0, totalPrice - couponDiscount) + effectiveDeliveryCharge : 0;
 
   const handleCheckout = async () => {
     const result = checkoutSchema.safeParse({
@@ -184,8 +188,9 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
         })),
         
         subTotal: totalPrice,
-        shippingCharge: deliveryCharge,
+        shippingCharge: effectiveDeliveryCharge,
         totalPrice: grandTotal,
+        ...(appliedCoupon ? { couponCode: appliedCoupon.code } : {}),
         paymentStatus: "unpaid",
       };
 
@@ -630,14 +635,37 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                 </div>
               </div>
 
+              {/* Coupon Code */}
+              <div className="pt-4 border-t border-gray-100">
+                <CouponBox
+                  items={cartItems.map((item) => ({
+                    productId: String(item.productId || item.id || (item as any)._id),
+                    quantity: item.quantity,
+                  }))}
+                  customerPhone={phone}
+                  shippingCharge={deliveryCharge}
+                  appliedCoupon={appliedCoupon}
+                  onApply={(c) => setAppliedCoupon(c)}
+                  onRemove={() => setAppliedCoupon(null)}
+                />
+              </div>
+
               {/* Totals Summary */}
-              <div className="space-y-3 pt-6 border-t border-gray-100">
+              <div className="space-y-3 pt-4 border-t border-gray-100">
                 <div className="flex justify-between text-[13px] text-gray-600">
                   <span>{t("subTotal")}</span>
                   <span className="font-bold text-gray-900">
                     {totalPrice.toLocaleString()} {t("bdt")}
                   </span>
                 </div>
+                {couponDiscount > 0 && (
+                  <div className="flex justify-between text-[13px] text-emerald-700">
+                    <span>Discount ({appliedCoupon?.code})</span>
+                    <span className="font-bold">
+                      -{couponDiscount.toLocaleString()} {t("bdt")}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between text-[13px] text-gray-600">
                   <span>{t("vatTax")}</span>
                   <span className="font-bold text-gray-900">0 {t("bdt")}</span>
@@ -645,8 +673,9 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                 <div className="flex justify-between text-[13px] text-gray-600">
                   <span>{t("deliveryCharge")} {shippingZoneName ? `(${shippingZoneName})` : ''}</span>
                   <span className="font-bold text-gray-900">
-                    {totalPrice > 0 ? deliveryCharge.toLocaleString() : 0}{" "}
-                    {t("bdt")}
+                    {appliedCoupon?.waivedShipping
+                      ? 'Free'
+                      : `${totalPrice > 0 ? effectiveDeliveryCharge.toLocaleString() : 0} ${t("bdt")}`}
                   </span>
                 </div>
                 <div className="pt-4 flex justify-between text-sm font-black text-gray-900">

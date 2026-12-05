@@ -116,7 +116,7 @@ export default function HeroBannerSlider04({ banner, featuredProductImage }: Her
 
         {/* Right: Hero Image Slider (Visible only >= lg) */}
         <div className={`hidden lg:flex relative justify-center items-center ${banner?.showBannerContent === false ? 'w-full' : ''}`}>
-          <div className={`w-full ${banner?.showBannerContent === false ? 'aspect-[21/9] max-h-[520px]' : 'max-h-[480px] aspect-square'} bg-gray-50 rounded-3xl overflow-hidden relative shadow-md flex items-center justify-center`}>
+          <div className="w-full aspect-[21/9] bg-gray-50 rounded-3xl overflow-hidden relative shadow-md flex items-center justify-center">
             {images.length > 0 ? (
               images.map((imgUrl, index) => (
                 <div

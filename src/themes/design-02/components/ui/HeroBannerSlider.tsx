@@ -49,7 +49,7 @@ export default function HeroBannerSlider02({ banner }: HeroBannerSliderProps) {
   return (
     <section className="w-full bg-white">
       <div 
-        className="max-w-7xl mx-auto w-full relative overflow-hidden flex flex-col justify-center aspect-[21/9] max-h-[400px] sm:max-h-[500px] lg:max-h-[600px] xl:max-h-[650px] sm:mt-4 sm:rounded-2xl shadow-sm group"
+        className="max-w-7xl mx-auto w-full relative overflow-hidden flex flex-col justify-center aspect-[21/9] sm:mt-4 sm:rounded-2xl shadow-sm group"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -83,19 +83,19 @@ export default function HeroBannerSlider02({ banner }: HeroBannerSliderProps) {
         {banner?.showBannerContent !== false && (
           <div className="relative z-20 flex flex-col justify-center pointer-events-none w-full h-full">
             <div className="w-full px-6 sm:px-12">
-              <div className="max-w-2xl text-left pointer-events-auto py-8 lg:py-16">
+              <div className="max-w-2xl text-left pointer-events-auto py-3 sm:py-8 lg:py-12">
                 {banner?.subtitle && (
-                  <span className="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-blue-300 mb-2">
+                  <span className="inline-block text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider uppercase text-blue-300 mb-1 sm:mb-2">
                     {banner.subtitle}
                   </span>
                 )}
                 {banner?.title && (
-                  <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-2 sm:mb-4 text-white leading-[1.1] whitespace-pre-line">
+                  <h2 className="text-lg sm:text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-1.5 sm:mb-3 text-white leading-[1.1] whitespace-pre-line line-clamp-2">
                     {banner.title}
                   </h2>
                 )}
                 {banner?.description && (
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white mb-4 sm:mb-8 max-w-xl font-medium line-clamp-2 sm:line-clamp-3">
+                  <p className="text-xs sm:text-base md:text-lg text-white mb-2.5 sm:mb-6 max-w-xl font-medium line-clamp-1 sm:line-clamp-2">
                     {banner.description}
                   </p>
                 )}

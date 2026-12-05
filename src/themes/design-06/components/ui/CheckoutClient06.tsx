@@ -17,6 +17,7 @@ import {
   saveCustomerInfo,
 } from '@/utils/customerStorage';
 import { handleCheckoutError } from '@/utils/checkoutErrorHandler';
+import CouponBox, { AppliedCouponInfo } from '@/components/CouponBox';
 
 const checkoutSchema = z.object({
   email: z
@@ -61,6 +62,7 @@ export default function CheckoutClient06({
   const [isSuccess, setIsSuccess] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   const manualPaymentMethods =
     storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
@@ -105,7 +107,9 @@ export default function CheckoutClient06({
     theme?.shippingZones || [],
     theme?.defaultShippingCost ?? 120
   );
-  const total = Math.round(subtotal + shippingEstimate);
+  const effectiveShippingEstimate = appliedCoupon?.waivedShipping ? 0 : shippingEstimate;
+  const couponDiscount = appliedCoupon?.discountAmount || 0;
+  const total = Math.round(Math.max(0, subtotal - couponDiscount) + effectiveShippingEstimate);
 
   // Lead tracker
   useCheckoutLeadTracker({
@@ -178,8 +182,9 @@ export default function CheckoutClient06({
           image: item.image || (item as any).images?.[0]?.secure_url,
         })),
         subTotal: subtotal,
-        shippingCharge: shippingEstimate,
+        shippingCharge: effectiveShippingEstimate,
         totalPrice: total,
+        ...(appliedCoupon ? { couponCode: appliedCoupon.code } : {}),
         paymentStatus: 'unpaid',
       };
 
@@ -532,6 +537,20 @@ export default function CheckoutClient06({
                 ))}
               </div>
 
+              <div className="pt-3 border-t border-gray-200">
+                <CouponBox
+                  items={items.map((item) => ({
+                    productId: String(item.productId || item.id),
+                    quantity: item.quantity,
+                  }))}
+                  customerPhone={phone}
+                  shippingCharge={shippingEstimate}
+                  appliedCoupon={appliedCoupon}
+                  onApply={(c) => setAppliedCoupon(c)}
+                  onRemove={() => setAppliedCoupon(null)}
+                />
+              </div>
+
               {/* Price Calculations */}
               <div className="space-y-2.5 pt-4 border-t border-gray-200 text-xs sm:text-sm text-gray-600">
                 <div className="flex justify-between">
@@ -540,10 +559,22 @@ export default function CheckoutClient06({
                     {theme?.currencySymbol || '৳'}{' '}{subtotal.toLocaleString()}
                   </span>
                 </div>
+                {couponDiscount > 0 && (
+                  <div className="flex justify-between text-emerald-700">
+                    <span>Discount ({appliedCoupon?.code})</span>
+                    <span className="font-semibold">
+                      -{theme?.currencySymbol || '৳'}{' '}{couponDiscount.toLocaleString()}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>Shipping ({division})</span>
                   <span className="font-semibold text-gray-900">
-                    {shippingEstimate > 0 ? `${theme?.currencySymbol || '৳'} ${shippingEstimate.toLocaleString()}` : 'Free'}
+                    {appliedCoupon?.waivedShipping
+                      ? 'Free'
+                      : effectiveShippingEstimate > 0
+                        ? `${theme?.currencySymbol || '৳'} ${effectiveShippingEstimate.toLocaleString()}`
+                        : 'Free'}
                   </span>
                 </div>
                 <div className="flex justify-between pt-3 border-t border-gray-200 text-base font-bold text-gray-900">

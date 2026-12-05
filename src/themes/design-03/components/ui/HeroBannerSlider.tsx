@@ -48,7 +48,7 @@ export default function HeroBannerSlider03({ banner }: HeroBannerSliderProps) {
 
   return (
     <section 
-      className="relative flex flex-col border-b border-white/10 min-h-[70vh]"
+      className="relative flex flex-col border-b border-white/10"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -84,7 +84,7 @@ export default function HeroBannerSlider03({ banner }: HeroBannerSliderProps) {
         )}
 
         {/* Right side: Cyberpunk Image Slider */}
-        <div className="relative min-h-[40vh] md:min-h-full bg-[#050505] overflow-hidden group">
+        <div className="relative aspect-[21/9] w-full self-center bg-[#050505] overflow-hidden group">
           {images.length > 0 ? (
             images.map((imgUrl, index) => (
               <div

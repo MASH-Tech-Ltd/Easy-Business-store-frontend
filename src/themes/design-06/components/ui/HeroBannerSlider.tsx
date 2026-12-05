@@ -93,7 +93,7 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
   return (
     <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 pt-3 sm:pt-6">
       <div
-        className="relative w-full aspect-[16/9] sm:aspect-[21/9] min-h-[165px] sm:min-h-[280px] max-h-[480px] rounded-2xl sm:rounded-3xl overflow-hidden bg-black flex items-center justify-center shadow-md"
+        className="relative w-full aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-black flex items-center justify-center shadow-md"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >

@@ -14,6 +14,7 @@ import { getTranslation } from '@/utils/translations';
 import { getCheckoutThumbnailUrl } from '@/utils/imageOptimizer';
 import { getSavedCustomerInfo, saveCustomerInfo } from '@/utils/customerStorage';
 import { handleCheckoutError } from '@/utils/checkoutErrorHandler';
+import CouponBox, { AppliedCouponInfo } from '@/components/CouponBox';
 
 const checkoutSchema = z.object({
   phone: z.string().regex(/^(?:\+88|88)?01[3-9]\d{8}$/, { message: "Please enter a valid BD phone number (e.g. 01712345678)" }),
@@ -48,6 +49,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
   const [division, setDivision] = useState('Dhaka');
   const [district, setDistrict] = useState('');
   const [upazila, setUpazila] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   // Auto-fill customer details from localStorage
   React.useEffect(() => {
@@ -107,7 +109,9 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
   });
 
   const { cost: deliveryCharge, zoneName: shippingZoneName } = computeShipping(division, district, theme?.shippingZones || [], theme?.defaultShippingCost ?? 120);
-  const grandTotal = totalPrice > 0 ? totalPrice + deliveryCharge : 0;
+  const effectiveDeliveryCharge = appliedCoupon?.waivedShipping ? 0 : deliveryCharge;
+  const couponDiscount = appliedCoupon?.discountAmount || 0;
+  const grandTotal = totalPrice > 0 ? Math.max(0, totalPrice - couponDiscount) + effectiveDeliveryCharge : 0;
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,8 +141,9 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
         })),
         
         subTotal: totalPrice,
-        shippingCharge: deliveryCharge,
+        shippingCharge: effectiveDeliveryCharge,
         totalPrice: grandTotal,
+        ...(appliedCoupon ? { couponCode: appliedCoupon.code } : {}),
         paymentStatus: 'unpaid'
       };
 
@@ -347,9 +352,26 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                   </div>
                 ))}
               </div>
+              <div className="mb-6">
+                <CouponBox
+                  dark
+                  items={cartItems.map((item) => ({
+                    productId: String(item.productId || item.id || (item as any)._id),
+                    quantity: item.quantity,
+                  }))}
+                  customerPhone={phone}
+                  shippingCharge={deliveryCharge}
+                  appliedCoupon={appliedCoupon}
+                  onApply={(c) => setAppliedCoupon(c)}
+                  onRemove={() => setAppliedCoupon(null)}
+                />
+              </div>
               <div className="space-y-4 mb-8 text-sm font-medium text-gray-300 border-t border-gray-800 pt-6">
                 <div className="flex justify-between"><span>{t('subtotal') || 'Subtotal'}</span><span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
-                <div className="flex justify-between"><span>{t('shipping') || 'Shipping'} {shippingZoneName ? `(${shippingZoneName})` : ''}</span><span className="text-white">{theme?.currencySymbol || '৳'}{' '}{deliveryCharge.toLocaleString()}</span></div>
+                {couponDiscount > 0 && (
+                  <div className="flex justify-between text-emerald-400"><span>Discount ({appliedCoupon?.code})</span><span>-{theme?.currencySymbol || '৳'}{' '}{couponDiscount.toLocaleString()}</span></div>
+                )}
+                <div className="flex justify-between"><span>{t('shipping') || 'Shipping'} {shippingZoneName ? `(${shippingZoneName})` : ''}</span><span className="text-white">{appliedCoupon?.waivedShipping ? 'Free' : `${theme?.currencySymbol || '৳'} ${effectiveDeliveryCharge.toLocaleString()}`}</span></div>
                 <div className="h-px bg-gray-700 w-full my-4"></div>
                 <div className="flex justify-between text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span></div>
               </div>

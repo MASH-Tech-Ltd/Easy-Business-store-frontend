@@ -49,7 +49,7 @@ export default function HeroBannerSlider({ banner }: HeroBannerSliderProps) {
 
   return (
     <section 
-      className="max-w-[1400px] w-full mx-auto bg-gradient-to-r from-blue-900 to-indigo-800 text-white relative overflow-hidden flex flex-col justify-center min-h-[230px] sm:min-h-[340px] aspect-[21/9] lg:aspect-[2.5/1] xl:aspect-[3/1] group"
+      className="max-w-[1400px] w-full mx-auto bg-gradient-to-r from-blue-900 to-indigo-800 text-white relative overflow-hidden flex flex-col justify-center aspect-[21/9] group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -79,20 +79,20 @@ export default function HeroBannerSlider({ banner }: HeroBannerSliderProps) {
 
       {/* Content Overlay */}
       {banner?.showBannerContent !== false && (
-        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 md:px-8 relative z-20 py-4 sm:py-8">
+        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 md:px-8 relative z-20 py-2 sm:py-6">
           <div className="max-w-2xl">
             {banner?.subtitle && (
-              <span className="inline-block py-1 px-3 rounded-full bg-blue-800/50 text-blue-200 text-xs sm:text-sm font-semibold mb-3 sm:mb-4 md:mb-6 border border-blue-700/50 backdrop-blur-sm">
+              <span className="inline-block py-0.5 px-2.5 sm:py-1 sm:px-3 rounded-full bg-blue-800/50 text-blue-200 text-[10px] sm:text-xs md:text-sm font-semibold mb-1.5 sm:mb-3 md:mb-4 border border-blue-700/50 backdrop-blur-sm">
                 {banner.subtitle}
               </span>
             )}
             {banner?.title && (
-              <h1 className="text-[clamp(1.75rem,5vw,4rem)] font-extrabold tracking-tight mb-3 sm:mb-4 md:mb-6 leading-tight whitespace-pre-line">
+              <h1 className="text-[clamp(1.1rem,4vw,3.5rem)] font-extrabold tracking-tight mb-1.5 sm:mb-3 md:mb-4 leading-tight whitespace-pre-line line-clamp-2">
                 {banner.title}
               </h1>
             )}
             {banner?.description && (
-              <p className="text-[clamp(0.875rem,2vw,1.25rem)] text-blue-100 mb-5 sm:mb-6 md:mb-8 leading-relaxed">
+              <p className="text-[clamp(0.7rem,1.6vw,1.125rem)] text-blue-100 mb-2.5 sm:mb-4 md:mb-6 leading-snug sm:leading-relaxed line-clamp-2">
                 {banner.description}
               </p>
             )}
