@@ -7,6 +7,7 @@ import GlobalSearch04 from '../ui/GlobalSearch';
 import { getTranslation } from '@/utils/translations';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import { getStoreInfo, getTheme } from '@/core/api/store';
+import { HiOutlineHome, HiOutlineShoppingBag, HiOutlineSquares2X2 } from 'react-icons/hi2';
 
 export default async function Header04({ storeInfo, theme: initialTheme }: { storeInfo?: any; theme?: any }) {
   const headersList = await headers();
@@ -37,8 +38,21 @@ export default async function Header04({ storeInfo, theme: initialTheme }: { sto
             </h1>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+          {/* Small/Tablet Icon Navigation (<lg) */}
+          <nav className="flex lg:hidden items-center gap-1.5 sm:gap-2 text-gray-700 shrink-0">
+            <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-gray-900 transition-all">
+              <HiOutlineHome className="w-4 h-4" />
+            </Link>
+            <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-gray-900 transition-all">
+              <HiOutlineShoppingBag className="w-4 h-4" />
+            </Link>
+            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200/70 text-gray-700 hover:text-gray-900 transition-all">
+              <HiOutlineSquares2X2 className="w-4 h-4" />
+            </Link>
+          </nav>
+
+          {/* Desktop Navigation (lg+) */}
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-semibold text-gray-600">
             <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
             <Link prefetch={false} href="/products" className="hover:text-gray-900 transition-colors">{t('allProducts') || 'All Products'}</Link>
             <Link prefetch={false} href="/cart" className="hover:text-gray-900 transition-colors">{t('yourBag') || 'Your Bag'}</Link>
