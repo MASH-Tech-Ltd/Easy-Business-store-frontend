@@ -74,7 +74,7 @@ export default function HeaderNavClient06({
           aria-label="Open mobile menu"
           className="lg:hidden p-1.5 -ml-1 text-gray-800 hover:text-black rounded-xl hover:bg-gray-100 transition-colors flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
         >
-          <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+          <Menu className="w-4 h-4 sm:w-[18px] sm:h-[18px] md:w-5 md:h-5" />
         </button>
 
         {/* Brand Logo - 1:1 Circular Logo with Store Name */}

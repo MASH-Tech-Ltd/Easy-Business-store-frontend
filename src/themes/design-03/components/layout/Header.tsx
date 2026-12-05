@@ -33,18 +33,18 @@ export default async function Header03({ storeInfo }: { storeInfo?: any }) {
               {storeInfo?.name || 'Store'}
             </span>
           </Link>
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <Link prefetch={false} href="/" aria-label="Home" title="Home" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
+          <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+            <Link prefetch={false} href="/" aria-label="Home" title="Home" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineHome className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label="Products" title="Products" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
+            <Link prefetch={false} href="/products" aria-label="Products" title="Products" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineBuildingStorefront className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label="Categories" title="Categories" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
+            <Link prefetch={false} href="/categories" aria-label="Categories" title="Categories" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <HiOutlineSquares2X2 className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <ShoppingCart className="w-5 h-5" />
+            <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
+              <ShoppingCart className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
             </Link>
           </div>
         </div>

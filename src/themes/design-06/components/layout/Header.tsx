@@ -50,7 +50,7 @@ export default async function Header06({ storeInfo }: { storeInfo?: any }) {
           />
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-2.5 shrink-0">
             {/* Desktop Quick Search Container */}
             <div className="hidden lg:block w-52 xl:w-64">
               <GlobalSearch06 tenantSlug={tenantSlug} theme={theme} />

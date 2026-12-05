@@ -37,15 +37,15 @@ export default async function Header() {
             </h1>
           </Link>
           
-          <nav className="flex md:hidden items-center gap-2 text-gray-800 shrink-0">
-            <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
+          <nav className="flex md:hidden items-center gap-0.5 sm:gap-1.5 text-gray-800 shrink-0">
+            <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineHome className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
+            <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineBuildingStorefront className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
+            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
+              <HiOutlineSquares2X2 className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
             </Link>
             <HeaderCartIcon />
           </nav>
@@ -57,15 +57,15 @@ export default async function Header() {
         </div>
         
         {/* Tablet Icon Nav (md to <lg) */}
-        <nav className="hidden md:flex lg:hidden items-center gap-2.5 text-gray-800 shrink-0">
-          <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-            <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
+        <nav className="hidden md:flex lg:hidden items-center gap-1.5 text-gray-800 shrink-0">
+          <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1 text-gray-700 hover:text-black transition-colors">
+            <HiOutlineHome className="w-[18px] h-[18px]" strokeWidth={2} />
           </Link>
-          <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-            <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
+          <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1 text-gray-700 hover:text-black transition-colors">
+            <HiOutlineBuildingStorefront className="w-[18px] h-[18px]" strokeWidth={2} />
           </Link>
-          <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
-            <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
+          <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1 text-gray-700 hover:text-black transition-colors">
+            <HiOutlineSquares2X2 className="w-[18px] h-[18px]" strokeWidth={2} />
           </Link>
           <HeaderCartIcon />
         </nav>

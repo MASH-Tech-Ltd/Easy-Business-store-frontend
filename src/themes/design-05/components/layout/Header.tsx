@@ -43,15 +43,15 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}
-          <nav className="flex lg:hidden items-center gap-2 sm:gap-3 text-gray-800 shrink-0">
+          <nav className="flex lg:hidden items-center gap-0.5 sm:gap-1.5 md:gap-2 text-gray-800 shrink-0">
             <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
+              <HiOutlineHome className="w-4 h-4 sm:w-[17px] sm:h-[17px] md:w-[18px] md:h-[18px]" strokeWidth={2} />
             </Link>
             <Link prefetch={false} href="/products" aria-label={t('collections') || 'Collection'} title={t('collections') || 'Collection'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
+              <HiOutlineBuildingStorefront className="w-4 h-4 sm:w-[17px] sm:h-[17px] md:w-[18px] md:h-[18px]" strokeWidth={2} />
             </Link>
             <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
-              <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
+              <HiOutlineSquares2X2 className="w-4 h-4 sm:w-[17px] sm:h-[17px] md:w-[18px] md:h-[18px]" strokeWidth={2} />
             </Link>
           </nav>
 
@@ -63,7 +63,7 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 md:gap-4 shrink-0">
             <div className="hidden lg:block w-72">
               <GlobalSearch05 tenantSlug={tenantSlug} />
             </div>
