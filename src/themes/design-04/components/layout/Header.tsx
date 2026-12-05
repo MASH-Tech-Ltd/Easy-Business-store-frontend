@@ -21,32 +21,32 @@ export default async function Header04({ storeInfo, theme: initialTheme }: { sto
   return (
     <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
 
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-6">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 min-w-0">
           {/* Logo */}
-          <Link prefetch={false} href="/" className="flex items-center gap-3 shrink-0">
+          <Link prefetch={false} href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
             {info?.logo ? (
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden shrink-0 aspect-square flex items-center justify-center bg-gray-50 border border-gray-100 shadow-2xs">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 aspect-square flex items-center justify-center bg-gray-50 border border-gray-100 shadow-2xs">
                 <img src={getStoreLogoUrl(info.logo)} alt={info?.name || 'Store'} className="w-full h-full object-cover rounded-full aspect-square" />
               </div>
             ) : null}
             <h1
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-              className="store-title-font text-sm sm:text-lg md:text-xl lg:text-2xl font-black tracking-tight text-gray-900 uppercase truncate max-w-[150px] sm:max-w-none"
+              className="store-title-font text-sm sm:text-lg md:text-xl lg:text-2xl font-black tracking-tight text-gray-900 uppercase truncate"
             >
               {info?.name || tenantSlug}
             </h1>
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}
-          <nav className="flex lg:hidden items-center gap-2 text-gray-800 shrink-0">
-            <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+          <nav className="flex lg:hidden items-center gap-1 sm:gap-2 text-gray-800 shrink-0">
+            <Link prefetch={false} href="/" aria-label={t('home') || 'Home'} title={t('home') || 'Home'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+            <Link prefetch={false} href="/products" aria-label={t('allProducts') || 'All Products'} title={t('allProducts') || 'All Products'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
             </Link>
           </nav>
@@ -59,16 +59,9 @@ export default async function Header04({ storeInfo, theme: initialTheme }: { sto
           </nav>
 
           {/* Search + Cart */}
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:block w-56 lg:w-72">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            <div className="hidden sm:block w-48 md:w-56 lg:w-72">
               <GlobalSearch04 tenantSlug={tenantSlug} language={language} theme={theme} />
-            </div>
-            <div className="sm:hidden">
-              <button className="p-2 text-gray-500 hover:text-gray-900 transition-colors">
-                <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                </svg>
-              </button>
             </div>
             <HeaderCartIcon04 />
           </div>

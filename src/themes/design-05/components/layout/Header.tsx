@@ -21,36 +21,36 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 transition-all duration-300">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-4 flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-8 h-12">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 py-3 sm:py-4 flex flex-col gap-3 sm:gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 h-12 min-w-0">
           {/* Brand */}
-          <Link prefetch={false} href="/" className="flex items-center gap-3 shrink-0 group">
+          <Link prefetch={false} href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial group">
             {info?.logo ? (
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden shrink-0 aspect-square flex items-center justify-center bg-gray-50 border border-gray-100 shadow-2xs group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 aspect-square flex items-center justify-center bg-gray-50 border border-gray-100 shadow-2xs group-hover:scale-105 transition-transform">
                 <img src={getStoreLogoUrl(info.logo)} alt={info?.name || 'Store'} className="w-full h-full object-cover rounded-full aspect-square" />
               </div>
             ) : (
-              <div className="w-10 h-10 sm:w-11 sm:h-11 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-xs group-hover:scale-105 transition-transform shrink-0 aspect-square">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shadow-xs group-hover:scale-105 transition-transform shrink-0 aspect-square">
                 {(info?.name || tenantSlug).charAt(0).toUpperCase()}
               </div>
             )}
             <h1
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-              className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-tight text-gray-900 uppercase truncate max-w-[150px] sm:max-w-none"
+              className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-tight text-gray-900 uppercase truncate"
             >
               {info?.name || tenantSlug}
             </h1>
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}
-          <nav className="flex lg:hidden items-center gap-2 text-gray-800 shrink-0">
-            <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+          <nav className="flex lg:hidden items-center gap-1 sm:gap-2 text-gray-800 shrink-0">
+            <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/products" aria-label={t('collections') || 'Collection'} title={t('collections') || 'Collection'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+            <Link prefetch={false} href="/products" aria-label={t('collections') || 'Collection'} title={t('collections') || 'Collection'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineBuildingStorefront className="w-5 h-5" strokeWidth={2} />
             </Link>
-            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1.5 text-gray-700 hover:text-black transition-colors">
+            <Link prefetch={false} href="/categories" aria-label={t('categories') || 'Categories'} title={t('categories') || 'Categories'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineSquares2X2 className="w-5 h-5" strokeWidth={2} />
             </Link>
           </nav>
@@ -63,7 +63,7 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
             <div className="hidden lg:block w-72">
               <GlobalSearch05 tenantSlug={tenantSlug} />
             </div>
