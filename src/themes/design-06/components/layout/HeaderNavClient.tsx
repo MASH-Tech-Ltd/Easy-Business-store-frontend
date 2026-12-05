@@ -66,25 +66,25 @@ export default function HeaderNavClient06({
   return (
     <>
       {/* Left: Mobile Hamburger Toggle & Circular Brand Logo */}
-      <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
         {/* Mobile Hamburger Button */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
           aria-label="Open mobile menu"
-          className="lg:hidden p-2 -ml-1 text-gray-800 hover:text-black rounded-xl hover:bg-gray-100 transition-colors flex items-center justify-center cursor-pointer active:scale-95"
+          className="lg:hidden p-1.5 -ml-1 text-gray-800 hover:text-black rounded-xl hover:bg-gray-100 transition-colors flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
         >
-          <Menu className="w-6 h-6" />
+          <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
         {/* Brand Logo - 1:1 Circular Logo with Store Name */}
         <Link
           href="/"
           prefetch={false}
-          className="flex items-center gap-2.5 sm:gap-3 shrink-0 group py-1"
+          className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial group py-1"
         >
           {info?.logo ? (
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-gray-200/90 shadow-2xs shrink-0 aspect-square flex items-center justify-center bg-gray-50" suppressHydrationWarning>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-gray-200/90 shadow-2xs shrink-0 aspect-square flex items-center justify-center bg-gray-50" suppressHydrationWarning>
               <img
                 src={getStoreLogoUrl(info.logo)}
                 alt={brandName}
@@ -93,14 +93,14 @@ export default function HeaderNavClient06({
               />
             </div>
           ) : (
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm aspect-square shrink-0 shadow-2xs">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-xs sm:text-sm aspect-square shrink-0 shadow-2xs">
               {(brandName || 'S').charAt(0).toUpperCase()}
             </div>
           )}
 
           <span
             style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-            className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-wider text-gray-900 uppercase group-hover:text-black transition-colors whitespace-nowrap truncate max-w-[140px] sm:max-w-none"
+            className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-wider text-gray-900 uppercase group-hover:text-black transition-colors truncate"
           >
             {brandName}
           </span>

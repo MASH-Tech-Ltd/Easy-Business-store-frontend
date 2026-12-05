@@ -40,7 +40,7 @@ export default async function Header06({ storeInfo }: { storeInfo?: any }) {
     <header className="sticky top-0 z-50 bg-white transition-all duration-300">
       {/* Main Navbar */}
       <div className="border-b border-gray-100 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           {/* Client Interactive Navigation (Hamburger, Mobile Drawer, Desktop Links, Search Toggle) */}
           <HeaderNavClient06
             info={info}
@@ -50,7 +50,7 @@ export default async function Header06({ storeInfo }: { storeInfo?: any }) {
           />
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             {/* Desktop Quick Search Container */}
             <div className="hidden lg:block w-52 xl:w-64">
               <GlobalSearch06 tenantSlug={tenantSlug} theme={theme} />

@@ -43,7 +43,7 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}
-          <nav className="flex lg:hidden items-center gap-1 sm:gap-2 text-gray-800 shrink-0">
+          <nav className="flex lg:hidden items-center gap-2 sm:gap-3 text-gray-800 shrink-0">
             <Link prefetch={false} href="/" aria-label={t('discover') || 'Discover'} title={t('discover') || 'Discover'} className="p-1 sm:p-1.5 text-gray-700 hover:text-black transition-colors">
               <HiOutlineHome className="w-5 h-5" strokeWidth={2} />
             </Link>
