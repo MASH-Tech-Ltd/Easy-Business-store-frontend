@@ -32,10 +32,11 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
   const { cartItems, totalPrice, clearCart, removeFromCart, isInitialized } = useCart();
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const router = useRouter();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
-  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
+  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m?.isActive && Boolean(m?.number?.trim())) || [];
   
   const [phone, setPhone] = useState('');
   const [fullName, setFullName] = useState('');
@@ -208,7 +209,7 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
             </div>
           )}
 
-          {manualPaymentMethods.length > 0 && orderId && (
+          {manualPaymentMethods.length > 0 && (
             <div className="mb-8 text-left border border-white/10 bg-[#0a0a0a] max-w-lg w-full mx-auto">
               <div className="bg-[#111] p-4 border-b border-white/10 text-center sm:text-left">
                 <h3 className="font-mono text-cyan-400 flex items-center justify-center sm:justify-start gap-2 uppercase tracking-widest text-xs">
@@ -223,7 +224,20 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
                       <span className="bg-cyan-400/10 text-cyan-400 text-xs font-mono px-2 py-1 uppercase">{method.provider}</span>
                       <span className="text-[10px] font-mono text-white/50 bg-white/5 px-2 py-1 uppercase">{method.type}</span>
                     </div>
-                    <p className="font-mono font-bold text-lg text-white mb-2 text-center sm:text-left">{method.number}</p>
+                    <div className="flex items-center justify-center sm:justify-between gap-2 mb-2">
+                      <p className="font-mono font-bold text-lg text-white">{method.number}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(method.number);
+                          setCopiedIdx(idx);
+                          setTimeout(() => setCopiedIdx(null), 2000);
+                        }}
+                        className="text-[10px] font-mono uppercase px-2.5 py-1 bg-white/10 text-cyan-400 hover:bg-white/20 transition-colors shrink-0 cursor-pointer"
+                      >
+                        {copiedIdx === idx ? 'Copied' : 'Copy'}
+                      </button>
+                    </div>
                     {method.instructions && (
                       <p className="text-[10px] text-white/60 bg-[#111] p-3 border border-white/5 font-mono uppercase text-center sm:text-left">{method.instructions}</p>
                     )}

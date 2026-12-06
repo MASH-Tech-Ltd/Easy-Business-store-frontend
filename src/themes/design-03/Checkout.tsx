@@ -1,5 +1,4 @@
-import { storefrontFetch } from "../../utils/storefrontFetch";
-import { getStorefrontApiUrl } from '@/utils/storefrontFetch';
+import { getFreshStoreInfo, getTheme } from '@/core/api/store';
 import { headers } from "next/headers";
 import CheckoutClient03 from './CheckoutClient';
 
@@ -7,13 +6,10 @@ export default async function Design03CheckoutPage({ tenantSlug: propTenantSlug 
   const headersList = await headers();
   const tenantSlug = propTenantSlug || headersList.get('x-tenant-slug') || 'main';
 
-  const [storeInfoRes, themeRes] = await Promise.all([
-    storefrontFetch(`${getStorefrontApiUrl()}/storefront/${tenantSlug}/info`, { next: { revalidate: 60 } }),
-    storefrontFetch(`${getStorefrontApiUrl()}/storefront/${tenantSlug}/theme`, { next: { revalidate: 60 } })
+  const [storeInfo, theme] = await Promise.all([
+    getFreshStoreInfo(tenantSlug),
+    getTheme(tenantSlug)
   ]);
-  
-  const storeInfo = storeInfoRes.ok ? (await storeInfoRes.json()).data : null;
-  const theme = themeRes.ok ? (await themeRes.json()).data : null;
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col font-sans">

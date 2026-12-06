@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import { getStoreInfo, getTheme } from '@/core/api/store';
+import { getFreshStoreInfo, getTheme } from '@/core/api/store';
 import Design02CheckoutClient from './CheckoutClient';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
@@ -9,7 +9,7 @@ export default async function Design02CheckoutPage({ tenantSlug: propTenantSlug 
   const headersList = await headers();
   const tenantSlug = propTenantSlug || headersList.get('x-tenant-slug') || 'main';
   const [storeInfo, theme] = await Promise.all([
-    getStoreInfo(tenantSlug),
+    getFreshStoreInfo(tenantSlug),
     getTheme(tenantSlug)
   ]);
 

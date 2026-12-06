@@ -17,6 +17,22 @@ export const getStoreInfo = cache(async (tenantSlug: string, clientIp?: string) 
   }
 });
 
+export const getFreshStoreInfo = async (tenantSlug: string, clientIp?: string) => {
+  try {
+    const res = await storefrontFetch(
+      `${getStorefrontApiUrl()}/storefront/${tenantSlug}/info`,
+      { cache: "no-store" },
+      clientIp,
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json.data;
+  } catch (err) {
+    console.error(`[Storefront API Error] fresh info for ${tenantSlug}:`, err);
+    return null;
+  }
+};
+
 export const getTheme = cache(async (tenantSlug: string, clientIp?: string) => {
   try {
     const res = await storefrontFetch(

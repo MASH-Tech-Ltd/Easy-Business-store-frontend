@@ -33,6 +33,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
   const { cartItems, totalItems, totalPrice, clearCart, removeFromCart } = useCart();
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   
@@ -41,7 +42,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
   }, []);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   
-  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
+  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m?.isActive && Boolean(m?.number?.trim())) || [];
   
   const [phone, setPhone] = useState('');
   const [fullName, setFullName] = useState('');
@@ -216,7 +217,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
             </div>
           )}
 
-          {manualPaymentMethods.length > 0 && orderId && (
+          {manualPaymentMethods.length > 0 && (
             <div className="mb-8 text-left border border-purple-100 rounded-3xl overflow-hidden bg-white shadow-sm max-w-lg w-full mx-auto">
               <div className="bg-purple-50 p-5 border-b border-purple-100 text-center sm:text-left">
                 <h3 className="font-bold text-purple-900 flex items-center justify-center sm:justify-start gap-2">
@@ -231,7 +232,20 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                       <span className="bg-[#5022C3] text-white text-xs font-bold px-3 py-1 rounded-full">{method.provider}</span>
                       <span className="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">{method.type}</span>
                     </div>
-                    <p className="font-mono font-black text-xl text-gray-900 mb-2 text-center sm:text-left tracking-tight">{method.number}</p>
+                    <div className="flex items-center justify-center sm:justify-between gap-2 mb-2">
+                      <p className="font-mono font-black text-xl text-gray-900 tracking-tight">{method.number}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(method.number);
+                          setCopiedIdx(idx);
+                          setTimeout(() => setCopiedIdx(null), 2000);
+                        }}
+                        className="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors shrink-0 cursor-pointer"
+                      >
+                        {copiedIdx === idx ? 'Copied' : 'Copy'}
+                      </button>
+                    </div>
                     {method.instructions && (
                       <p className="text-sm text-gray-600 bg-gray-50 p-4 rounded-2xl border border-gray-100 text-center sm:text-left font-medium">{method.instructions}</p>
                     )}

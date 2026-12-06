@@ -54,9 +54,10 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [mounted, setMounted] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const router = useRouter();
 
-  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
+  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m?.isActive && Boolean(m?.number?.trim())) || [];
 
   React.useEffect(() => {
     setMounted(true);
@@ -263,7 +264,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
             </div>
           )}
 
-          {manualPaymentMethods.length > 0 && orderId && (
+          {manualPaymentMethods.length > 0 && (
             <div className="mb-6 sm:mb-8 text-left border border-purple-100 rounded-xl overflow-hidden bg-white shadow-sm">
               <div className="bg-purple-50 p-3 sm:p-4 border-b border-purple-100">
                 <h3 className="font-bold text-sm sm:text-base text-purple-900 flex items-center gap-2">
@@ -278,7 +279,20 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                       <span className="bg-[#5022C3] text-white text-[10px] sm:text-xs font-bold px-2 py-1 rounded">{method.provider}</span>
                       <span className="text-[10px] sm:text-sm font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">{method.type}</span>
                     </div>
-                    <p className="font-mono font-bold text-base sm:text-lg text-gray-900 mb-2">{method.number}</p>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <p className="font-mono font-bold text-base sm:text-lg text-gray-900">{method.number}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(method.number);
+                          setCopiedIdx(idx);
+                          setTimeout(() => setCopiedIdx(null), 2000);
+                        }}
+                        className="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors shrink-0 cursor-pointer"
+                      >
+                        {copiedIdx === idx ? "Copied" : "Copy"}
+                      </button>
+                    </div>
                     {method.instructions && (
                       <p className="text-xs sm:text-sm text-gray-600 bg-gray-50 p-2 sm:p-3 rounded-lg border border-gray-100">{method.instructions}</p>
                     )}

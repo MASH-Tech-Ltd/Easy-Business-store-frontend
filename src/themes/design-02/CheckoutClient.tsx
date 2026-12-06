@@ -50,9 +50,10 @@ export default function Design02CheckoutClient({ theme,
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [mounted, setMounted] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const router = useRouter();
 
-  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
+  const manualPaymentMethods = storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m?.isActive && Boolean(m?.number?.trim())) || [];
 
   React.useEffect(() => {
     setMounted(true);
@@ -262,7 +263,7 @@ export default function Design02CheckoutClient({ theme,
           </div>
         )}
 
-        {manualPaymentMethods.length > 0 && orderId && (
+        {manualPaymentMethods.length > 0 && (
           <div className="mb-8 text-left border border-purple-100 rounded-xl overflow-hidden bg-white shadow-sm max-w-lg w-full mx-auto">
             <div className="bg-purple-50 p-4 border-b border-purple-100 text-center sm:text-left">
               <h3 className="font-bold text-purple-900 flex items-center justify-center sm:justify-start gap-2">
@@ -277,7 +278,20 @@ export default function Design02CheckoutClient({ theme,
                     <span className="bg-gray-900 text-white text-xs font-bold px-2 py-1 rounded">{method.provider}</span>
                     <span className="text-sm font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">{method.type}</span>
                   </div>
-                  <p className="font-mono font-bold text-lg text-gray-900 mb-2 text-center sm:text-left">{method.number}</p>
+                  <div className="flex items-center justify-center sm:justify-between gap-2 mb-2">
+                    <p className="font-mono font-bold text-lg text-gray-900">{method.number}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(method.number);
+                        setCopiedIdx(idx);
+                        setTimeout(() => setCopiedIdx(null), 2000);
+                      }}
+                      className="text-xs font-semibold px-2.5 py-1 rounded-md bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors shrink-0 cursor-pointer"
+                    >
+                      {copiedIdx === idx ? "Copied" : "Copy"}
+                    </button>
+                  </div>
                   {method.instructions && (
                     <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-100 text-center sm:text-left">{method.instructions}</p>
                   )}

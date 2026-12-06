@@ -59,11 +59,12 @@ export default function CheckoutClient06({
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   const manualPaymentMethods =
-    storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m.isActive) || [];
+    storeInfo?.settings?.manualPaymentMethods?.filter((m: any) => m?.isActive && Boolean(m?.number?.trim())) || [];
 
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -261,12 +262,15 @@ export default function CheckoutClient06({
           </div>
         )}
 
-        {manualPaymentMethods.length > 0 && orderId && (
+        {manualPaymentMethods.length > 0 && (
           <div className="mb-8 text-left border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-xs max-w-md w-full mx-auto">
             <div className="bg-gray-50 p-4 border-b border-gray-200">
               <h3 className="font-bold text-gray-900 flex items-center gap-2 text-sm">
                 <Banknote className="w-4 h-4 text-black" /> Payment Instructions
               </h3>
+              <p className="text-xs text-gray-500 mt-1">
+                Please complete your payment using one of the methods below.
+              </p>
             </div>
             <div className="p-4 space-y-3">
               {manualPaymentMethods.map((method: any, idx: number) => (
@@ -279,9 +283,22 @@ export default function CheckoutClient06({
                       {method.type}
                     </span>
                   </div>
-                  <p className="font-mono font-bold text-base text-gray-900">
-                    {method.number}
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono font-bold text-base text-gray-900">
+                      {method.number}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(method.number);
+                        setCopiedIdx(idx);
+                        setTimeout(() => setCopiedIdx(null), 2000);
+                      }}
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors shrink-0 cursor-pointer"
+                    >
+                      {copiedIdx === idx ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
                   {method.instructions && (
                     <p className="text-xs text-gray-600 mt-1">
                       {method.instructions}
