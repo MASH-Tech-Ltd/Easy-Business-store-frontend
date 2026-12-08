@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Search, Package, CheckCircle, Truck, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export function TrackOrderContent({ tenantId }: { tenantId?: string }) {
   const searchParams = useSearchParams();
@@ -29,7 +30,7 @@ export function TrackOrderContent({ tenantId }: { tenantId?: string }) {
       url.searchParams.append('phone', phn);
       
       const res = await fetch(url.toString());
-      const data = await res.json();
+      const data = await parseEncodedResponse(res);
       if (!res.ok) {
         throw new Error(data.message || 'Order not found');
       }

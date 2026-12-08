@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { getSearchThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export default function GlobalSearch03({ tenantSlug, theme }: { tenantSlug: string; theme?: any }) {
   const [query, setQuery] = useState('');
@@ -37,7 +38,7 @@ export default function GlobalSearch03({ tenantSlug, theme }: { tenantSlug: stri
       
       try {
         const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=10`);
-        const json = await res.json();
+        const json = await parseEncodedResponse(res);
         if (json.data && json.data.data) {
           setResults(json.data.data);
         }

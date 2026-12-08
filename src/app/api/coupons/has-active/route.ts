@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function GET(req: NextRequest) {
   try {
@@ -38,10 +39,16 @@ export async function GET(req: NextRequest) {
     });
 
     const data = await response.json();
-    return NextResponse.json(data, { status: response.status });
+    return encodedJsonResponse(
+      {
+        success: Boolean(data?.success ?? response.ok),
+        data: { hasActiveCoupons: Boolean(data?.data?.hasActiveCoupons) },
+      },
+      { status: response.status }
+    );
   } catch (error) {
     console.error('Coupon Has-Active Proxy Error:', error);
-    return NextResponse.json(
+    return encodedJsonResponse(
       { success: false, data: { hasActiveCoupons: false } },
       { status: 500 }
     );

@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,14 +8,14 @@ export async function POST(req: NextRequest) {
     try {
       body = await req.json();
     } catch {
-      return NextResponse.json(
+      return encodedJsonResponse(
         { success: false, message: 'Invalid JSON body' },
         { status: 400 }
       );
     }
 
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return NextResponse.json(
+      return encodedJsonResponse(
         { success: false, message: 'Invalid request body' },
         { status: 400 }
       );
@@ -55,10 +56,10 @@ export async function POST(req: NextRequest) {
     });
 
     const data = await response.json();
-    return NextResponse.json(data, { status: response.status });
+    return encodedJsonResponse(data, { status: response.status });
   } catch (error) {
     console.error('Coupon Validate Proxy Error:', error);
-    return NextResponse.json(
+    return encodedJsonResponse(
       { success: false, message: 'Failed to validate coupon' },
       { status: 500 }
     );

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function POST(req: Request) {
   try {
@@ -35,16 +36,19 @@ export async function POST(req: Request) {
       body: JSON.stringify(body),
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({ success: response.ok }));
     
-    return NextResponse.json(data, {
-      status: response.status,
-      headers: {
-        'X-Robots-Tag': 'noindex, nofollow, noarchive',
-      },
-    });
+    return encodedJsonResponse(
+      { success: Boolean(data?.success ?? response.ok) },
+      {
+        status: response.status,
+        headers: {
+          'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        },
+      }
+    );
   } catch (error) {
-    return NextResponse.json(
+    return encodedJsonResponse(
       { success: false, message: 'Server error' },
       {
         status: 500,

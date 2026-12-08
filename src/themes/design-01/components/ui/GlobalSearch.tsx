@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
 import { useTranslation } from '@/context/LanguageContext';
 import { getSearchThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export default function GlobalSearch({ tenantSlug }: { tenantSlug: string }) {
   const { t } = useTranslation();
@@ -51,7 +52,7 @@ export default function GlobalSearch({ tenantSlug }: { tenantSlug: string }) {
       
       try {
         const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=10`);
-        const json = await res.json();
+        const json = await parseEncodedResponse(res);
         if (json.data && json.data.data) {
           setResults(json.data.data);
         }

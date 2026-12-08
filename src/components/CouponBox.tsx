@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Tag, X, CheckCircle2, Loader2 } from 'lucide-react';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export interface AppliedCouponInfo {
   code: string;
@@ -41,7 +42,7 @@ export default function CouponBox({
     const checkActive = async () => {
       try {
         const res = await fetch('/api/coupons/has-active', { cache: 'no-store' });
-        const json = await res.json();
+        const json = await parseEncodedResponse(res);
         const active = Boolean(json?.data?.hasActiveCoupons);
         if (!cancelled) setHasActiveCoupons(active);
       } catch {
@@ -81,7 +82,7 @@ export default function CouponBox({
           shippingCharge,
         }),
       });
-      const json = await res.json();
+      const json = await parseEncodedResponse(res);
       const isOk =
         res.ok &&
         (json?.status === 'ok' || json?.success === true) &&

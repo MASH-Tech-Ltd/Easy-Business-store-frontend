@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function POST(req: Request) {
   try {
@@ -32,14 +32,17 @@ export async function POST(req: Request) {
 
     const data = await response.json().catch(() => ({ success: true }));
 
-    return NextResponse.json(data, {
-      status: response.status,
-      headers: {
-        'X-Robots-Tag': 'noindex, nofollow, noarchive',
-      },
-    });
+    return encodedJsonResponse(
+      { success: Boolean(data?.success ?? true) },
+      {
+        status: response.status,
+        headers: {
+          'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        },
+      }
+    );
   } catch {
-    return NextResponse.json(
+    return encodedJsonResponse(
       { success: false, message: 'Tracking failed silently' },
       {
         status: 200, // Return 200 to prevent client errors

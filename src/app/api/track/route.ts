@@ -1,19 +1,48 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { extractClientIp } from '@/utils/clientIp';
-import { storefrontFetch } from '@/utils/storefrontFetch';
+import { encodedJsonResponse } from '@/utils/apiPayload';
+
+function minimizeOrder(order: any) {
+  if (!order || typeof order !== 'object') return null;
+  return {
+    _id: order._id,
+    orderId: order.orderId,
+    status: order.status,
+    customerName: order.customerName,
+    shippingAddress: order.shippingAddress,
+    isDeliveryChargePaid: order.isDeliveryChargePaid,
+    totalPrice: order.totalPrice,
+    subTotal: order.subTotal,
+    shippingCharge: order.shippingCharge,
+    discount: order.discount,
+    paymentStatus: order.paymentStatus,
+    paymentMethod: order.paymentMethod,
+    createdAt: order.createdAt,
+    items: Array.isArray(order.items)
+      ? order.items.map((item: any) => ({
+          title: item?.title,
+          name: item?.name,
+          quantity: item?.quantity,
+          price: item?.price,
+          image: item?.image,
+          variant: item?.variant,
+          sku: item?.sku,
+        }))
+      : [],
+  };
+}
 
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
   const id = searchParams.get('id');
-  const tenantId = searchParams.get('tenantId');
 
   if (!id) {
-    return NextResponse.json({ success: false, message: 'Missing order ID' }, { status: 400 });
+    return encodedJsonResponse({ success: false, message: 'Missing order ID' }, { status: 400 });
   }
 
   const phone = searchParams.get('phone');
   if (!phone) {
-    return NextResponse.json({ success: false, message: 'Missing phone number' }, { status: 400 });
+    return encodedJsonResponse({ success: false, message: 'Missing phone number' }, { status: 400 });
   }
 
   try {
@@ -43,10 +72,21 @@ export async function GET(req: NextRequest) {
       headers: forwardHeaders
     });
     const data = await res.json();
-    
-    return NextResponse.json(data, { status: res.status });
+
+    const payload = res.ok
+      ? {
+          success: Boolean(data?.success ?? true),
+          message: data?.message,
+          data: minimizeOrder(data?.data),
+        }
+      : {
+          success: false,
+          message: data?.message || 'Order not found',
+        };
+
+    return encodedJsonResponse(payload, { status: res.status });
   } catch (error) {
     console.error('Track Order Proxy Error:', error);
-    return NextResponse.json({ success: false, message: 'Internal server error' }, { status: 500 });
+    return encodedJsonResponse({ success: false, message: 'Internal server error' }, { status: 500 });
   }
 }

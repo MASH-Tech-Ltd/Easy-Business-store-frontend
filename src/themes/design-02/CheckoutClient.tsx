@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { trackEvent } from '@/utils/tracking';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 import { useCheckoutLeadTracker } from '@/hooks/useCheckoutLeadTracker';
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -202,7 +203,7 @@ export default function Design02CheckoutClient({ theme,
         },
       );
 
-      const data = await res.json();
+      const data = await parseEncodedResponse(res);
       if (!res.ok) throw new Error(data.message || "Checkout failed");
       
       if (data?.data) {

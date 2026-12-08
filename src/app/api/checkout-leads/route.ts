@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function POST(req: NextRequest) {
   try {
@@ -38,10 +39,16 @@ export async function POST(req: NextRequest) {
     });
 
     const data = await response.json();
-    
-    return NextResponse.json(data, { status: response.status });
+
+    return encodedJsonResponse(
+      {
+        success: Boolean(data?.success ?? response.ok),
+        leadId: data?.data?._id || data?.leadId,
+      },
+      { status: response.status }
+    );
   } catch (error) {
     console.error('Checkout Leads Proxy Error:', error);
-    return NextResponse.json({ success: false, message: 'Internal Server Error' }, { status: 500 });
+    return encodedJsonResponse({ success: false, message: 'Internal Server Error' }, { status: 500 });
   }
 }

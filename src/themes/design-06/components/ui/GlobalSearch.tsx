@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Search, X, Loader2 } from 'lucide-react';
 import { getSearchThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export default function GlobalSearch06({
   tenantSlug,
@@ -52,7 +53,7 @@ export default function GlobalSearch06({
       setIsOpen(true);
       try {
         const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=8`);
-        const json = await res.json();
+        const json = await parseEncodedResponse(res);
         if (json.data?.data) setResults(json.data.data);
       } catch {
         setResults([]);

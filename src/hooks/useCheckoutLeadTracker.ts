@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export interface CheckoutLeadTrackItem {
   productId?: string | undefined;
@@ -131,8 +132,8 @@ export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void 
         });
         if (res.ok) {
           lastSyncedBodyRef.current = serialized;
-          const json = await res.json().catch(() => null);
-          const returnedId = json?.data?._id;
+          const json = await parseEncodedResponse(res).catch(() => null);
+          const returnedId = json?.leadId || json?.data?._id;
           if (typeof returnedId === 'string' && returnedId) {
             saveCheckoutLeadId(returnedId);
           }

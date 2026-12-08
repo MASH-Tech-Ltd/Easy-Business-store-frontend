@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
 import { getSearchThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 export default function GlobalSearch({ tenantSlug, language = 'en', theme }: { tenantSlug: string, language?: string, theme?: any }) {
   const t = (key: any) => getTranslation(language, key);
@@ -36,7 +37,7 @@ export default function GlobalSearch({ tenantSlug, language = 'en', theme }: { t
       setIsOpen(true);
       try {
         const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&limit=10`);
-        const json = await res.json();
+        const json = await parseEncodedResponse(res);
         if (json.data?.data) setResults(json.data.data);
       } catch (error) {
         console.error('Search failed', error);

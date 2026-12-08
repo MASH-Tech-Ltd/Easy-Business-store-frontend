@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { extractClientIp } from '@/utils/clientIp';
+import { encodedJsonResponse } from '@/utils/apiPayload';
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,7 +8,7 @@ export async function POST(req: NextRequest) {
     try {
       body = await req.json();
     } catch {
-      return NextResponse.json(
+      return encodedJsonResponse(
         { success: false, message: 'Invalid JSON body' },
         { status: 400 }
       );
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
 
     // Basic body sanity check — must be a plain object
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return NextResponse.json(
+      return encodedJsonResponse(
         { success: false, message: 'Invalid request body' },
         { status: 400 }
       );
@@ -56,10 +57,27 @@ export async function POST(req: NextRequest) {
 
     const data = await response.json();
 
-    return NextResponse.json(data, { status: response.status });
+    const minimized = response.ok
+      ? {
+          success: Boolean(data?.success ?? true),
+          message: data?.message,
+          data: data?.data
+            ? {
+                orderId: data.data.orderId,
+                _id: data.data._id,
+                totalPrice: data.data.totalPrice,
+              }
+            : undefined,
+        }
+      : {
+          success: false,
+          message: data?.message || 'Checkout failed',
+        };
+
+    return encodedJsonResponse(minimized, { status: response.status });
   } catch (error) {
     console.error('Checkout Proxy Error:', error);
-    return NextResponse.json(
+    return encodedJsonResponse(
       { success: false, message: 'Internal Server Error' },
       { status: 500 }
     );

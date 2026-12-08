@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { initTracking, trackPageView, StorefrontTrackingConfig } from '@/utils/tracking';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 
 interface StorefrontTrackerProps {
   tenantSlug: string;
@@ -32,7 +33,7 @@ export default function StorefrontTracker({ tenantSlug, initialConfig }: Storefr
         if (!config) {
           const res = await fetch(`/api/storefront/${tenantSlug}/tracking`);
           if (res.ok) {
-            const json = await res.json();
+            const json = await parseEncodedResponse(res);
             config = json.data;
           }
         }
