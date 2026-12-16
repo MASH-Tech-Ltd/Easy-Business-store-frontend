@@ -34,11 +34,11 @@ export default function CartClient05({ theme }: { theme?: any }) {
   }
 
   return (
-    <div className="flex-1 bg-white pt-12 pb-24">
-      <div className="max-w-[1000px] mx-auto px-6 lg:px-12">
-        <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-12 tracking-tight">Your Cart</h1>
+    <div className="flex-1 bg-white pt-5 pb-16 sm:pt-12 sm:pb-24">
+      <div className="max-w-[1000px] mx-auto px-3.5 sm:px-6 lg:px-12">
+        <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-5 sm:mb-12 tracking-tight leading-snug">Your Cart</h1>
         
-        <div className="flex flex-col lg:flex-row gap-16">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-16">
           {/* Cart Items List */}
           <div className="flex-1">
             <div className="hidden md:grid grid-cols-12 gap-6 text-[11px] font-bold text-gray-400 uppercase tracking-widest pb-6 border-b border-gray-100 mb-8">
@@ -107,34 +107,34 @@ export default function CartClient05({ theme }: { theme?: any }) {
 
           {/* Order Summary */}
           <div className="w-full lg:w-[320px] shrink-0">
-            <div className="bg-[#F8F9FA] rounded-[2rem] p-8 border border-gray-100 sticky top-12">
-              <h2 className="text-[13px] font-bold text-gray-400 uppercase tracking-widest mb-6 pb-6 border-b border-gray-200">{t('orderSummary') || 'Order Summary'}</h2>
+            <div className="bg-[#F8F9FA] rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 border border-gray-100 sticky top-12">
+              <h2 className="text-[11px] sm:text-[13px] font-bold text-gray-400 uppercase tracking-widest mb-4 sm:mb-6 pb-3 sm:pb-6 border-b border-gray-200">{t('orderSummary') || 'Order Summary'}</h2>
               
-              <div className="space-y-4 mb-8">
-                <div className="flex justify-between items-center text-sm">
+              <div className="space-y-2.5 sm:space-y-4 mb-4 sm:mb-8">
+                <div className="flex justify-between items-center text-xs sm:text-sm leading-snug">
                   <span className="text-gray-500">{t('subtotal') || 'Subtotal'}</span>
                   <span className="font-semibold text-gray-900">{theme?.currencySymbol || '৳'} {Math.round(subtotal).toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
+                <div className="flex justify-between items-center text-xs sm:text-sm leading-snug">
                   <span className="text-gray-500">{t('shipping') || 'Shipping'}</span>
                   <span className="font-semibold text-gray-900">{theme?.currencySymbol || '৳'} {shippingEstimate.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
+                <div className="flex justify-between items-center text-xs sm:text-sm leading-snug">
                   <span className="text-gray-500">Estimated Taxes</span>
                   <span className="font-semibold text-gray-900">{theme?.currencySymbol || '৳'} {taxEstimate.toLocaleString()}</span>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-gray-200 mb-8">
+              <div className="pt-4 sm:pt-6 border-t border-gray-200 mb-4 sm:mb-8">
                 <div className="flex justify-between items-end">
-                  <span className="font-bold text-gray-900">{t('total') || 'Total'}</span>
-                  <span className="text-2xl font-black text-gray-900 tracking-tight">{theme?.currencySymbol || '৳'} {total.toLocaleString()}</span>
+                  <span className="text-sm sm:text-base font-bold text-gray-900">{t('total') || 'Total'}</span>
+                  <span className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight">{theme?.currencySymbol || '৳'} {total.toLocaleString()}</span>
                 </div>
               </div>
 
               <Link prefetch={false} href="/checkout" 
                 style={theme?.primaryColor ? { backgroundColor: theme.primaryColor } : {}}
-                className="w-full bg-black text-white px-6 py-4 rounded-full font-semibold hover:bg-gray-800 transition-colors shadow-lg flex items-center justify-center gap-2">
+                className="w-full bg-black text-white px-5 py-2.5 sm:px-6 sm:py-4 text-xs sm:text-sm rounded-full font-semibold hover:bg-gray-800 transition-colors shadow-sm flex items-center justify-center gap-2">
                 Proceed to Checkout <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

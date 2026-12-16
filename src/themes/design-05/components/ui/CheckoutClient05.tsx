@@ -361,21 +361,21 @@ export default function CheckoutClient05({
 
   return (
     <div className="flex-1 bg-[#F8F9FA] font-sans">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-12 py-12 flex flex-col-reverse lg:flex-row gap-12 lg:gap-24">
+      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-12 py-5 sm:py-12 flex flex-col-reverse lg:flex-row gap-6 sm:gap-12 lg:gap-24">
         {/* Left: Form */}
         <div className="flex-1">
           <form
             id="checkout-form"
             onSubmit={handleSubmit}
-            className="space-y-12"
+            className="space-y-6 sm:space-y-12"
           >
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-6 tracking-tight">
+              <h2 className="text-base sm:text-xl font-bold text-gray-900 mb-3 sm:mb-6 tracking-tight leading-snug">
                 Contact Information
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     Email Address
                   </label>
                   <input
@@ -386,17 +386,17 @@ export default function CheckoutClient05({
                       if (fieldErrors.email)
                         setFieldErrors((prev) => ({ ...prev, email: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.email?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm placeholder:text-gray-300`}
+                    className={`w-full bg-white border ${fieldErrors.email?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm placeholder:text-gray-300`}
                     placeholder="hello@example.com"
                   />
                   {fieldErrors.email?.[0] && (
-                    <p className="text-xs text-red-500 mt-2 font-medium">
+                    <p className="text-xs text-red-500 mt-1.5 sm:mt-2 font-medium">
                       {fieldErrors.email[0]}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     Phone Number
                   </label>
                   <input
@@ -407,11 +407,11 @@ export default function CheckoutClient05({
                       if (fieldErrors.phone)
                         setFieldErrors((prev) => ({ ...prev, phone: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.phone?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm placeholder:text-gray-300`}
+                    className={`w-full bg-white border ${fieldErrors.phone?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm placeholder:text-gray-300`}
                     placeholder="+880 1XXXXXXXXX"
                   />
                   {fieldErrors.phone?.[0] && (
-                    <p className="text-xs text-red-500 mt-2 font-medium">
+                    <p className="text-xs text-red-500 mt-1.5 sm:mt-2 font-medium">
                       {fieldErrors.phone[0]}
                     </p>
                   )}
@@ -420,12 +420,12 @@ export default function CheckoutClient05({
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-6 tracking-tight">
+              <h2 className="text-base sm:text-xl font-bold text-gray-900 mb-3 sm:mb-6 tracking-tight leading-snug">
                 Shipping Address
               </h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     First Name
                   </label>
                   <input
@@ -436,7 +436,7 @@ export default function CheckoutClient05({
                       if (fieldErrors.firstName)
                         setFieldErrors((prev) => ({ ...prev, firstName: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.firstName?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
+                    className={`w-full bg-white border ${fieldErrors.firstName?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
                   />
                   {fieldErrors.firstName?.[0] && (
                     <p className="text-xs text-red-500 mt-2 font-medium">
@@ -445,7 +445,7 @@ export default function CheckoutClient05({
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     Last Name
                   </label>
                   <input
@@ -456,7 +456,7 @@ export default function CheckoutClient05({
                       if (fieldErrors.lastName)
                         setFieldErrors((prev) => ({ ...prev, lastName: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.lastName?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
+                    className={`w-full bg-white border ${fieldErrors.lastName?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
                   />
                   {fieldErrors.lastName?.[0] && (
                     <p className="text-xs text-red-500 mt-2 font-medium">
@@ -465,7 +465,7 @@ export default function CheckoutClient05({
                   )}
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     Street Address
                   </label>
                   <input
@@ -476,7 +476,7 @@ export default function CheckoutClient05({
                       if (fieldErrors.address)
                         setFieldErrors((prev) => ({ ...prev, address: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.address?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
+                    className={`w-full bg-white border ${fieldErrors.address?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm`}
                   />
                   {fieldErrors.address?.[0] && (
                     <p className="text-xs text-red-500 mt-2 font-medium">
@@ -485,7 +485,7 @@ export default function CheckoutClient05({
                   )}
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                     Division
                   </label>
                   <select
@@ -497,7 +497,7 @@ export default function CheckoutClient05({
                       if (fieldErrors.division)
                         setFieldErrors((prev) => ({ ...prev, division: [] }));
                     }}
-                    className={`w-full bg-white border ${fieldErrors.division?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
+                    className={`w-full bg-white border ${fieldErrors.division?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
                   >
                     <option value="" disabled>
                       Select Division
@@ -516,7 +516,7 @@ export default function CheckoutClient05({
                 </div>
                 {division && (
                   <div className="col-span-2 sm:col-span-1">
-                    <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                    <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                       District
                     </label>
                     <select
@@ -527,7 +527,7 @@ export default function CheckoutClient05({
                         if (fieldErrors.district)
                           setFieldErrors((prev) => ({ ...prev, district: [] }));
                       }}
-                      className={`w-full bg-white border ${fieldErrors.district?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
+                      className={`w-full bg-white border ${fieldErrors.district?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
                     >
                       <option value="" disabled>
                         Select District
@@ -547,7 +547,7 @@ export default function CheckoutClient05({
                 )}
                 {district && (
                   <div className="col-span-2 sm:col-span-1">
-                    <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                    <label className="block text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-widest leading-tight mb-1 sm:mb-2">
                       Subdistrict / Thana
                     </label>
                     <select
@@ -557,7 +557,7 @@ export default function CheckoutClient05({
                         if (fieldErrors.upazila)
                           setFieldErrors((prev) => ({ ...prev, upazila: [] }));
                       }}
-                      className={`w-full bg-white border ${fieldErrors.upazila?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
+                      className={`w-full bg-white border ${fieldErrors.upazila?.length ? "border-red-500" : "border-gray-200"} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3.5 text-xs sm:text-sm leading-snug focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all shadow-sm appearance-none`}
                     >
                       <option value="" disabled>
                         Select Subdistrict
@@ -678,8 +678,8 @@ export default function CheckoutClient05({
               onRemove={() => setAppliedCoupon(null)}
             />
 
-            <div className="space-y-4 mb-8">
-              <div className="flex justify-between text-sm">
+            <div className="space-y-2.5 sm:space-y-4 mb-5 sm:mb-8">
+              <div className="flex justify-between text-xs sm:text-sm leading-snug">
                 <span className="text-gray-500">
                   {t("subtotal") || "Subtotal"}
                 </span>
@@ -716,18 +716,18 @@ export default function CheckoutClient05({
               </div>
             </div>
 
-            <div className="border-t border-gray-100 pt-6">
+            <div className="border-t border-gray-100 pt-4 sm:pt-6">
               <div className="flex justify-between items-end">
-                <span className="font-bold text-gray-900 tracking-tight">
+                <span className="text-sm sm:text-base font-bold text-gray-900 tracking-tight">
                   {t("total") || "Total"}
                 </span>
-                <span className="text-3xl font-black text-gray-900 tracking-tighter">
+                <span className="text-xl sm:text-3xl font-black text-gray-900 tracking-tighter">
                   {theme?.currencySymbol || "৳"} {total.toLocaleString()}
                 </span>
               </div>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-5 sm:mt-8">
               <button
                 type="submit"
                 form="checkout-form"
@@ -739,7 +739,7 @@ export default function CheckoutClient05({
                       ? { backgroundColor: theme.primaryColor }
                       : {}
                 }
-                className="w-full bg-black text-white px-6 py-5 rounded-full font-bold text-[15px] hover:bg-gray-800 transition-colors shadow-lg disabled:opacity-70 flex items-center justify-center gap-2"
+                className="w-full bg-black text-white px-5 py-3 sm:px-6 sm:py-5 rounded-full font-bold text-xs sm:text-[15px] hover:bg-gray-800 transition-colors shadow-md disabled:opacity-70 flex items-center justify-center gap-2"
               >
                 {isProcessing
                   ? "Processing Order..."

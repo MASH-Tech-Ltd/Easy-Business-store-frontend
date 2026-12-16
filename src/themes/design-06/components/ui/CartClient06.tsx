@@ -39,13 +39,13 @@ export default function CartClient06({ theme }: { theme?: any }) {
   }
 
   return (
-    <div className="flex-1 bg-white py-8 sm:py-14">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12">
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 mb-8 sm:mb-12 tracking-tight">
+    <div className="flex-1 bg-white py-5 sm:py-14">
+      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-12">
+        <h1 className="font-heading text-xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-12 tracking-tight leading-snug">
           Shopping Bag ({items.length})
         </h1>
 
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 lg:gap-14">
           {/* Items Table */}
           <div className="flex-1">
             <div className="hidden md:grid grid-cols-12 gap-4 text-xs font-bold text-gray-400 uppercase tracking-widest pb-4 border-b border-gray-100 mb-6">
@@ -144,12 +144,12 @@ export default function CartClient06({ theme }: { theme?: any }) {
 
           {/* Order Summary Sidebar */}
           <div className="w-full lg:w-80 shrink-0">
-            <div className="bg-[#FAFAFA] rounded-2xl p-6 border border-gray-100 shadow-xs space-y-4">
-              <h3 className="font-heading text-lg font-bold text-gray-900 pb-3 border-b border-gray-200">
+            <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-xs space-y-3 sm:space-y-4">
+              <h3 className="font-heading text-sm sm:text-lg font-bold text-gray-900 pb-2.5 sm:pb-3 border-b border-gray-200 leading-snug">
                 Order Summary
               </h3>
 
-              <div className="space-y-2.5 text-xs sm:text-sm text-gray-600">
+              <div className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-gray-600 leading-snug">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span className="font-semibold text-gray-900">
@@ -164,9 +164,9 @@ export default function CartClient06({ theme }: { theme?: any }) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-200 flex justify-between items-baseline">
-                <span className="font-bold text-base text-gray-900">Total</span>
-                <span className="font-bold text-xl text-gray-900">
+              <div className="pt-3 sm:pt-4 border-t border-gray-200 flex justify-between items-baseline">
+                <span className="font-bold text-sm sm:text-base text-gray-900">Total</span>
+                <span className="font-bold text-base sm:text-xl text-gray-900">
                   {theme?.currencySymbol || '৳'}{' '}{total.toLocaleString()}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
               <Link
                 prefetch={false}
                 href="/checkout"
-                className="w-full py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md mt-4 cursor-pointer"
+                className="w-full py-2.5 sm:py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm mt-3 sm:mt-4 cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />

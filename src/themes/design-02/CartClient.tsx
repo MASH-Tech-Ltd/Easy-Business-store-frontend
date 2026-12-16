@@ -14,7 +14,7 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
 
   return (
     <>
-      <main className="max-w-7xl mx-auto px-8 py-20 flex-1 w-full">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-8 py-5 sm:py-20 flex-1 w-full">
         {cartItems.length === 0 ? (
           <div className="text-center py-24 bg-gray-50 rounded-xl">
             <div className="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center mb-6 shadow-sm text-gray-400">
@@ -32,32 +32,32 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col lg:flex-row gap-12">
+          <div className="flex flex-col lg:flex-row gap-6 sm:gap-12">
             <div className="flex-1">
-              <h2 className="text-3xl font-light tracking-tight text-gray-900 mb-8">
+              <h2 className="text-lg sm:text-3xl font-light tracking-tight leading-snug text-gray-900 mb-4 sm:mb-8">
                 Your Bag ({totalItems})
               </h2>
               <div className="divide-y divide-gray-100 border-t border-gray-100">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="py-6 flex flex-row items-center gap-4 sm:gap-8 group">
-                    <div className="w-16 h-16 sm:w-32 sm:h-32 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
+                  <div key={item.id} className="py-3.5 sm:py-6 flex flex-row items-center gap-3 sm:gap-8 group">
+                    <div className="w-14 h-14 sm:w-32 sm:h-32 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden shrink-0">
                       {item.image ? (
                         <img src={getCartThumbnailUrl(item.image)} alt={item.title} className="w-full h-full object-cover mix-blend-multiply" />
                       ) : (
-                        <span className="text-gray-400 text-xs sm:text-sm">No Image</span>
+                        <span className="text-gray-400 text-[10px] sm:text-sm">No Image</span>
                       )}
                     </div>
                     
                     <div className="flex-1 flex flex-col text-left">
-                      <h3 className="text-sm sm:text-lg font-medium text-gray-900 mb-1 sm:mb-2 line-clamp-2">{item.title}</h3>
+                      <h3 className="text-xs sm:text-lg font-medium text-gray-900 leading-snug mb-1 sm:mb-2 line-clamp-2">{item.title}</h3>
                       {(item.color || item.size) && (
-                        <p className="text-xs font-medium text-gray-500 mb-1">
+                        <p className="text-[11px] sm:text-xs font-medium text-gray-500 mb-1">
                           {item.color ? `Color: ${item.color}` : ''}
                           {item.color && item.size ? ' • ' : ''}
                           {item.size ? `Size: ${item.size}` : ''}
                         </p>
                       )}
-                      <div className="text-sm sm:text-xl font-light text-gray-900">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
+                      <div className="text-xs sm:text-xl font-medium sm:font-light text-gray-900 leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-8 justify-end shrink-0">
@@ -93,10 +93,10 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
             </div>
 
             <div className="lg:w-[380px] shrink-0">
-              <div className="bg-gray-50 rounded-2xl p-8 sticky top-28">
-                <h2 className="text-xl font-medium text-gray-900 mb-8">{t('orderSummary') || 'Order Summary'}</h2>
+              <div className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-8 sticky top-28">
+                <h2 className="text-sm sm:text-xl font-semibold sm:font-medium text-gray-900 mb-4 sm:mb-8 leading-snug">{t('orderSummary') || 'Order Summary'}</h2>
                 
-                <div className="space-y-4 mb-8 text-sm">
+                <div className="space-y-2.5 sm:space-y-4 mb-4 sm:mb-8 text-xs sm:text-sm leading-snug">
                   <div className="flex justify-between text-gray-600">
                     <span>{t('subtotal') || 'Subtotal'}</span>
                     <span className="font-medium text-gray-900">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
@@ -105,8 +105,8 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
                     <span>{t('shipping') || 'Shipping'}</span>
                     <span className="font-medium text-gray-900">{t('calculatedAtCheckout') || 'Calculated at checkout'}</span>
                   </div>
-                  <div className="h-px bg-gray-200 w-full my-4"></div>
-                  <div className="flex justify-between text-lg font-medium text-gray-900">
+                  <div className="h-px bg-gray-200 w-full my-2.5 sm:my-4"></div>
+                  <div className="flex justify-between text-sm sm:text-lg font-semibold sm:font-medium text-gray-900">
                     <span>{t('total') || 'Total'}</span>
                     <span>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
                   </div>
@@ -114,7 +114,7 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
 
                 <Link prefetch={false} 
                   href="/checkout" 
-                  className="w-full py-4 bg-gray-900 text-white font-medium rounded-md hover:bg-gray-800 transition-colors shadow-md flex justify-center items-center gap-2"
+                  className="w-full py-2.5 sm:py-4 bg-gray-900 text-white text-xs sm:text-sm font-medium rounded-md hover:bg-gray-800 transition-colors shadow-sm flex justify-center items-center gap-2"
                 >
                   {t('proceedToCheckout') || 'Proceed to Checkout'}
                 </Link>

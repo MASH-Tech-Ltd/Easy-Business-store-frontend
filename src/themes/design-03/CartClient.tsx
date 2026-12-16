@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -35,15 +35,15 @@ export default function CartClient03({ theme }: { theme?: any }) {
 
   return (
     <main className="lg:ml-64 flex-1 w-full bg-[#050505] border-l border-white/10 min-h-screen">
-      <div className="w-full px-8 py-4 flex items-center text-xs font-mono uppercase tracking-widest text-gray-500 gap-3 border-b border-white/10 bg-black">
+      <div className="w-full px-4 sm:px-8 py-2.5 sm:py-4 flex items-center text-[10px] sm:text-xs font-mono uppercase tracking-widest leading-tight text-gray-500 gap-2 sm:gap-3 border-b border-white/10 bg-black">
         <Link prefetch={false} href="/" className="hover:text-cyan-400 transition-colors">ROOT</Link>
         <span className="text-white/20">/</span>
         <span className="text-white">CART</span>
       </div>
 
-      <div className="p-8 md:p-12 border-b border-white/10 bg-black">
-        <div className="text-[10px] text-cyan-400 font-mono mb-2 uppercase tracking-widest">TRANSACTION PENDING</div>
-        <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white">CART [ {totalItems} ]</h2>
+      <div className="p-4 sm:p-8 md:p-12 border-b border-white/10 bg-black">
+        <div className="text-[10px] text-cyan-400 font-mono mb-1 sm:mb-2 uppercase tracking-widest leading-tight">TRANSACTION PENDING</div>
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-tight text-white">CART [ {totalItems} ]</h2>
       </div>
 
       <div className="flex flex-col lg:flex-row border-b border-white/10 h-full">
@@ -83,9 +83,9 @@ export default function CartClient03({ theme }: { theme?: any }) {
 
         {/* Summary */}
         <div className="lg:w-96 shrink-0 bg-black">
-          <div className="p-8 md:p-12 sticky top-0">
-            <h3 className="text-[10px] font-black text-cyan-400 uppercase tracking-widest mb-8 border-b border-white/10 pb-4">{t('orderSummary') || 'Order Summary'}</h3>
-            <div className="space-y-6 mb-8 text-xs font-mono uppercase tracking-widest">
+          <div className="p-4 sm:p-8 md:p-12 sticky top-0">
+            <h3 className="text-[10px] font-black text-cyan-400 uppercase tracking-widest mb-4 sm:mb-8 border-b border-white/10 pb-3 sm:pb-4">{t('orderSummary') || 'Order Summary'}</h3>
+            <div className="space-y-3 sm:space-y-6 mb-5 sm:mb-8 text-[11px] sm:text-xs font-mono uppercase tracking-widest leading-snug">
               <div className="flex justify-between text-gray-500">
                 <span>SUBTOTAL [{totalItems}]</span>
                 <span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
@@ -94,14 +94,14 @@ export default function CartClient03({ theme }: { theme?: any }) {
                 <span>DELIVERY</span>
                 <span className="text-white">{theme?.currencySymbol || '৳'}{' '}120</span>
               </div>
-              <div className="pt-6 border-t border-white/10 flex justify-between text-white font-black text-xl tracking-tighter">
+              <div className="pt-4 sm:pt-6 border-t border-white/10 flex justify-between text-white font-black text-base sm:text-xl tracking-tighter">
                 <span>{t('total') || 'Total'}</span>
                 <span className="text-cyan-400">{theme?.currencySymbol || '৳'}{' '}{(totalPrice + 120).toLocaleString()}</span>
               </div>
             </div>
             <button
               onClick={() => router.push('/checkout')}
-              className="w-full bg-cyan-400 text-black font-black py-5 hover:bg-white transition-colors text-xs uppercase tracking-[0.2em] border border-cyan-400 hover:border-white mb-4"
+              className="w-full bg-cyan-400 text-black font-black py-3 sm:py-5 hover:bg-white transition-colors text-[11px] sm:text-xs uppercase tracking-[0.2em] border border-cyan-400 hover:border-white mb-3 sm:mb-4"
             >
               [ INITIALIZE CHECKOUT ]
             </button>

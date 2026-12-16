@@ -326,29 +326,29 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] pb-20 font-sans">
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-5 sm:p-8 md:p-6 lg:p-12 flex flex-col md:flex-row gap-8 md:gap-6 lg:gap-20">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-12 w-full">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 sm:p-8 md:p-6 lg:p-12 flex flex-col md:flex-row gap-6 sm:gap-8 md:gap-6 lg:gap-20">
           {/* Left Column: Form */}
-          <div className="flex-1 space-y-8 sm:space-y-10 min-w-0">
-            <h1 className="text-xl font-bold text-primary">
+          <div className="flex-1 space-y-5 sm:space-y-10 min-w-0">
+            <h1 className="text-base sm:text-xl font-bold text-primary leading-snug">
               {t("placeOrder")}
             </h1>
 
             {/* Contact */}
             <section>
-              <h2 className="text-sm font-bold text-gray-900 mb-4">
+              <h2 className="text-xs sm:text-sm font-bold text-gray-900 leading-snug mb-2.5 sm:mb-4">
                 {t("contact")}
               </h2>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                   {t("phoneNumber")}
                 </label>
                 <div
                   className={`flex rounded-md border bg-white overflow-hidden focus-within:ring-1 focus-within:ring-primary ${fieldErrors.phone?.length ? "border-red-500" : "border-gray-200"}`}
                 >
-                  <div className="flex items-center px-4 border-r border-gray-200 bg-gray-50 shrink-0">
-                    <span className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                      <div className="w-4 h-4 bg-green-700 rounded-full flex items-center justify-center overflow-hidden">
+                  <div className="flex items-center px-2.5 sm:px-4 border-r border-gray-200 bg-gray-50 shrink-0">
+                    <span className="text-xs sm:text-sm font-medium text-gray-700 flex items-center gap-1.5 sm:gap-2 leading-tight">
+                      <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 bg-green-700 rounded-full flex items-center justify-center overflow-hidden">
                         <div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div>
                       </div>
                       (+880)
@@ -363,7 +363,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                         setFieldErrors((prev) => ({ ...prev, phone: [] }));
                     }}
                     placeholder="Phone number"
-                    className="flex-1 min-w-0 block w-full px-4 py-3 text-sm focus:outline-none"
+                    className="flex-1 min-w-0 block w-full px-3 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none"
                   />
                 </div>
                 {fieldErrors.phone?.[0] && (
@@ -376,12 +376,12 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
 
             {/* Personal Info */}
             <section>
-              <h2 className="text-sm font-bold text-gray-900 mb-4">
+              <h2 className="text-xs sm:text-sm font-bold text-gray-900 leading-snug mb-2.5 sm:mb-4">
                 {t("personalInfo")}
               </h2>
-              <div className="space-y-5">
+              <div className="space-y-3 sm:space-y-5">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                  <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                     {t("fullName")}
                   </label>
                   <input
@@ -393,7 +393,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                         setFieldErrors((prev) => ({ ...prev, fullName: [] }));
                     }}
                     placeholder="Full Name"
-                    className={`block w-full px-4 py-3 border rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary ${fieldErrors.fullName?.length ? "border-red-500" : "border-gray-200"}`}
+                    className={`block w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-md text-xs sm:text-sm leading-snug focus:outline-none focus:ring-1 focus:ring-primary ${fieldErrors.fullName?.length ? "border-red-500" : "border-gray-200"}`}
                   />
                   {fieldErrors.fullName?.[0] && (
                     <p className="text-xs text-red-500 mt-1">
@@ -403,7 +403,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                  <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                     {t("address")}
                   </label>
                   <input
@@ -415,7 +415,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                         setFieldErrors((prev) => ({ ...prev, address: [] }));
                     }}
                     placeholder="Address"
-                    className={`block w-full px-4 py-3 border rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary ${fieldErrors.address?.length ? "border-red-500" : "border-gray-200"}`}
+                    className={`block w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-md text-xs sm:text-sm leading-snug focus:outline-none focus:ring-1 focus:ring-primary ${fieldErrors.address?.length ? "border-red-500" : "border-gray-200"}`}
                   />
                   {fieldErrors.address?.[0] && (
                     <p className="text-xs text-red-500 mt-1">
@@ -425,7 +425,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                  <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                     {t("selectDivision")}
                   </label>
                   <select
@@ -437,7 +437,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                       if (fieldErrors.division)
                         setFieldErrors((prev) => ({ ...prev, division: [] }));
                     }}
-                    className={`block w-full px-4 py-3 border rounded-md text-sm text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.division?.length ? "border-red-500" : "border-gray-200"}`}
+                    className={`block w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-md text-xs sm:text-sm leading-snug text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.division?.length ? "border-red-500" : "border-gray-200"}`}
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                       backgroundPosition: "right 0.5rem center",
@@ -463,7 +463,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
 
                 {division && (
                   <div className="space-y-1">
-                    <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                    <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                       Select District
                     </label>
                     <select
@@ -474,7 +474,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                         if (fieldErrors.district)
                           setFieldErrors((prev) => ({ ...prev, district: [] }));
                       }}
-                      className={`block w-full px-4 py-3 border rounded-md text-sm text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.district?.length ? "border-red-500" : "border-gray-200"}`}
+                      className={`block w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-md text-xs sm:text-sm leading-snug text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.district?.length ? "border-red-500" : "border-gray-200"}`}
                       style={{
                         backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                         backgroundPosition: "right 0.5rem center",
@@ -499,7 +499,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
 
                 {district && (
                   <div className="space-y-1">
-                    <label className="text-[11px] font-semibold text-gray-600 uppercase tracking-wide">
+                    <label className="text-[10px] sm:text-[11px] font-semibold text-gray-600 uppercase tracking-wide leading-tight">
                       Select Subdistrict / Thana
                     </label>
                     <select
@@ -509,7 +509,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                         if (fieldErrors.upazila)
                           setFieldErrors((prev) => ({ ...prev, upazila: [] }));
                       }}
-                      className={`block w-full px-4 py-3 border rounded-md text-sm text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.upazila?.length ? "border-red-500" : "border-gray-200"}`}
+                      className={`block w-full px-3 py-2 sm:px-4 sm:py-3 border rounded-md text-xs sm:text-sm leading-snug text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary bg-white appearance-none ${fieldErrors.upazila?.length ? "border-red-500" : "border-gray-200"}`}
                       style={{
                         backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                         backgroundPosition: "right 0.5rem center",
@@ -536,17 +536,17 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
 
             {/* Payment Options */}
             <section>
-              <h2 className="text-sm font-bold text-gray-900 mb-4">
+              <h2 className="text-xs sm:text-sm font-bold text-gray-900 leading-snug mb-2.5 sm:mb-4">
                 {t("paymentOptions")}
               </h2>
-              <div className="border border-primary bg-gray-50 rounded-lg p-5 relative cursor-pointer flex items-center justify-between shadow-sm">
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-semibold text-gray-900 text-sm">
+              <div className="border border-primary bg-gray-50 rounded-lg p-3.5 sm:p-5 relative cursor-pointer flex items-center justify-between shadow-sm">
+                <div className="flex flex-col gap-1">
+                  <span className="font-semibold text-gray-900 text-xs sm:text-sm leading-snug">
                     {t("cashOnDelivery")}
                   </span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-primary">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="text-xs sm:text-sm font-bold text-primary leading-snug">
                     {shippingZoneName ? `${shippingZoneName} ` : ''}+{totalPrice > 0 ? deliveryCharge.toLocaleString() : 0} {t("bdt")}
                   </span>
                   <div className="w-5 h-5 bg-primary rounded-full flex items-center justify-center text-white shrink-0">
@@ -665,8 +665,8 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
               />
 
               {/* Totals Summary */}
-              <div className="space-y-3 pt-4 border-t border-gray-100">
-                <div className="flex justify-between text-[13px] text-gray-600">
+              <div className="space-y-2 sm:space-y-3 pt-3 sm:pt-4 border-t border-gray-100">
+                <div className="flex justify-between text-xs sm:text-[13px] text-gray-600 leading-snug">
                   <span>{t("subTotal")}</span>
                   <span className="font-bold text-gray-900">
                     {totalPrice.toLocaleString()} {t("bdt")}
@@ -692,7 +692,7 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                       : `${totalPrice > 0 ? effectiveDeliveryCharge.toLocaleString() : 0} ${t("bdt")}`}
                   </span>
                 </div>
-                <div className="pt-4 flex justify-between text-sm font-black text-gray-900">
+                <div className="pt-3 sm:pt-4 flex justify-between text-sm font-black text-gray-900">
                   <span>{t("total")}</span>
                   <span>
                     {grandTotal.toLocaleString()} {t("bdt")}
@@ -709,19 +709,19 @@ export default function CheckoutClient({ storeInfo, theme }: { storeInfo?: any; 
                   value={deliveryNote}
                   onChange={(e) => setDeliveryNote(e.target.value)}
                   placeholder={t("deliveryInstructions")}
-                  className="w-full bg-white border border-gray-200 rounded-lg p-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary h-20 resize-none shadow-sm"
+                  className="w-full bg-white border border-gray-200 rounded-lg p-2.5 sm:p-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary h-16 sm:h-20 resize-none shadow-sm"
                 ></textarea>
               </div>
             </div>
 
             {/* Confirm Order Button */}
-            <div className="pt-8 mt-auto">
+            <div className="pt-4 sm:pt-8 mt-auto">
               <button
                 onClick={handleCheckout}
                 disabled={
                   !mounted || status === "processing" || cartItems.length === 0
                 }
-                className="w-full bg-primary hover:bg-primary text-white font-bold py-3.5 rounded-lg transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-sm"
+                className="w-full bg-primary hover:bg-primary text-white font-bold py-2.5 sm:py-3.5 rounded-lg transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-xs sm:text-sm"
               >
                 {status === "processing" ? "Processing..." : t("confirmOrder")}
               </button>

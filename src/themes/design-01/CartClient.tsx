@@ -15,7 +15,7 @@ export default function CartClient() {
 
   return (
     <>
-      <main className="max-w-[1400px] mx-auto px-6 py-12 flex-1 w-full">
+      <main className="max-w-[1400px] mx-auto px-3.5 sm:px-6 py-4 sm:py-12 flex-1 w-full">
         {cartItems.length === 0 ? (
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-16 flex flex-col items-center justify-center text-center">
             <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 text-gray-400">
@@ -33,10 +33,10 @@ export default function CartClient() {
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col lg:flex-row gap-8">
+          <div className="flex flex-col lg:flex-row gap-5 sm:gap-8">
             <div className="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-              <div className="p-6 border-b border-gray-100">
-                <h2 className="text-xl font-bold text-gray-900">{t('cartItems')} ({totalItems})</h2>
+              <div className="px-4 py-3.5 sm:p-6 border-b border-gray-100">
+                <h2 className="text-base sm:text-xl font-bold text-gray-900 leading-snug">{t('cartItems')} ({totalItems})</h2>
               </div>
               <div className="divide-y divide-gray-100">
                 {cartItems.map((item) => (
@@ -46,8 +46,8 @@ export default function CartClient() {
                     </div>
                     
                     <div className="flex-1 flex flex-col w-full text-left">
-                      <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-900 line-clamp-2 mb-1 sm:mb-2">{item.title}</h3>
-                      <div className="text-sm sm:text-lg font-bold text-[#D3100B]">{item.price.toLocaleString()} {t('bdt')}</div>
+                      <h3 className="text-xs sm:text-base md:text-lg font-semibold text-gray-900 line-clamp-2 leading-snug mb-1 sm:mb-2">{item.title}</h3>
+                      <div className="text-xs sm:text-lg font-bold text-[#D3100B] leading-snug">{item.price.toLocaleString()} {t('bdt')}</div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6 shrink-0">
@@ -83,10 +83,10 @@ export default function CartClient() {
             </div>
 
             <div className="lg:w-96 shrink-0">
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sticky top-28">
-                <h2 className="text-xl font-bold text-gray-900 mb-6">{t('orderSummary')}</h2>
+              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6 sticky top-28">
+                <h2 className="text-base sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6 leading-snug">{t('orderSummary')}</h2>
                 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-2.5 sm:space-y-4 mb-4 sm:mb-6 text-xs sm:text-sm leading-snug">
                   <div className="flex justify-between text-gray-600">
                     <span>{t('subtotal')} ({totalItems} {t('items')})</span>
                     <span className="font-semibold text-gray-900">{totalPrice.toLocaleString()} {t('bdt')}</span>
@@ -96,7 +96,7 @@ export default function CartClient() {
                     <span className="font-semibold text-gray-900">{t('calculatedAtCheckout')}</span>
                   </div>
                   <div className="h-px bg-gray-100 w-full my-2"></div>
-                  <div className="flex justify-between text-lg font-bold text-gray-900">
+                  <div className="flex justify-between text-sm sm:text-lg font-bold text-gray-900">
                     <span>{t('total')}</span>
                     <span className="text-[#D3100B]">{totalPrice.toLocaleString()} {t('bdt')}</span>
                   </div>
@@ -104,7 +104,7 @@ export default function CartClient() {
 
                 <Link prefetch={false} 
                   href="/checkout" 
-                  className="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary transition-colors shadow-md flex justify-center items-center gap-2"
+                  className="w-full py-2.5 sm:py-4 bg-primary text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-primary transition-colors shadow-sm flex justify-center items-center gap-2"
                 >
                   {t('proceedToCheckout')}
                 </Link>

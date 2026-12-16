@@ -334,22 +334,22 @@ export default function CheckoutClient06({
   }
 
   return (
-    <div className="flex-1 bg-white py-8 sm:py-14">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12">
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 mb-8 sm:mb-12 tracking-tight">
+    <div className="flex-1 bg-white py-5 sm:py-14">
+      <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-12">
+        <h1 className="font-heading text-xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-12 tracking-tight leading-snug">
           Checkout
         </h1>
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14">
           {/* Customer & Shipping Form (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="bg-[#FAFAFA] rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-6">
-              <h2 className="font-heading text-xl font-bold text-gray-900 pb-3 border-b border-gray-200">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+            <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-8 border border-gray-100 shadow-xs space-y-4 sm:space-y-6">
+              <h2 className="font-heading text-base sm:text-xl font-bold text-gray-900 pb-2 sm:pb-3 border-b border-gray-200 leading-snug">
                 1. Delivery Details
               </h2>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                   Full Name *
                 </label>
                 <input
@@ -358,7 +358,7 @@ export default function CheckoutClient06({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Fatima Rahman"
-                  className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
+                  className="w-full px-3 py-2 sm:px-4 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black"
                 />
                 {fieldErrors.fullName && (
                   <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.fullName[0]}</p>
@@ -367,7 +367,7 @@ export default function CheckoutClient06({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                     Mobile Phone Number *
                   </label>
                   <input
@@ -376,7 +376,7 @@ export default function CheckoutClient06({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="01XXXXXXXXX"
-                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 sm:px-4 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black"
                   />
                   {fieldErrors.phone && (
                     <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.phone[0]}</p>
@@ -384,7 +384,7 @@ export default function CheckoutClient06({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                     Email Address (Optional)
                   </label>
                   <input
@@ -392,7 +392,7 @@ export default function CheckoutClient06({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 sm:px-4 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black"
                   />
                   {fieldErrors.email && (
                     <p className="text-[11px] text-rose-600 mt-1">{fieldErrors.email[0]}</p>
@@ -403,13 +403,13 @@ export default function CheckoutClient06({
               {/* Bangladesh Location Selectors */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                     Division *
                   </label>
                   <select
                     value={division}
                     onChange={(e) => handleDivisionChange(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black cursor-pointer"
+                    className="w-full px-3 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black cursor-pointer"
                   >
                     {divisionsList.map((d) => (
                       <option key={d} value={d}>{d}</option>
@@ -418,14 +418,14 @@ export default function CheckoutClient06({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                     District *
                   </label>
                   <select
                     value={district}
                     onChange={(e) => handleDistrictChange(e.target.value)}
                     required
-                    className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black cursor-pointer"
+                    className="w-full px-3 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black cursor-pointer"
                   >
                     <option value="">Select District</option>
                     {districtsList.map((d) => (
@@ -438,7 +438,7 @@ export default function CheckoutClient06({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
+                  <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
                     Thana / Upazila *
                   </label>
                   <select
@@ -446,7 +446,7 @@ export default function CheckoutClient06({
                     onChange={(e) => setUpazila(e.target.value)}
                     required
                     disabled={!district}
-                    className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-black cursor-pointer disabled:bg-gray-100"
+                    className="w-full px-3 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black cursor-pointer disabled:bg-gray-100"
                   >
                     <option value="">Select Thana</option>
                     {upazilasList.map((u) => (
@@ -497,8 +497,8 @@ export default function CheckoutClient06({
 
           {/* Order Summary & Submit Button (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="bg-[#FAFAFA] rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-6 sticky top-28">
-              <h3 className="font-heading text-lg font-bold text-gray-900 pb-3 border-b border-gray-200">
+            <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-8 border border-gray-100 shadow-xs space-y-4 sm:space-y-6 sticky top-28">
+              <h3 className="font-heading text-sm sm:text-lg font-bold text-gray-900 pb-2.5 sm:pb-3 border-b border-gray-200 leading-snug">
                 Order Review ({items.length} items)
               </h3>
 
@@ -572,9 +572,9 @@ export default function CheckoutClient06({
                         : 'Free'}
                   </span>
                 </div>
-                <div className="flex justify-between pt-3 border-t border-gray-200 text-base font-bold text-gray-900">
+                <div className="flex justify-between pt-3 border-t border-gray-200 text-sm sm:text-base font-bold text-gray-900">
                   <span>Total Amount</span>
-                  <span className="text-xl">
+                  <span className="text-base sm:text-xl">
                     {theme?.currencySymbol || '৳'}{' '}{total.toLocaleString()}
                   </span>
                 </div>
@@ -583,7 +583,7 @@ export default function CheckoutClient06({
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-2.5 sm:py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isProcessing ? 'Processing Order...' : 'Confirm Order (Cash on Delivery)'}
               </button>

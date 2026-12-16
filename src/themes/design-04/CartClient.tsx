@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -14,8 +14,8 @@ export default function CartClient04({ theme, storeInfo }: { theme?: any; storeI
   const t = (key: any) => getTranslation(language, key);
 
   return (
-    <main className="max-w-[1400px] mx-auto px-6 py-16 flex-1 w-full">
-      <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-8">Shopping Cart</h1>
+    <main className="max-w-[1400px] mx-auto px-3.5 sm:px-6 py-5 sm:py-16 flex-1 w-full">
+      <h1 className="text-lg sm:text-3xl font-black text-gray-900 tracking-tight leading-snug mb-4 sm:mb-8">Shopping Cart</h1>
       
       {cartItems.length === 0 ? (
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-20 flex flex-col items-center text-center">
@@ -29,17 +29,17 @@ export default function CartClient04({ theme, storeInfo }: { theme?: any; storeI
           </Link>
         </div>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-10">
+        <div className="flex flex-col lg:flex-row gap-5 sm:gap-10">
           <div className="flex-1">
-            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
+            <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 overflow-hidden divide-y divide-gray-100">
               {cartItems.map((item) => (
-                <div key={item.id} className="p-4 sm:p-6 flex flex-row items-center gap-4 sm:gap-6">
-                  <div className="w-16 h-16 sm:w-24 sm:h-24 bg-gray-50 rounded-xl border border-gray-100 shrink-0 flex items-center justify-center p-1 sm:p-2">
+                <div key={item.id} className="p-3.5 sm:p-6 flex flex-row items-center gap-3 sm:gap-6">
+                  <div className="w-14 h-14 sm:w-24 sm:h-24 bg-gray-50 rounded-xl border border-gray-100 shrink-0 flex items-center justify-center p-1 sm:p-2">
                     <img src={getCartThumbnailUrl(item.image)} alt={item.title} className="w-full h-full object-cover mix-blend-multiply" />
                   </div>
                   <div className="flex-1 text-left">
-                    <h3 className="text-sm sm:text-base font-semibold text-gray-900 mb-1 line-clamp-2">{item.title}</h3>
-                    <div className="text-base sm:text-lg font-black text-gray-900">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
+                    <h3 className="text-xs sm:text-base font-semibold text-gray-900 leading-snug mb-1 line-clamp-2">{item.title}</h3>
+                    <div className="text-xs sm:text-lg font-black text-gray-900 leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
                   </div>
                   <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6 shrink-0">
                     <div className="flex items-center border border-gray-200 rounded-full bg-white p-1">
@@ -54,15 +54,15 @@ export default function CartClient04({ theme, storeInfo }: { theme?: any; storeI
             </div>
           </div>
           <div className="lg:w-96 shrink-0">
-            <div className="bg-gray-900 rounded-3xl p-8 text-white sticky top-28 shadow-xl">
-              <h2 className="text-xl font-bold mb-8">{t('orderSummary') || 'Order Summary'}</h2>
-              <div className="space-y-4 mb-8 text-sm font-medium text-gray-300">
+            <div className="bg-gray-900 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-white sticky top-28 shadow-xl">
+              <h2 className="text-base sm:text-xl font-bold mb-4 sm:mb-8 leading-snug">{t('orderSummary') || 'Order Summary'}</h2>
+              <div className="space-y-2.5 sm:space-y-4 mb-5 sm:mb-8 text-xs sm:text-sm font-medium text-gray-300 leading-snug">
                 <div className="flex justify-between"><span>Subtotal ({totalItems} items)</span><span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
                 <div className="flex justify-between"><span>{t('shipping') || 'Shipping'}</span><span className="text-white">Calculated at checkout</span></div>
-                <div className="h-px bg-gray-700 w-full my-4"></div>
-                <div className="flex justify-between text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
+                <div className="h-px bg-gray-700 w-full my-2.5 sm:my-4"></div>
+                <div className="flex justify-between text-sm sm:text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
               </div>
-              <Link prefetch={false} href="/checkout" className="block w-full py-4 bg-white text-gray-900 text-center font-bold rounded-full hover:bg-gray-200 transition-colors shadow-md">
+              <Link prefetch={false} href="/checkout" className="block w-full py-2.5 sm:py-4 bg-white text-gray-900 text-xs sm:text-sm text-center font-bold rounded-full hover:bg-gray-200 transition-colors shadow-sm">
                 Proceed to Checkout
               </Link>
             </div>

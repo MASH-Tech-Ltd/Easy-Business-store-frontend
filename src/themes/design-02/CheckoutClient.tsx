@@ -323,21 +323,21 @@ export default function Design02CheckoutClient({ theme,
   }
 
     return (
-      <main className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-20 flex-1 w-full">
-        <h2 className="text-2xl md:text-3xl font-light tracking-tight text-gray-900 mb-6 md:mb-12">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-4 md:px-8 py-4 sm:py-8 md:py-20 flex-1 w-full">
+        <h2 className="text-lg sm:text-2xl md:text-3xl font-light tracking-tight leading-snug text-gray-900 mb-4 sm:mb-6 md:mb-12">
           {t("checkout") || "Checkout"}
         </h2>
   
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-16">
           {/* Form Section */}
-          <div className="flex-1 space-y-8 md:space-y-12">
+          <div className="flex-1 space-y-5 sm:space-y-8 md:space-y-12">
             <section>
-              <h3 className="text-base md:text-lg font-medium text-gray-900 mb-4 md:mb-6 uppercase tracking-wider">
+              <h3 className="text-xs sm:text-base md:text-lg font-medium text-gray-900 mb-2.5 sm:mb-4 md:mb-6 uppercase tracking-wider leading-snug">
                 {t("contact") || "Contact"}
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="flex flex-col">
-                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                     {t("phoneNumber") || "Phone Number"}
                   </label>
                   <input
@@ -349,7 +349,7 @@ export default function Design02CheckoutClient({ theme,
                         setFieldErrors((prev) => ({ ...prev, phone: [] }));
                     }}
                     placeholder="e.g. 01700000000"
-                    className={`w-full bg-gray-50 border ${fieldErrors.phone?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors`}
+                    className={`w-full bg-gray-50 border ${fieldErrors.phone?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors`}
                   />
                   {fieldErrors.phone?.[0] && (
                     <p className="text-xs text-red-500 mt-2">
@@ -361,12 +361,12 @@ export default function Design02CheckoutClient({ theme,
             </section>
   
             <section>
-              <h3 className="text-lg font-medium text-gray-900 mb-6 uppercase tracking-wider">
+              <h3 className="text-xs sm:text-lg font-medium text-gray-900 mb-3 sm:mb-6 uppercase tracking-wider leading-snug">
                 {t("personalInfo") || "Personal Info"}
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-6">
                 <div className="flex flex-col">
-                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                     {t("fullName") || "Full Name"}
                   </label>
                   <input
@@ -378,17 +378,17 @@ export default function Design02CheckoutClient({ theme,
                         setFieldErrors((prev) => ({ ...prev, fullName: [] }));
                     }}
                     placeholder="Your Full Name"
-                    className={`w-full bg-gray-50 border ${fieldErrors.fullName?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors`}
+                    className={`w-full bg-gray-50 border ${fieldErrors.fullName?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors`}
                   />
                   {fieldErrors.fullName?.[0] && (
-                    <p className="text-xs text-red-500 mt-2">
+                    <p className="text-xs text-red-500 mt-1.5 sm:mt-2">
                       {fieldErrors.fullName[0]}
                     </p>
                   )}
                 </div>
   
                 <div className="flex flex-col">
-                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                     {t("address") || "Address"}
                   </label>
                   <input
@@ -400,17 +400,17 @@ export default function Design02CheckoutClient({ theme,
                         setFieldErrors((prev) => ({ ...prev, address: [] }));
                     }}
                     placeholder="Street Address, Area"
-                    className={`w-full bg-gray-50 border ${fieldErrors.address?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors`}
+                    className={`w-full bg-gray-50 border ${fieldErrors.address?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors`}
                   />
                   {fieldErrors.address?.[0] && (
-                    <p className="text-xs text-red-500 mt-2">
+                    <p className="text-xs text-red-500 mt-1.5 sm:mt-2">
                       {fieldErrors.address[0]}
                     </p>
                   )}
                 </div>
   
                 <div className="flex flex-col">
-                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                     {t("selectDivision") || "Division"}
                   </label>
                   <select
@@ -422,7 +422,7 @@ export default function Design02CheckoutClient({ theme,
                       if (fieldErrors.division)
                         setFieldErrors((prev) => ({ ...prev, division: [] }));
                     }}
-                    className={`w-full bg-gray-50 border ${fieldErrors.division?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors appearance-none`}
+                    className={`w-full bg-gray-50 border ${fieldErrors.division?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors appearance-none`}
                   >
                     <option value="" disabled>
                       {t("selectDivision") || "Select Division"}
@@ -442,7 +442,7 @@ export default function Design02CheckoutClient({ theme,
   
                 {division && (
                   <div className="flex flex-col">
-                    <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                       {t("selectDistrict") || "Select District"}
                     </label>
                     <select
@@ -453,7 +453,7 @@ export default function Design02CheckoutClient({ theme,
                         if (fieldErrors.district)
                           setFieldErrors((prev) => ({ ...prev, district: [] }));
                       }}
-                      className={`w-full bg-gray-50 border ${fieldErrors.district?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors appearance-none`}
+                      className={`w-full bg-gray-50 border ${fieldErrors.district?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors appearance-none`}
                     >
                       <option value="" disabled>{t("selectDistrict") || "Select District"}</option>
                       {districtsList.map((dist) => (
@@ -472,7 +472,7 @@ export default function Design02CheckoutClient({ theme,
   
                 {district && (
                   <div className="flex flex-col">
-                    <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider leading-tight mb-1 sm:mb-2">
                       {t("selectSubdistrict") || "Select Subdistrict / Thana"}
                     </label>
                     <select
@@ -482,7 +482,7 @@ export default function Design02CheckoutClient({ theme,
                         if (fieldErrors.upazila)
                           setFieldErrors((prev) => ({ ...prev, upazila: [] }));
                       }}
-                      className={`w-full bg-gray-50 border ${fieldErrors.upazila?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded p-4 text-sm focus:outline-none transition-colors appearance-none`}
+                      className={`w-full bg-gray-50 border ${fieldErrors.upazila?.length ? "border-red-500" : "border-transparent focus:border-gray-300"} rounded px-3 py-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors appearance-none`}
                     >
                       <option value="" disabled>{t("selectSubdistrict") || "Select Subdistrict / Thana"}</option>
                       {upazilasList.map((upz) => (
@@ -502,15 +502,15 @@ export default function Design02CheckoutClient({ theme,
             </section>
   
             <section>
-              <h3 className="text-lg font-medium text-gray-900 mb-6 uppercase tracking-wider">
+              <h3 className="text-xs sm:text-lg font-medium text-gray-900 mb-3 sm:mb-6 uppercase tracking-wider leading-snug">
                 {t("paymentOptions") || "Payment"}
               </h3>
-              <div className="border border-gray-900 bg-white rounded p-6 flex items-center justify-between shadow-sm cursor-pointer">
-                <span className="font-medium text-gray-900">
+              <div className="border border-gray-900 bg-white rounded p-3.5 sm:p-6 flex items-center justify-between shadow-sm cursor-pointer">
+                <span className="font-medium text-xs sm:text-sm leading-snug text-gray-900">
                   {t("cashOnDelivery") || "Cash on Delivery"}
                 </span>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-gray-900">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
                     {shippingZoneName ? `${shippingZoneName} ` : ''}+{totalPrice > 0 ? deliveryCharge.toLocaleString() : 0} {theme?.currencySymbol || '৳'}
                   </span>
                   <div className="w-6 h-6 bg-gray-900 rounded-full flex items-center justify-center text-white shrink-0">
@@ -531,8 +531,8 @@ export default function Design02CheckoutClient({ theme,
   
           {/* Order Summary Section */}
           <div className="lg:w-[420px] shrink-0">
-            <div className="bg-gray-50 p-8 rounded-xl sticky top-28">
-              <h3 className="text-lg font-medium text-gray-900 mb-8 uppercase tracking-wider">
+            <div className="bg-gray-50 p-4 sm:p-8 rounded-xl sticky top-28">
+              <h3 className="text-xs sm:text-lg font-medium text-gray-900 mb-4 sm:mb-8 uppercase tracking-wider leading-snug">
                 {t("orderSummary") || "Order Summary"}
               </h3>
   
@@ -596,7 +596,7 @@ export default function Design02CheckoutClient({ theme,
                 onRemove={() => setAppliedCoupon(null)}
               />
 
-              <div className="space-y-4 pt-6 border-t border-gray-200 text-sm">
+              <div className="space-y-2.5 sm:space-y-4 pt-4 sm:pt-6 border-t border-gray-200 text-xs sm:text-sm leading-snug">
                 <div className="flex justify-between text-gray-600">
                   <span>{t("subTotal") || "Subtotal"}</span>
                   <span className="font-medium text-gray-900">
@@ -619,21 +619,21 @@ export default function Design02CheckoutClient({ theme,
                       : `${theme?.currencySymbol || '৳'} ${totalPrice > 0 ? effectiveDeliveryCharge.toLocaleString() : 0}`}
                   </span>
                 </div>
-                <div className="pt-4 flex justify-between text-lg font-medium text-gray-900 border-t border-gray-200">
+                <div className="pt-3 sm:pt-4 flex justify-between text-base sm:text-lg font-medium text-gray-900 border-t border-gray-200">
                   <span>{t("total") || "Total"}</span>
                   <span>{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span>
                 </div>
               </div>
   
-              <div className="mt-8">
-                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
+              <div className="mt-5 sm:mt-8">
+                <label className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 sm:mb-2 block leading-tight">
                   {t("addNote") || "Note"}
                 </label>
                 <textarea
                   value={deliveryNote}
                   onChange={(e) => setDeliveryNote(e.target.value)}
                   placeholder={t("deliveryInstructions") || "Optional delivery instructions"}
-                  className="w-full bg-white border border-transparent focus:border-gray-300 rounded p-4 text-sm focus:outline-none transition-colors h-24 resize-none"
+                  className="w-full bg-white border border-transparent focus:border-gray-300 rounded p-2.5 sm:p-4 text-xs sm:text-sm leading-snug focus:outline-none transition-colors h-16 sm:h-24 resize-none"
                 ></textarea>
               </div>
   
@@ -642,7 +642,7 @@ export default function Design02CheckoutClient({ theme,
                 disabled={
                   !mounted || status === "processing" || cartItems.length === 0
                 }
-                className="w-full mt-8 bg-gray-900 hover:bg-gray-800 text-white font-medium py-4 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                className="w-full mt-5 sm:mt-8 bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 sm:py-4 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm"
               >
                 {status === "processing"
                   ? (t("processing") || "Processing...")

@@ -273,31 +273,31 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans pb-20">
-      <main className="max-w-[1400px] mx-auto px-6 py-12 w-full">
-        <div className="flex flex-col-reverse md:flex-col lg:flex-row gap-10">
+      <main className="max-w-[1400px] mx-auto px-3.5 sm:px-6 py-4 sm:py-12 w-full">
+        <div className="flex flex-col-reverse md:flex-col lg:flex-row gap-5 sm:gap-10">
           
           <div className="flex-1">
-            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 lg:p-12">
-              <h1 className="text-2xl font-black text-gray-900 mb-8 tracking-tight">{t('checkout') || 'Checkout'}</h1>
-              <form id="checkout-form" onSubmit={handleCheckout} className="space-y-8">
+            <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 p-4 sm:p-8 lg:p-12">
+              <h1 className="text-lg sm:text-2xl font-black text-gray-900 mb-4 sm:mb-8 tracking-tight leading-snug">{t('checkout') || 'Checkout'}</h1>
+              <form id="checkout-form" onSubmit={handleCheckout} className="space-y-5 sm:space-y-8">
                 <div>
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">{t('contact') || 'Contact'}</h2>
-                  <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: [] })) }} placeholder="Phone Number" className={`w-full bg-gray-50 border ${fieldErrors.phone?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900`} />
+                  <h2 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wider leading-snug mb-2.5 sm:mb-4">{t('contact') || 'Contact'}</h2>
+                  <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: [] })) }} placeholder="Phone Number" className={`w-full bg-gray-50 border ${fieldErrors.phone?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900`} />
                   {fieldErrors.phone?.[0] && <p className="text-xs text-red-500 mt-1">{fieldErrors.phone[0]}</p>}
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Shipping Address</h2>
-                  <div className="space-y-4">
+                  <h2 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wider leading-snug mb-2.5 sm:mb-4">Shipping Address</h2>
+                  <div className="space-y-3 sm:space-y-4">
                     <div>
-                      <input type="text" value={fullName} onChange={e => { setFullName(e.target.value); if (fieldErrors.fullName) setFieldErrors(prev => ({ ...prev, fullName: [] })) }} placeholder="Full Name" className={`w-full bg-gray-50 border ${fieldErrors.fullName?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900`} />
+                      <input type="text" value={fullName} onChange={e => { setFullName(e.target.value); if (fieldErrors.fullName) setFieldErrors(prev => ({ ...prev, fullName: [] })) }} placeholder="Full Name" className={`w-full bg-gray-50 border ${fieldErrors.fullName?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900`} />
                       {fieldErrors.fullName?.[0] && <p className="text-xs text-red-500 mt-1">{fieldErrors.fullName[0]}</p>}
                     </div>
                     <div>
-                      <input type="text" value={address} onChange={e => { setAddress(e.target.value); if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: [] })) }} placeholder="Street Address" className={`w-full bg-gray-50 border ${fieldErrors.address?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900`} />
+                      <input type="text" value={address} onChange={e => { setAddress(e.target.value); if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: [] })) }} placeholder="Street Address" className={`w-full bg-gray-50 border ${fieldErrors.address?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900`} />
                       {fieldErrors.address?.[0] && <p className="text-xs text-red-500 mt-1">{fieldErrors.address[0]}</p>}
                     </div>
                     <div>
-                      <select value={division} onChange={e => { setDivision(e.target.value); setDistrict(''); setUpazila(''); if (fieldErrors.division) setFieldErrors(prev => ({ ...prev, division: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.division?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
+                      <select value={division} onChange={e => { setDivision(e.target.value); setDistrict(''); setUpazila(''); if (fieldErrors.division) setFieldErrors(prev => ({ ...prev, division: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.division?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
                         <option value="" disabled>Select Division</option>
                         {divisionsList.map(d => <option key={d} value={d}>{d}</option>)}
                       </select>
@@ -305,7 +305,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                     </div>
                     {division && (
                       <div>
-                        <select value={district} onChange={e => { setDistrict(e.target.value); setUpazila(''); if (fieldErrors.district) setFieldErrors(prev => ({ ...prev, district: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.district?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
+                        <select value={district} onChange={e => { setDistrict(e.target.value); setUpazila(''); if (fieldErrors.district) setFieldErrors(prev => ({ ...prev, district: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.district?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
                           <option value="" disabled>Select District</option>
                           {districtsList.map(d => <option key={d.district} value={d.district}>{d.district}</option>)}
                         </select>
@@ -314,7 +314,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                     )}
                     {district && (
                       <div>
-                        <select value={upazila} onChange={e => { setUpazila(e.target.value); if (fieldErrors.upazila) setFieldErrors(prev => ({ ...prev, upazila: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.upazila?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
+                        <select value={upazila} onChange={e => { setUpazila(e.target.value); if (fieldErrors.upazila) setFieldErrors(prev => ({ ...prev, upazila: [] })) }} className={`w-full bg-gray-50 border ${fieldErrors.upazila?.length ? 'border-red-500' : 'border-gray-200'} rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm leading-snug focus:outline-none focus:ring-2 focus:ring-gray-900 appearance-none`}>
                           <option value="" disabled>Select Subdistrict / Thana</option>
                           {upazilasList.map(u => <option key={u} value={u}>{u}</option>)}
                         </select>
@@ -324,11 +324,11 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                   </div>
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">{t('paymentOptions') || 'Payment'}</h2>
-                  <div className="border-2 border-gray-900 rounded-xl p-4 flex items-center justify-between bg-gray-50">
-                    <span className="font-bold text-gray-900">Cash on Delivery</span>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold text-gray-900">
+                  <h2 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wider leading-snug mb-2.5 sm:mb-4">{t('paymentOptions') || 'Payment'}</h2>
+                  <div className="border-2 border-gray-900 rounded-xl p-3 sm:p-4 flex items-center justify-between bg-gray-50">
+                    <span className="font-bold text-xs sm:text-sm leading-snug text-gray-900">Cash on Delivery</span>
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <span className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
                         {shippingZoneName ? `${shippingZoneName} ` : ''}+{totalPrice > 0 ? deliveryCharge.toLocaleString() : 0} {theme?.currencySymbol || '৳'}
                       </span>
                       <div className="w-6 h-6 bg-gray-900 rounded-full flex items-center justify-center text-white shrink-0"><CheckCircle2 size={14} /></div>
@@ -345,7 +345,7 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                 </div>
 
                 {/* Mobile Place Order Button */}
-                <button type="submit" disabled={status === 'processing' || cartItems.length === 0} className="w-full lg:hidden mt-8 py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-md disabled:opacity-50">
+                <button type="submit" disabled={status === 'processing' || cartItems.length === 0} className="w-full lg:hidden mt-5 py-2.5 text-xs bg-gray-900 text-white font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50">
                   {status === 'processing' ? 'Processing...' : 'Place Order'}
                 </button>
               </form>
@@ -353,8 +353,8 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
           </div>
 
           <div className="lg:w-96 shrink-0">
-            <div className="bg-gray-900 rounded-3xl p-8 text-white sticky top-28 shadow-xl">
-              <h2 className="text-xl font-bold mb-8">{t('orderSummary') || 'Order Summary'}</h2>
+            <div className="bg-gray-900 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-white sticky top-28 shadow-xl">
+              <h2 className="text-base sm:text-xl font-bold mb-4 sm:mb-8 leading-snug">{t('orderSummary') || 'Order Summary'}</h2>
               <div className="divide-y divide-gray-800 mb-8 max-h-[300px] overflow-y-auto">
                 {cartItems.map((item) => (
                   <div key={item.id} className="py-4 flex gap-4 first:pt-0 items-center">
@@ -380,14 +380,14 @@ export default function CheckoutClient04({ storeInfo, theme }: { storeInfo?: any
                 onApply={(c) => setAppliedCoupon(c)}
                 onRemove={() => setAppliedCoupon(null)}
               />
-              <div className="space-y-4 mb-8 text-sm font-medium text-gray-300 border-t border-gray-800 pt-6">
+              <div className="space-y-2.5 sm:space-y-4 mb-5 sm:mb-8 text-xs sm:text-sm font-medium text-gray-300 border-t border-gray-800 pt-4 sm:pt-6 leading-snug">
                 <div className="flex justify-between"><span>{t('subtotal') || 'Subtotal'}</span><span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
                 {couponDiscount > 0 && (
                   <div className="flex justify-between text-emerald-400"><span>Discount ({appliedCoupon?.code})</span><span>-{theme?.currencySymbol || '৳'}{' '}{couponDiscount.toLocaleString()}</span></div>
                 )}
                 <div className="flex justify-between"><span>{t('shipping') || 'Shipping'} {shippingZoneName ? `(${shippingZoneName})` : ''}</span><span className="text-white">{appliedCoupon?.waivedShipping ? 'Free' : `${theme?.currencySymbol || '৳'} ${effectiveDeliveryCharge.toLocaleString()}`}</span></div>
                 <div className="h-px bg-gray-700 w-full my-4"></div>
-                <div className="flex justify-between text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span></div>
+                <div className="flex justify-between text-base sm:text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span></div>
               </div>
               <button form="checkout-form" type="submit" disabled={status === 'processing' || cartItems.length === 0} className="hidden lg:block w-full py-4 bg-white text-gray-900 font-bold rounded-full hover:bg-gray-200 transition-colors shadow-md disabled:opacity-50">
                 {status === 'processing' ? 'Processing...' : 'Place Order'}

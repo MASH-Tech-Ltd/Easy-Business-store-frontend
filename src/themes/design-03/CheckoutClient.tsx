@@ -269,67 +269,67 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
 
   return (
     <main className="lg:ml-64 flex-1 w-full bg-[#050505] min-h-screen border-l border-white/10">
-      <div className="w-full px-8 py-4 flex items-center text-xs font-mono uppercase tracking-widest text-gray-500 gap-3 border-b border-white/10 bg-black">
+      <div className="w-full px-4 sm:px-8 py-2.5 sm:py-4 flex items-center text-[10px] sm:text-xs font-mono uppercase tracking-widest leading-tight text-gray-500 gap-2 sm:gap-3 border-b border-white/10 bg-black">
         <Link prefetch={false} href="/" className="hover:text-cyan-400 transition-colors">ROOT</Link>
         <span className="text-white/20">/</span>
         <span className="text-white">{t('checkout') || 'Checkout'}</span>
       </div>
 
-      <div className="p-8 md:p-12 border-b border-white/10 bg-black">
-        <div className="text-[10px] text-cyan-400 font-mono mb-2 uppercase tracking-widest">SECURE PAYMENT</div>
-        <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white">{t('checkout') || 'Checkout'}</h2>
+      <div className="p-4 sm:p-8 md:p-12 border-b border-white/10 bg-black">
+        <div className="text-[10px] text-cyan-400 font-mono mb-1 sm:mb-2 uppercase tracking-widest leading-tight">SECURE PAYMENT</div>
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-tight text-white">{t('checkout') || 'Checkout'}</h2>
       </div>
 
       <div className="flex flex-col lg:flex-row h-full">
-        <div className="flex-1 lg:border-r border-white/10 p-8 md:p-12">
-          <form id="checkout-form" onSubmit={handleCheckout} className="space-y-8 max-w-2xl">
+        <div className="flex-1 lg:border-r border-white/10 p-4 sm:p-8 md:p-12">
+          <form id="checkout-form" onSubmit={handleCheckout} className="space-y-5 sm:space-y-8 max-w-2xl">
             <div>
-              <h2 className="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-4 border-b border-white/10 pb-2">User Identification</h2>
-              <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: [] })) }} placeholder="PHONE (e.g. 01712345678)" className={`w-full bg-[#111] border ${fieldErrors.phone?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
-              {fieldErrors.phone?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.phone[0]}</p>}
+              <h2 className="text-[11px] sm:text-xs font-mono text-cyan-400 uppercase tracking-widest leading-snug mb-2.5 sm:mb-4 border-b border-white/10 pb-1.5 sm:pb-2">User Identification</h2>
+              <input type="tel" value={phone} onChange={e => { setPhone(e.target.value); if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: [] })) }} placeholder="PHONE (e.g. 01712345678)" className={`w-full bg-[#111] border ${fieldErrors.phone?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
+              {fieldErrors.phone?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.phone[0]}</p>}
             </div>
             <div>
-              <h2 className="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-4 border-b border-white/10 pb-2">Shipping Coordinates</h2>
-              <div className="space-y-4">
+              <h2 className="text-[11px] sm:text-xs font-mono text-cyan-400 uppercase tracking-widest leading-snug mb-2.5 sm:mb-4 border-b border-white/10 pb-1.5 sm:pb-2">Shipping Coordinates</h2>
+              <div className="space-y-3 sm:space-y-4">
                 <div>
-                  <input type="text" value={fullName} onChange={e => { setFullName(e.target.value); if (fieldErrors.fullName) setFieldErrors(prev => ({ ...prev, fullName: [] })) }} placeholder="FULL NAME" className={`w-full bg-[#111] border ${fieldErrors.fullName?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
-                  {fieldErrors.fullName?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.fullName[0]}</p>}
+                  <input type="text" value={fullName} onChange={e => { setFullName(e.target.value); if (fieldErrors.fullName) setFieldErrors(prev => ({ ...prev, fullName: [] })) }} placeholder="FULL NAME" className={`w-full bg-[#111] border ${fieldErrors.fullName?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
+                  {fieldErrors.fullName?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.fullName[0]}</p>}
                 </div>
                 <div>
-                  <input type="text" value={address} onChange={e => { setAddress(e.target.value); if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: [] })) }} placeholder="STREET ADDRESS" className={`w-full bg-[#111] border ${fieldErrors.address?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
-                  {fieldErrors.address?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.address[0]}</p>}
+                  <input type="text" value={address} onChange={e => { setAddress(e.target.value); if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: [] })) }} placeholder="STREET ADDRESS" className={`w-full bg-[#111] border ${fieldErrors.address?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase`} />
+                  {fieldErrors.address?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.address[0]}</p>}
                 </div>
                 <div>
-                  <select value={division} onChange={e => { setDivision(e.target.value); setDistrict(''); setUpazila(''); if (fieldErrors.division) setFieldErrors(prev => ({ ...prev, division: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.division?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
+                  <select value={division} onChange={e => { setDivision(e.target.value); setDistrict(''); setUpazila(''); if (fieldErrors.division) setFieldErrors(prev => ({ ...prev, division: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.division?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
                     <option value="" disabled>SELECT REGION</option>
                     {divisionsList.map(d => <option key={d} value={d}>{d}</option>)}
                   </select>
-                  {fieldErrors.division?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.division[0]}</p>}
+                  {fieldErrors.division?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.division[0]}</p>}
                 </div>
                 {division && (
                   <div>
-                    <select value={district} onChange={e => { setDistrict(e.target.value); setUpazila(''); if (fieldErrors.district) setFieldErrors(prev => ({ ...prev, district: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.district?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
+                    <select value={district} onChange={e => { setDistrict(e.target.value); setUpazila(''); if (fieldErrors.district) setFieldErrors(prev => ({ ...prev, district: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.district?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
                       <option value="" disabled>SELECT SECTOR</option>
                       {districtsList.map(d => <option key={d.district} value={d.district}>{d.district}</option>)}
                     </select>
-                    {fieldErrors.district?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.district[0]}</p>}
+                    {fieldErrors.district?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.district[0]}</p>}
                   </div>
                 )}
                 {district && (
                   <div>
-                    <select value={upazila} onChange={e => { setUpazila(e.target.value); if (fieldErrors.upazila) setFieldErrors(prev => ({ ...prev, upazila: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.upazila?.length ? 'border-red-500' : 'border-white/10'} text-white px-4 py-4 font-mono text-sm focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
+                    <select value={upazila} onChange={e => { setUpazila(e.target.value); if (fieldErrors.upazila) setFieldErrors(prev => ({ ...prev, upazila: [] })) }} className={`w-full bg-[#111] border ${fieldErrors.upazila?.length ? 'border-red-500' : 'border-white/10'} text-white px-3 py-2.5 sm:px-4 sm:py-4 font-mono text-xs sm:text-sm leading-snug focus:outline-none focus:border-cyan-400 transition-colors uppercase appearance-none`}>
                       <option value="" disabled>SELECT SUB-SECTOR</option>
                       {upazilasList.map(u => <option key={u} value={u}>{u}</option>)}
                     </select>
-                    {fieldErrors.upazila?.[0] && <p className="text-[10px] text-red-500 mt-2 font-mono uppercase">{fieldErrors.upazila[0]}</p>}
+                    {fieldErrors.upazila?.[0] && <p className="text-[10px] text-red-500 mt-1.5 sm:mt-2 font-mono uppercase">{fieldErrors.upazila[0]}</p>}
                   </div>
                 )}
               </div>
             </div>
 
             <div>
-              <h2 className="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-4 border-b border-white/10 pb-2">Payment Protocol</h2>
-              <div className="p-4 bg-[#111] border border-cyan-400/40 flex items-center justify-between">
+              <h2 className="text-[11px] sm:text-xs font-mono text-cyan-400 uppercase tracking-widest leading-snug mb-2.5 sm:mb-4 border-b border-white/10 pb-1.5 sm:pb-2">Payment Protocol</h2>
+              <div className="p-3 sm:p-4 bg-[#111] border border-cyan-400/40 flex items-center justify-between">
                 <span className="text-xs font-mono text-white uppercase font-bold tracking-wider">Cash on Delivery</span>
                 <span className="text-xs font-mono text-cyan-400 font-bold">{shippingZoneName ? `${shippingZoneName} ` : ''}+{totalPrice > 0 ? deliveryCharge.toLocaleString() : 0} {theme?.currencySymbol || '৳'}</span>
               </div>
@@ -345,8 +345,8 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
           </form>
         </div>
         
-        <div className="w-full lg:w-96 bg-black p-8 border-t lg:border-t-0 border-white/10 flex flex-col">
-          <h3 className="text-xs font-mono text-white uppercase tracking-widest mb-6 border-b border-white/10 pb-4">Transaction Summary</h3>
+        <div className="w-full lg:w-96 bg-black p-4 sm:p-8 border-t lg:border-t-0 border-white/10 flex flex-col">
+          <h3 className="text-xs font-mono text-white uppercase tracking-widest mb-4 sm:mb-6 border-b border-white/10 pb-3 sm:pb-4">Transaction Summary</h3>
           <CouponBox
             dark
             wrapperClassName="mb-6"
@@ -360,7 +360,7 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
             onApply={(c) => setAppliedCoupon(c)}
             onRemove={() => setAppliedCoupon(null)}
           />
-          <div className="space-y-4 font-mono text-sm text-gray-400 mb-8 flex-1">
+          <div className="space-y-3 sm:space-y-4 font-mono text-xs sm:text-sm leading-snug text-gray-400 mb-5 sm:mb-8 flex-1">
             <div className="flex justify-between uppercase">
               <span>{t('subtotal') || 'Subtotal'}</span>
               <span className="text-white">{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
@@ -380,17 +380,17 @@ export default function CheckoutClient03({ storeInfo, theme }: { storeInfo?: any
               </span>
             </div>
           </div>
-          <div className="border-t border-white/10 pt-6 mb-8">
+          <div className="border-t border-white/10 pt-4 sm:pt-6 mb-5 sm:mb-8">
             <div className="flex justify-between items-end">
-              <span className="text-xs font-mono text-gray-500 uppercase tracking-widest">Total Required</span>
-              <span className="text-3xl font-black text-cyan-400 tracking-tighter">{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span>
+              <span className="text-[10px] sm:text-xs font-mono text-gray-500 uppercase tracking-widest">Total Required</span>
+              <span className="text-xl sm:text-3xl font-black text-cyan-400 tracking-tighter">{theme?.currencySymbol || '৳'}{' '}{grandTotal.toLocaleString()}</span>
             </div>
           </div>
           <button 
             type="submit" 
             form="checkout-form" 
             disabled={status === 'processing'}
-            className="w-full bg-cyan-400 text-black font-black uppercase tracking-[0.2em] py-4 text-xs hover:bg-white transition-colors disabled:opacity-50 border border-transparent hover:border-white"
+            className="w-full bg-cyan-400 text-black font-black uppercase tracking-[0.2em] py-3 sm:py-4 text-[11px] sm:text-xs hover:bg-white transition-colors disabled:opacity-50 border border-transparent hover:border-white"
           >
             {status === 'processing' ? 'PROCESSING...' : 'CONFIRM TRANSACTION'}
           </button>
