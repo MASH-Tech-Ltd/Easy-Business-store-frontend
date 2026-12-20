@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ProductCardActions from "./ProductCardActions";
+import { getTranslation } from "@/utils/translations";
+import { formatDiscountBadge } from "@/utils/themeLabels";
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -25,6 +27,14 @@ export default function Design02ProductCard({
   theme,
 }: ProductProps) {
   const router = useRouter();
+  const language = theme?.language || "en";
+  const t = (key: any) => getTranslation(language, key);
+  const price = product.discountedPrice || product.originalPrice || product.price || 0;
+  const hasDiscount = product.originalPrice > (product.discountedPrice || 0);
+  const savePercent = hasDiscount && product.originalPrice > 0
+    ? Math.round(((product.originalPrice - price) / product.originalPrice) * 100)
+    : 0;
+  const primaryColor = theme?.primaryColor || "#111827";
   const productId = product._id || product.id;
   const productSlug = product.slug || productId;
   const imageUrl =
@@ -64,7 +74,7 @@ export default function Design02ProductCard({
         href={`/product/${productSlug}`}
         onMouseEnter={handleMouseEnter}
         onTouchStart={handleMouseEnter}
-        className="group flex bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 transition-all duration-300 overflow-hidden relative w-full"
+        className="group flex bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-50 transition-all duration-300 overflow-hidden relative w-full"
       >
         <div className="w-48 h-48 bg-gray-50 flex items-center justify-center overflow-hidden shrink-0 relative">
           {isOutOfStock && (
@@ -97,7 +107,10 @@ export default function Design02ProductCard({
           )}
         </div>
         <div className="p-6 flex flex-col justify-center flex-1">
-          <h4 className="text-xl font-medium text-gray-900 group-hover:underline mb-2">
+          <h4
+            style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+            className="text-xl font-medium text-gray-900 group-hover:underline mb-2"
+          >
             {product.title || product.name}
           </h4>
           {product.shortDescription && (
@@ -106,7 +119,10 @@ export default function Design02ProductCard({
             </p>
           )}
           <div className="mt-auto flex items-center gap-4">
-            <span className="font-semibold text-gray-900 text-lg">
+            <span
+              style={{ color: theme?.priceColor || theme?.primaryColor || "#111827" }}
+              className="font-semibold text-gray-900 text-lg"
+            >
               {theme?.currencySymbol || "৳"}{" "}
               {product.discountedPrice ||
                 product.originalPrice ||
@@ -131,7 +147,7 @@ export default function Design02ProductCard({
       href={`/product/${productSlug}`}
       onMouseEnter={handleMouseEnter}
       onTouchStart={handleMouseEnter}
-      className="group block"
+      className="group block bg-white rounded-2xl border border-gray-50 shadow-sm hover:shadow-md p-2.5 sm:p-3 transition-all"
     >
       <div className="aspect-[4/5] bg-gray-50 rounded-2xl overflow-hidden mb-4 relative">
         {isOutOfStock && (
@@ -159,9 +175,21 @@ export default function Design02ProductCard({
         )}
         <div className="absolute top-2 left-2 right-2 sm:top-4 sm:left-4 sm:right-4 flex justify-between gap-1 z-10 pointer-events-none">
           <div className="flex-1 flex justify-start overflow-hidden min-w-0">
-            {product.originalPrice > (product.discountedPrice || 0) && (
-              <div className="px-1.5 py-0.5 sm:px-3 sm:py-1 bg-gray-900 text-white text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm truncate pointer-events-auto max-w-full">
-                Sale
+            {hasDiscount && (
+              <div
+                style={{
+                  backgroundColor: primaryColor,
+                  color: "var(--primary-foreground, #ffffff)",
+                }}
+                className="px-1.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm truncate pointer-events-auto max-w-full"
+              >
+                {formatDiscountBadge({
+                  theme,
+                  language,
+                  originalPrice: product.originalPrice,
+                  price,
+                  saveAmount: product.saveAmount,
+                })}
               </div>
             )}
           </div>
@@ -177,11 +205,17 @@ export default function Design02ProductCard({
           <ProductCardActions product={product} theme={theme} />
         </div>
       </div>
-      <h4 className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-900 group-hover:underline truncate">
+      <h4
+        style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+        className="text-xs sm:text-sm md:text-base lg:text-lg font-medium text-gray-900 group-hover:underline truncate"
+      >
         {product.title || product.name}
       </h4>
       <div className="mt-1 sm:mt-2 flex items-center gap-2 sm:gap-3">
-        <span className="text-xs sm:text-sm md:text-base font-semibold text-gray-900">
+        <span
+          style={{ color: theme?.priceColor || theme?.primaryColor || "#111827" }}
+          className="text-xs sm:text-sm md:text-base font-semibold text-gray-900"
+        >
           {theme?.currencySymbol || "৳"}{" "}
           {product.discountedPrice || product.originalPrice || product.price}
         </span>

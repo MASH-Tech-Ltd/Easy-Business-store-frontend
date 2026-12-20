@@ -76,7 +76,7 @@ export default function AddToCartClient({ product, theme }: { product: any; them
     router.push('/checkout');
   };
 
-  const primaryColor = theme?.primaryColor || '#3b82f6';
+  const primaryColor = theme?.primaryColor || '#111827';
   const addToCartColor = theme?.buttonColors?.addToCart || primaryColor;
   const buyNowColor = theme?.buttonColors?.buyNow || '#ef4444';
 

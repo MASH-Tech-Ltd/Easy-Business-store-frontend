@@ -6,6 +6,7 @@ import { ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
+import { formatDiscountBadge, getThemeLabel } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -72,7 +73,7 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
 
   if (isList) {
     return (
-      <Link ref={trackRef} onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="group flex bg-white border border-gray-100 hover:border-gray-300 hover:shadow-lg transition-all rounded-2xl overflow-hidden cursor-default">
+      <Link ref={trackRef} onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="group flex bg-white border border-gray-50 shadow-sm hover:shadow-md transition-all rounded-2xl overflow-hidden cursor-default">
         <div className="w-40 h-40 bg-gray-50 flex items-center justify-center shrink-0 p-4 relative">
           {isOutOfStock && (
             <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px] flex items-center justify-center z-20 pointer-events-none">
@@ -93,10 +94,10 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
           )}
         </div>
         <div className="flex flex-col flex-1 p-5 justify-center">
-          <h4 className="text-base font-semibold text-gray-900 mb-1 line-clamp-2">{product.title || product.name}</h4>
+          <h4 className="text-base font-semibold text-gray-900 mb-1 line-clamp-2" style={theme?.titleColor ? { color: theme.titleColor } : undefined}>{product.title || product.name}</h4>
           {product.shortDescription && <p className="text-sm text-gray-400 line-clamp-2 mb-3">{product.shortDescription}</p>}
           <div className="flex items-center gap-2">
-            <span className="font-black text-gray-900 text-lg">{theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}</span>
+            <span className="font-black text-gray-900 text-lg" style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>{theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}</span>
             {hasDiscount && <span className="text-sm text-gray-400 line-through">{theme?.currencySymbol || '৳'}{' '}{product.originalPrice.toLocaleString()}</span>}
           </div>
         </div>
@@ -105,13 +106,25 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
   }
 
   return (
-    <div ref={trackRef} className="group flex flex-col bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl hover:border-gray-200 transition-all duration-300">
+    <div ref={trackRef} className="group flex flex-col bg-white border border-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
       <Link onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="block cursor-default">
         {/* Image */}
         <div className="relative bg-gray-50 aspect-square flex items-center justify-center overflow-hidden">
           {savePercent > 0 && (
-            <span className="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full z-10">
-              -{savePercent}%
+            <span
+              style={{
+                backgroundColor: theme?.primaryColor || '#111827',
+                color: 'var(--primary-foreground, #ffffff)',
+              }}
+              className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full z-10 shadow-xs"
+            >
+              {formatDiscountBadge({
+                theme,
+                language,
+                originalPrice: product.originalPrice,
+                price,
+                saveAmount: product.saveAmount,
+              })}
             </span>
           )}
           {isOutOfStock && (
@@ -144,12 +157,12 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
       {/* Details */}
       <div className="flex flex-col flex-1 p-4">
         <Link onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="cursor-default">
-          <h4 className="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 mb-1.5 sm:mb-2 min-h-[34px] sm:min-h-[40px] hover:text-gray-600 transition-colors">
+          <h4 className="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 mb-1.5 sm:mb-2 min-h-[34px] sm:min-h-[40px] hover:text-gray-600 transition-colors" style={theme?.titleColor ? { color: theme.titleColor } : undefined}>
             {product.title || product.name}
           </h4>
         </Link>
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-black text-gray-900 text-base">{theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}</span>
+          <span className="font-black text-gray-900 text-base" style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>{theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}</span>
           {hasDiscount && (
             <span className="text-xs text-gray-400 line-through">{theme?.currencySymbol || '৳'}{' '}{product.originalPrice.toLocaleString()}</span>
           )}
@@ -162,7 +175,7 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
           className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl transition-all ${isOutOfStock ? 'bg-gray-200 border border-gray-300 text-gray-400 opacity-50 cursor-not-allowed' : 'text-white hover:opacity-90 active:scale-95 cursor-pointer'}`}
           style={!isOutOfStock ? { backgroundColor: addToCartColor } : {}}
         >
-          <ShoppingCart className="w-4 h-4" />{t('addToCart') || 'Add to Cart'}</button>
+          <ShoppingCart className="w-4 h-4" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
       </div>
     </div>
   );

@@ -30,7 +30,8 @@ export default function CartClient06({ theme }: { theme?: any }) {
         <Link
           prefetch={false}
           href="/products"
-          className="bg-black text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-800 transition-colors shadow-md"
+          style={{ backgroundColor: theme?.primaryColor || '#111827' }}
+          className="text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-90 transition-all shadow-md"
         >
           Explore Collection
         </Link>
@@ -174,7 +175,8 @@ export default function CartClient06({ theme }: { theme?: any }) {
               <Link
                 prefetch={false}
                 href="/checkout"
-                className="w-full py-2.5 sm:py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm mt-3 sm:mt-4 cursor-pointer"
+                style={{ backgroundColor: theme?.primaryColor || '#111827' }}
+                className="w-full py-2.5 sm:py-4 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm mt-3 sm:mt-4 cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />

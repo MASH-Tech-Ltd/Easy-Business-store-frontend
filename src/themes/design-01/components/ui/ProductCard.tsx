@@ -12,6 +12,7 @@ import {
   preloadProductMainImage,
 } from "@/utils/imageOptimizer";
 import { getTranslation } from "@/utils/translations";
+import { formatDiscountBadge, getThemeLabel } from "@/utils/themeLabels";
 import { useProductTracker } from "@/hooks/useProductTracker";
 
 interface ProductProps {
@@ -129,7 +130,7 @@ export default function ProductCard({
       href={`/product/${productSlug}`}
       onMouseEnter={handleMouseEnter}
       onTouchStart={handleMouseEnter}
-      className={`group flex bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-indigo-100 transition-all duration-300 overflow-hidden relative ${isList ? "flex-row" : "flex-col"}`}
+      className={`group flex bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-50 transition-all duration-300 overflow-hidden relative ${isList ? "flex-row" : "flex-col"}`}
     >
       {/* Image Container */}
       <div
@@ -137,13 +138,21 @@ export default function ProductCard({
       >
         {(savePercent > 0 ||
           (product.saveAmount && product.saveAmount > 0)) && (
-          <div className="absolute top-2 left-2 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1">
+          <div
+            style={{
+              backgroundColor: theme?.primaryColor || "#111827",
+              color: "var(--primary-foreground, #ffffff)",
+            }}
+            className="absolute top-2 left-2 text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1"
+          >
             <Zap className="w-3 h-3" />
-            {(
-              product.saveAmount ||
-              product.originalPrice - product.discountedPrice
-            ).toLocaleString()}{" "}
-            {t("bdt")} Off
+            {formatDiscountBadge({
+              theme,
+              language: theme?.language || "en",
+              originalPrice: product.originalPrice,
+              price: product.discountedPrice,
+              saveAmount: product.saveAmount,
+            })}
           </div>
         )}
         {isBestSelling && product.salesCount && product.salesCount > 20 && (
@@ -181,7 +190,10 @@ export default function ProductCard({
         <div className="flex flex-1 flex-row">
           {/* Main Info */}
           <div className="p-6 flex flex-col flex-1 border-r border-gray-100 justify-start">
-            <h4 className="text-xl font-bold text-gray-900 leading-snug mb-3 group-hover:text-indigo-600 transition-colors line-clamp-2">
+            <h4
+              style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+              className="text-xl font-bold text-gray-900 leading-snug mb-3 transition-colors line-clamp-2"
+            >
               {product.title}
             </h4>
             {product.shortDescription && (
@@ -194,8 +206,11 @@ export default function ProductCard({
           {/* Pricing & Actions */}
           <div className="w-64 p-6 flex flex-col justify-center shrink-0 bg-gray-50/50">
             <div className="flex flex-col gap-1 mb-6 text-center">
-              <span className="font-extrabold text-indigo-700 text-3xl">
-                {product.discountedPrice.toLocaleString()} {t("bdt")}
+              <span
+                style={{ color: theme?.priceColor || theme?.primaryColor || "#111827" }}
+                className="font-extrabold text-3xl"
+              >
+                {product.discountedPrice.toLocaleString()} {theme?.currencySymbol || t("bdt")}
               </span>
               {product.originalPrice > product.discountedPrice && (
                 <span className="text-sm text-gray-400 line-through font-medium">
@@ -210,36 +225,42 @@ export default function ProductCard({
                 disabled={isOutOfStock}
                 className={`w-full flex items-center justify-center space-x-2 py-3 border-2 rounded-xl font-bold transition-opacity ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80'}`}
                 style={!isOutOfStock ? {
-                  borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#4f46e5',
-                  color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#4f46e5',
+                  borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
+                  color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
                 } : {}}
               >
                 <ShoppingCart size={18} />
-                <span>{t("addToCart")}</span>
+                <span>{getThemeLabel(theme, "addToCart", t("addToCart"))}</span>
               </button>
               <button
                 onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
                 disabled={isOutOfStock}
                 className={`w-full flex items-center justify-center space-x-2 py-3 rounded-xl font-bold transition-opacity shadow-md ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
                 style={!isOutOfStock ? {
-                  backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#4f46e5'
+                  backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827'
                 } : {}}
               >
                 <Zap size={18} />
-                <span>{t("buyNow")}</span>
+                <span>{getThemeLabel(theme, "buyNow", t("buyNow"))}</span>
               </button>
             </div>
           </div>
         </div>
       ) : (
         <div className="p-3 sm:p-5 flex flex-col flex-1">
-          <h4 className="text-xs sm:text-sm md:text-[15px] font-semibold text-gray-900 leading-snug mb-1.5 sm:mb-3 group-hover:text-indigo-600 transition-colors line-clamp-2 min-h-[34px] sm:min-h-[44px]">
+          <h4
+            style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+            className="text-xs sm:text-sm md:text-[15px] font-semibold text-gray-900 leading-snug mb-1.5 sm:mb-3 transition-colors line-clamp-2 min-h-[34px] sm:min-h-[44px]"
+          >
             {product.title}
           </h4>
 
           <div className="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-5">
-            <span className="font-black text-indigo-700 text-sm sm:text-base md:text-lg">
-              {product.discountedPrice.toLocaleString()} {t("bdt")}
+            <span
+              style={{ color: theme?.priceColor || theme?.primaryColor || "#111827" }}
+              className="font-black text-sm sm:text-base md:text-lg"
+            >
+              {product.discountedPrice.toLocaleString()} {theme?.currencySymbol || t("bdt")}
             </span>
             {product.originalPrice > product.discountedPrice && (
               <span className="text-[11px] sm:text-[13px] text-gray-400 line-through font-medium">
@@ -256,8 +277,8 @@ export default function ProductCard({
               className={`flex items-center justify-center shrink-0 w-9 h-9 sm:w-full sm:h-auto sm:py-2.5 border-2 rounded-lg transition-opacity font-semibold ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80'}`}
               title="Add to Cart"
               style={!isOutOfStock ? {
-                borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#4f46e5',
-                color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#4f46e5',
+                borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
+                color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
                 backgroundColor: 'transparent'
               } : {}}
             >
@@ -269,7 +290,7 @@ export default function ProductCard({
               className={`flex-1 sm:w-full flex items-center justify-center gap-1 sm:gap-2 py-1.5 sm:py-2.5 rounded-lg transition-opacity shadow-sm font-semibold text-[10px] sm:text-xs md:text-sm ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
               title="Buy Now"
               style={!isOutOfStock ? {
-                backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#4f46e5'
+                backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827'
               } : {}}
             >
               <Zap size={14} className="shrink-0" />

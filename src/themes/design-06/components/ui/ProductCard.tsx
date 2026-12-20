@@ -6,6 +6,7 @@ import { ShoppingBag, Star, Eye } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
+import { formatDiscountBadge, getThemeLabel } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -86,7 +87,15 @@ export default function ProductCard06({
   // Dynamic badge resolution (Real data only & Merchant Dashboard Primary Color)
   const displayBadge = useMemo(() => {
     if (isOutOfStock) return language === 'bn' ? 'স্টকে নেই' : 'Out of Stock';
-    if (hasDiscount) return language === 'bn' ? `${savePercent}% ছাড়` : `${savePercent}% OFF`;
+    if (hasDiscount) {
+      return formatDiscountBadge({
+        theme,
+        language,
+        originalPrice: product.originalPrice,
+        price,
+        saveAmount: product.saveAmount,
+      });
+    }
     if (badgeText) return badgeText;
     if (product.badgeText) return product.badgeText;
     if (product.badge) return product.badge;
@@ -103,7 +112,7 @@ export default function ProductCard06({
         href={`/product/${productSlug}`}
         onMouseEnter={handleMouseEnter}
         onTouchStart={handleMouseEnter}
-        className="group flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 border border-gray-100 hover:border-gray-200 cursor-default"
+        className="group flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-50 cursor-default"
       >
         <div className="w-full sm:w-56 aspect-[3/4] bg-[#F7F7F7] flex items-center justify-center shrink-0 overflow-hidden relative">
           {displayBadge && (
@@ -147,7 +156,7 @@ export default function ProductCard06({
                 {product.category.name}
               </span>
             )}
-            <h3 className="font-heading text-lg font-semibold text-gray-900 group-hover:text-black transition-colors line-clamp-2">
+            <h3 className="font-heading text-lg font-semibold text-gray-900 group-hover:text-black transition-colors line-clamp-2" style={theme?.titleColor ? { color: theme.titleColor } : undefined}>
               {product.title || product.name}
             </h3>
             {product.shortDescription && (
@@ -159,7 +168,7 @@ export default function ProductCard06({
 
           <div className="pt-4 flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="font-bold text-gray-900 text-lg">
+              <span className="font-bold text-gray-900 text-lg" style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>
                 {theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}
               </span>
               {hasDiscount && (
@@ -172,14 +181,15 @@ export default function ProductCard06({
             <button
               onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
               disabled={isOutOfStock}
+              style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: '#ffffff' } : undefined}
               className={`px-5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs ${
                 isOutOfStock
                   ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-black text-white hover:bg-gray-800 cursor-pointer'
+                  : 'text-white hover:opacity-90 cursor-pointer'
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add to Cart</span>
+              <span>{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</span>
             </button>
           </div>
         </div>
@@ -196,10 +206,10 @@ export default function ProductCard06({
       href={`/product/${productSlug}`}
       onMouseEnter={handleMouseEnter}
       onTouchStart={handleMouseEnter}
-      className="group flex flex-col bg-white rounded-2xl overflow-hidden transition-all duration-300 cursor-default"
+      className="group flex flex-col bg-white rounded-2xl border border-gray-50 shadow-sm hover:shadow-md p-2.5 sm:p-3 overflow-hidden transition-all duration-300 cursor-default"
     >
       {/* Image Container with portrait ratio */}
-      <div className="relative aspect-[3/4] sm:aspect-[4/5] bg-[#F7F7F7] rounded-2xl overflow-hidden border border-gray-100 group-hover:shadow-md transition-shadow">
+      <div className="relative aspect-[3/4] sm:aspect-[4/5] bg-[#F7F7F7] rounded-xl overflow-hidden border border-gray-200 group-hover:shadow-md transition-shadow">
         {/* Top-left pill badge (Merchant Dashboard Color) */}
         {displayBadge && (
           <div
@@ -246,14 +256,15 @@ export default function ProductCard06({
             type="button"
             onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
             disabled={isOutOfStock}
+            style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: '#ffffff' } : undefined}
             className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md ${
               isOutOfStock
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-white/95 backdrop-blur-md text-gray-900 hover:bg-black hover:text-white cursor-pointer'
+                : 'text-white hover:opacity-90 cursor-pointer'
             }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            <span>Add to Cart</span>
+            <span>{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</span>
           </button>
         </div>
       </div>
@@ -266,12 +277,12 @@ export default function ProductCard06({
           </span>
         )}
 
-        <h3 className="font-heading text-xs sm:text-sm md:text-base font-semibold text-gray-900 group-hover:text-black line-clamp-1 transition-colors">
+        <h3 className="font-heading text-xs sm:text-sm md:text-base font-semibold text-gray-900 group-hover:text-black line-clamp-1 transition-colors" style={theme?.titleColor ? { color: theme.titleColor } : undefined}>
           {product.title || product.name}
         </h3>
 
         <div className="flex items-center gap-2 mt-1.5">
-          <span className="font-bold text-sm sm:text-base text-gray-900">
+          <span className="font-bold text-sm sm:text-base text-gray-900" style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>
             {theme?.currencySymbol || '৳'}{' '}{price.toLocaleString()}
           </span>
           {hasDiscount && (

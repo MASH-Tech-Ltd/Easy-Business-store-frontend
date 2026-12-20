@@ -4,6 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ProductCardActions03 from './ProductCardActions';
+import { getTranslation } from '@/utils/translations';
+import { formatDiscountBadge } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -20,11 +22,17 @@ interface ProductProps {
 
 export default function Design03ProductCard({ product, isList = false, isBestSelling = false, theme }: ProductProps) {
   const router = useRouter();
+  const language = theme?.language || 'en';
+  const t = (key: any) => getTranslation(language, key);
   const productId = product._id || product.id;
   const productSlug = product.slug || productId;
   const imageUrl = product.images?.[0]?.secure_url || product.image?.secure_url || product.image;
   const price = product.discountedPrice || product.originalPrice || product.price;
   const hasDiscount = product.originalPrice > (product.discountedPrice || 0);
+  const savePercent = hasDiscount && product.originalPrice > 0
+    ? Math.round(((product.originalPrice - price) / product.originalPrice) * 100)
+    : 0;
+  const primaryColor = theme?.primaryColor || '#111827';
 
   const { trackRef, handleProductClick } = useProductTracker({
     productId,
@@ -79,19 +87,37 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
             </div>
           )}
           {hasDiscount && (
-            <div className="absolute top-0 left-0 bg-cyan-400 text-black px-2 py-1 text-[10px] font-black uppercase tracking-widest">
-              SALE
+            <div
+              style={{
+                backgroundColor: primaryColor,
+                color: 'var(--primary-foreground, #ffffff)',
+              }}
+              className="absolute top-0 left-0 px-2 py-1 text-[10px] font-black uppercase tracking-widest border-r border-b border-white/20"
+            >
+              {formatDiscountBadge({
+                theme,
+                language,
+                originalPrice: product.originalPrice,
+                price,
+                saveAmount: product.saveAmount,
+              })}
             </div>
           )}
         </div>
         <div className="p-6 flex flex-col justify-center flex-1">
           <div className="text-[10px] text-cyan-400 font-mono mb-2 uppercase tracking-widest">ID: {product._id?.substring(0,8) || product.id?.substring(0,8) || 'UNK'}</div>
-          <h4 className="text-xl font-black uppercase tracking-tighter text-white mb-2">{product.title || product.name}</h4>
+          <h4
+            style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+            className="text-xl font-black uppercase tracking-tighter text-white mb-2"
+          >{product.title || product.name}</h4>
           {product.shortDescription && (
             <p className="text-sm text-gray-500 line-clamp-2 mb-4 font-mono">{product.shortDescription}</p>
           )}
           <div className="mt-auto flex items-end gap-3">
-            <span className="font-black text-white text-2xl tracking-tighter">{theme?.currencySymbol || '৳'}{' '}{price}</span>
+            <span
+              style={theme?.priceColor ? { color: theme.priceColor } : undefined}
+              className="font-black text-white text-2xl tracking-tighter"
+            >{theme?.currencySymbol || '৳'}{' '}{price}</span>
             {hasDiscount && <span className="text-sm text-gray-600 line-through font-mono mb-1">{theme?.currencySymbol || '৳'}{' '}{product.originalPrice}</span>}
           </div>
         </div>
@@ -126,8 +152,20 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
           )}
           
           {hasDiscount && (
-            <div className="absolute top-4 left-0 bg-cyan-400 text-black px-3 py-1 text-[10px] font-black uppercase tracking-widest">
-              SALE
+            <div
+              style={{
+                backgroundColor: primaryColor,
+                color: 'var(--primary-foreground, #ffffff)',
+              }}
+              className="absolute top-4 left-0 px-3 py-1 text-[10px] font-black uppercase tracking-widest border-y border-r border-white/20"
+            >
+              {formatDiscountBadge({
+                theme,
+                language,
+                originalPrice: product.originalPrice,
+                price,
+                saveAmount: product.saveAmount,
+              })}
             </div>
           )}
           
@@ -149,9 +187,15 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
             <span>SKU</span>
             <span>{product._id?.substring(0,6) || product.id?.substring(0,6) || 'N/A'}</span>
           </div>
-          <h4 className="text-lg font-black uppercase tracking-tighter text-white truncate mb-2">{product.title || product.name}</h4>
+          <h4
+            style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+            className="text-lg font-black uppercase tracking-tighter text-white truncate mb-2"
+          >{product.title || product.name}</h4>
           <div className="flex items-center gap-3">
-            <span className="font-black text-cyan-400 tracking-tighter text-xl">{theme?.currencySymbol || '৳'}{' '}{price}</span>
+            <span
+              style={theme?.priceColor ? { color: theme.priceColor } : undefined}
+              className="font-black text-cyan-400 tracking-tighter text-xl"
+            >{theme?.currencySymbol || '৳'}{' '}{price}</span>
             {hasDiscount && <span className="text-xs text-gray-600 line-through font-mono">{theme?.currencySymbol || '৳'}{' '}{product.originalPrice}</span>}
           </div>
         </div>

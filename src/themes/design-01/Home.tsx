@@ -20,6 +20,7 @@ import CategorySlider from "./components/ui/CategorySlider";
 import HeroBannerSlider from "./components/ui/HeroBannerSlider";
 import ProductCard from "./components/ui/ProductCard";
 import { getTranslation, TranslationKeys } from "@/utils/translations";
+import { getThemeLabel } from "@/utils/themeLabels";
 import { getStoreInfo, getTheme } from "@/core/api/store";
 import { getProducts } from "@/core/api/product";
 import { getCategories } from "@/core/api/category";
@@ -89,14 +90,15 @@ export default async function Design01Home({
           <div className="px-4 py-5 sm:px-6 sm:py-6 md:py-8">
             <div className="flex items-center justify-between mb-4 sm:mb-5 md:mb-6">
               <h2 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 tracking-tight">
-                {t("topCategories")}
+                {getThemeLabel(theme, "topCategories", t("topCategories"))}
               </h2>
               <Link
                 prefetch={false}
                 href="/categories"
-                className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1"
+                style={{ color: theme?.primaryColor || "#111827" }}
+                className="text-xs sm:text-sm font-bold hover:opacity-80 transition-opacity flex items-center gap-1"
               >
-                {t("seeAllCategories")}{" "}
+                {getThemeLabel(theme, "seeAllCategories", t("seeAllCategories"))}{" "}
                 <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
               </Link>
             </div>
@@ -140,7 +142,7 @@ export default async function Design01Home({
           <div className="flex items-center justify-between mb-6 sm:mb-8 md:mb-10">
             <div>
               <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
-                {t("collections")}
+                {getThemeLabel(theme, "collections", t("collections"))}
               </h2>
               <p className="text-gray-500 mt-1 sm:mt-2 text-xs sm:text-sm md:text-base">
                 Explore our latest arrivals

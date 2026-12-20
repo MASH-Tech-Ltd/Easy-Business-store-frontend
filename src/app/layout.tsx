@@ -439,7 +439,7 @@ export default async function RootLayout({
     );
   }
 
-  const primaryColor = theme?.primaryColor || "#5022C3";
+  const primaryColor = theme?.primaryColor || "#111827";
   const language = theme?.language || "en";
 
   // Calculate contrast color for text on primary backgrounds

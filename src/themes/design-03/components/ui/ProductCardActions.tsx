@@ -3,6 +3,7 @@
 import React from 'react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
+import { getThemeLabel } from '@/utils/themeLabels';
 
 export default function ProductCardActions03({ product, theme }: { product: any; theme?: any }) {
   const { addToCart } = useCart();
@@ -36,7 +37,7 @@ export default function ProductCardActions03({ product, theme }: { product: any;
     router.push('/checkout');
   };
 
-  const primaryColor = theme?.primaryColor || '#22d3ee';
+  const primaryColor = theme?.primaryColor || '#111827';
   const addToCartColor = theme?.buttonColors?.addToCart || primaryColor;
   const buyNowColor = theme?.buttonColors?.buyNow || primaryColor;
 
@@ -45,18 +46,18 @@ export default function ProductCardActions03({ product, theme }: { product: any;
       <button
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
         disabled={isOutOfStock}
-        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
-        style={!isOutOfStock ? { backgroundColor: addToCartColor, borderColor: addToCartColor } : {}}
+        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'hover:opacity-90'}`}
+        style={!isOutOfStock ? { backgroundColor: addToCartColor, borderColor: 'rgba(255,255,255,0.25)', color: 'var(--primary-foreground, #ffffff)' } : {}}
       >
-        [ ADD TO DATABANK ]
+        {getThemeLabel(theme, 'addToCart', '[ ADD TO DATABANK ]')}
       </button>
       <button
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
         disabled={isOutOfStock}
-        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'text-white hover:opacity-90'}`}
-        style={!isOutOfStock ? { backgroundColor: buyNowColor, borderColor: buyNowColor } : {}}
+        className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'hover:opacity-90'}`}
+        style={!isOutOfStock ? { backgroundColor: buyNowColor, borderColor: 'rgba(255,255,255,0.25)', color: 'var(--primary-foreground, #ffffff)' } : {}}
       >
-        [ INITIATE PURCHASE ]
+        {getThemeLabel(theme, 'buyNow', '[ INITIATE PURCHASE ]')}
       </button>
     </div>
   );

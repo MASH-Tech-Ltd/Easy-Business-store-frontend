@@ -4,6 +4,7 @@ import React from 'react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
+import { getThemeLabel } from '@/utils/themeLabels';
 
 export default function ProductCardActions({ product, theme }: { product: any, theme?: any }) {
   const language = "en";
@@ -51,13 +52,13 @@ export default function ProductCardActions({ product, theme }: { product: any, t
         disabled={isOutOfStock}
         className={`flex-1 font-medium py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-sm shadow transition-all text-[8px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
         style={!isOutOfStock ? { backgroundColor: addToCartColor } : {}}
-      >{t('addToCart') || 'Add to Cart'}</button>
+      >{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
       <button 
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
         disabled={isOutOfStock}
         className={`flex-1 font-medium py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-sm shadow transition-all text-[8px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
         style={!isOutOfStock ? { backgroundColor: buyNowColor } : {}}
-      >{t('buyNow') || 'Buy Now'}</button>
+      >{getThemeLabel(theme, 'buyNow', t('buyNow') || 'Buy Now')}</button>
     </div>
   );
 }
