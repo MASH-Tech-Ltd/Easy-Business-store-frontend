@@ -38,8 +38,8 @@ export default function CartClient04({ theme, storeInfo }: { theme?: any; storeI
                     <img src={getCartThumbnailUrl(item.image)} alt={item.title} className="w-full h-full object-cover mix-blend-multiply" />
                   </div>
                   <div className="flex-1 text-left">
-                    <h3 className="text-xs sm:text-base font-semibold text-gray-900 leading-snug mb-1 line-clamp-2">{item.title}</h3>
-                    <div className="text-xs sm:text-lg font-black text-gray-900 leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
+                    <h3 style={theme?.titleColor ? { color: theme.titleColor } : undefined} className="text-xs sm:text-base font-semibold text-gray-900 leading-snug mb-1 line-clamp-2">{item.title}</h3>
+                    <div style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="text-xs sm:text-lg font-black text-gray-900 leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
                   </div>
                   <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6 shrink-0">
                     <div className="flex items-center border border-gray-200 rounded-full bg-white p-1">
@@ -62,7 +62,16 @@ export default function CartClient04({ theme, storeInfo }: { theme?: any; storeI
                 <div className="h-px bg-gray-700 w-full my-2.5 sm:my-4"></div>
                 <div className="flex justify-between text-sm sm:text-lg font-black text-white"><span>{t('total') || 'Total'}</span><span>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span></div>
               </div>
-              <Link prefetch={false} href="/checkout" className="block w-full py-2.5 sm:py-4 bg-white text-gray-900 text-xs sm:text-sm text-center font-bold rounded-full hover:bg-gray-200 transition-colors shadow-sm">
+              <Link
+                prefetch={false}
+                href="/checkout"
+                style={
+                  theme?.primaryColor && theme.primaryColor.toLowerCase() !== '#111827'
+                    ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
+                    : undefined
+                }
+                className="block w-full py-2.5 sm:py-4 bg-white text-gray-900 text-xs sm:text-sm text-center font-bold rounded-full hover:opacity-90 transition-all shadow-sm"
+              >
                 Proceed to Checkout
               </Link>
             </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useTranslation } from '@/context/LanguageContext';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { getTranslation } from '@/utils/translations';
 
@@ -57,7 +58,7 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
                           {item.size ? `Size: ${item.size}` : ''}
                         </p>
                       )}
-                      <div className="text-xs sm:text-xl font-medium sm:font-light text-gray-900 leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
+                      <div style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="text-xs sm:text-xl font-medium sm:font-light leading-snug">{theme?.currencySymbol || '৳'}{' '}{item.price.toLocaleString()}</div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-8 justify-end shrink-0">
@@ -108,13 +109,14 @@ export default function Design02CartClient({ theme }: { theme?: any }) {
                   <div className="h-px bg-gray-200 w-full my-2.5 sm:my-4"></div>
                   <div className="flex justify-between text-sm sm:text-lg font-semibold sm:font-medium text-gray-900">
                     <span>{t('total') || 'Total'}</span>
-                    <span>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
+                    <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>{theme?.currencySymbol || '৳'}{' '}{totalPrice.toLocaleString()}</span>
                   </div>
                 </div>
 
                 <Link prefetch={false} 
                   href="/checkout" 
-                  className="w-full py-2.5 sm:py-4 bg-gray-900 text-white text-xs sm:text-sm font-medium rounded-md hover:bg-gray-800 transition-colors shadow-sm flex justify-center items-center gap-2"
+                  style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
+                  className="w-full py-2.5 sm:py-4 text-white text-xs sm:text-sm font-medium rounded-md hover:opacity-90 transition-all shadow-sm flex justify-center items-center gap-2"
                 >
                   {t('proceedToCheckout') || 'Proceed to Checkout'}
                 </Link>

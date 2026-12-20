@@ -7,6 +7,7 @@ import { Minus, Plus, Trash2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { getTranslation } from '@/utils/translations';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
 export default function CartClient03({ theme }: { theme?: any }) {
   const language = "en";
@@ -60,8 +61,8 @@ export default function CartClient03({ theme }: { theme?: any }) {
               </div>
               <div className="flex-1 min-w-0 w-full">
                 <div className="text-[8px] sm:text-[10px] text-gray-500 font-mono mb-1 uppercase tracking-widest">ID: {item.id.substring(0,8)}</div>
-                <h4 className="text-sm sm:text-xl font-black uppercase tracking-tighter text-white mb-1 sm:mb-2 line-clamp-2">{item.title}</h4>
-                <p className="text-lg sm:text-2xl font-black text-cyan-400 tracking-tighter">{theme?.currencySymbol || '৳'}{' '}{(item.price * item.quantity).toLocaleString()}</p>
+                <h4 style={theme?.titleColor ? { color: theme.titleColor } : undefined} className="text-sm sm:text-xl font-black uppercase tracking-tighter text-white mb-1 sm:mb-2 line-clamp-2">{item.title}</h4>
+                <p style={theme?.priceColor ? { color: theme.priceColor } : undefined} className="text-lg sm:text-2xl font-black text-cyan-400 tracking-tighter">{theme?.currencySymbol || '৳'}{' '}{(item.price * item.quantity).toLocaleString()}</p>
               </div>
               <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6 shrink-0">
                 <div className="flex items-center border border-white/20 bg-black">
@@ -96,12 +97,13 @@ export default function CartClient03({ theme }: { theme?: any }) {
               </div>
               <div className="pt-4 sm:pt-6 border-t border-white/10 flex justify-between text-white font-black text-base sm:text-xl tracking-tighter">
                 <span>{t('total') || 'Total'}</span>
-                <span className="text-cyan-400">{theme?.currencySymbol || '৳'}{' '}{(totalPrice + 120).toLocaleString()}</span>
+                <span style={theme?.priceColor ? { color: theme.priceColor } : undefined} className="text-cyan-400">{theme?.currencySymbol || '৳'}{' '}{(totalPrice + 120).toLocaleString()}</span>
               </div>
             </div>
             <button
               onClick={() => router.push('/checkout')}
-              className="w-full bg-cyan-400 text-black font-black py-3 sm:py-5 hover:bg-white transition-colors text-[11px] sm:text-xs uppercase tracking-[0.2em] border border-cyan-400 hover:border-white mb-3 sm:mb-4"
+              style={theme?.primaryColor ? { backgroundColor: theme.primaryColor, borderColor: 'rgba(255,255,255,0.25)', color: getContrastTextColor(theme.primaryColor, theme?.primaryTextColor) } : undefined}
+              className="w-full bg-cyan-400 text-black font-black py-3 sm:py-5 hover:opacity-90 transition-all text-[11px] sm:text-xs uppercase tracking-[0.2em] border border-cyan-400 mb-3 sm:mb-4"
             >
               [ INITIALIZE CHECKOUT ]
             </button>

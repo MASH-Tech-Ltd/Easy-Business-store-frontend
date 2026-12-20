@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Trash2, ArrowRight, Minus, Plus, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { getTranslation } from '@/utils/translations';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
 export default function CartClient06({ theme }: { theme?: any }) {
   const language = theme?.language || 'en';
@@ -30,7 +31,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
         <Link
           prefetch={false}
           href="/products"
-          style={{ backgroundColor: theme?.primaryColor || '#111827' }}
+          style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
           className="text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-90 transition-all shadow-md"
         >
           Explore Collection
@@ -167,7 +168,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
 
               <div className="pt-3 sm:pt-4 border-t border-gray-200 flex justify-between items-baseline">
                 <span className="font-bold text-sm sm:text-base text-gray-900">Total</span>
-                <span className="font-bold text-base sm:text-xl text-gray-900">
+                <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="font-bold text-base sm:text-xl text-gray-900">
                   {theme?.currencySymbol || '৳'}{' '}{total.toLocaleString()}
                 </span>
               </div>
@@ -175,7 +176,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
               <Link
                 prefetch={false}
                 href="/checkout"
-                style={{ backgroundColor: theme?.primaryColor || '#111827' }}
+                style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
                 className="w-full py-2.5 sm:py-4 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm mt-3 sm:mt-4 cursor-pointer"
               >
                 <span>Proceed to Checkout</span>

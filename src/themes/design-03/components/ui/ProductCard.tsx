@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ProductCardActions03 from './ProductCardActions';
 import { getTranslation } from '@/utils/translations';
-import { formatDiscountBadge } from '@/utils/themeLabels';
+import { formatDiscountBadge, getContrastTextColor } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -89,8 +89,8 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
           {hasDiscount && (
             <div
               style={{
-                backgroundColor: primaryColor,
-                color: 'var(--primary-foreground, #ffffff)',
+                backgroundColor: theme?.discountBadgeColor || primaryColor,
+                color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
               }}
               className="absolute top-0 left-0 px-2 py-1 text-[10px] font-black uppercase tracking-widest border-r border-b border-white/20"
             >
@@ -154,8 +154,8 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
           {hasDiscount && (
             <div
               style={{
-                backgroundColor: primaryColor,
-                color: 'var(--primary-foreground, #ffffff)',
+                backgroundColor: theme?.discountBadgeColor || primaryColor,
+                color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
               }}
               className="absolute top-4 left-0 px-3 py-1 text-[10px] font-black uppercase tracking-widest border-y border-r border-white/20"
             >
@@ -181,7 +181,21 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
           <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-white/30" />
           <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-white/30" />
         </div>
-        
+      </Link>
+
+      {/* Mobile: show action buttons below image and above title/price */}
+      <div className="md:hidden border-b border-white/10">
+        <ProductCardActions03 product={product} theme={theme} />
+      </div>
+
+      <Link
+        onClick={handleProductClick}
+        prefetch={false}
+        href={`/product/${productSlug}`}
+        onMouseEnter={handleMouseEnter}
+        onTouchStart={handleMouseEnter}
+        className="block"
+      >
         <div className="p-6">
           <div className="text-[10px] text-gray-500 font-mono mb-2 uppercase tracking-widest flex justify-between">
             <span>SKU</span>
@@ -201,8 +215,8 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
         </div>
       </Link>
       
-      {/* Brutalist hover actions block */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity z-10">
+      {/* Brutalist hover actions block (desktop only) */}
+      <div className="hidden md:block absolute top-0 left-0 w-full h-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-10">
          <div className="absolute bottom-0 left-0 w-full p-4 pointer-events-auto">
             <ProductCardActions03 product={product} theme={theme} />
          </div>

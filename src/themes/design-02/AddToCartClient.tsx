@@ -78,7 +78,7 @@ export default function AddToCartClient({ product, theme }: { product: any; them
 
   const primaryColor = theme?.primaryColor || '#111827';
   const addToCartColor = theme?.buttonColors?.addToCart || primaryColor;
-  const buyNowColor = theme?.buttonColors?.buyNow || '#ef4444';
+  const buyNowColor = theme?.buttonColors?.buyNow || primaryColor;
 
   return (
     <div className="space-y-5 mb-4">

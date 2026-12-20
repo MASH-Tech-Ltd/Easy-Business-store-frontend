@@ -343,7 +343,8 @@ export default async function ProductPage({
               <Link
                 prefetch={false}
                 href="/products"
-                className="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                style={{ color: theme?.primaryColor || "#111827" }}
+                className="text-xs sm:text-sm font-bold hover:opacity-80 transition-opacity"
               >
                 {language === "bn" ? "সব দেখুন" : "View All"}
               </Link>

@@ -7,8 +7,9 @@ import { useTranslation } from '@/context/LanguageContext';
 import { Minus, Plus, Trash2, ArrowLeft } from 'lucide-react';
 import { getTranslation } from '@/utils/translations';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
-export default function CartClient() {
+export default function CartClient({ theme }: { theme?: any }) {
 
   const { cartItems, updateQuantity, removeFromCart, totalItems, totalPrice } = useCart();
   const { t } = useTranslation();
@@ -46,8 +47,8 @@ export default function CartClient() {
                     </div>
                     
                     <div className="flex-1 flex flex-col w-full text-left">
-                      <h3 className="text-xs sm:text-base md:text-lg font-semibold text-gray-900 line-clamp-2 leading-snug mb-1 sm:mb-2">{item.title}</h3>
-                      <div className="text-xs sm:text-lg font-bold text-[#D3100B] leading-snug">{item.price.toLocaleString()} {t('bdt')}</div>
+                      <h3 style={theme?.titleColor ? { color: theme.titleColor } : undefined} className="text-xs sm:text-base md:text-lg font-semibold text-gray-900 line-clamp-2 leading-snug mb-1 sm:mb-2">{item.title}</h3>
+                      <div style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="text-xs sm:text-lg font-bold leading-snug">{item.price.toLocaleString()} {theme?.currencySymbol || t('bdt')}</div>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 sm:gap-6 shrink-0">
@@ -98,13 +99,14 @@ export default function CartClient() {
                   <div className="h-px bg-gray-100 w-full my-2"></div>
                   <div className="flex justify-between text-sm sm:text-lg font-bold text-gray-900">
                     <span>{t('total')}</span>
-                    <span className="text-[#D3100B]">{totalPrice.toLocaleString()} {t('bdt')}</span>
+                    <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }}>{totalPrice.toLocaleString()} {theme?.currencySymbol || t('bdt')}</span>
                   </div>
                 </div>
 
                 <Link prefetch={false} 
                   href="/checkout" 
-                  className="w-full py-2.5 sm:py-4 bg-primary text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-primary transition-colors shadow-sm flex justify-center items-center gap-2"
+                  style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
+                  className="w-full py-2.5 sm:py-4 text-white text-xs sm:text-sm font-bold rounded-lg hover:opacity-90 transition-all shadow-sm flex justify-center items-center gap-2"
                 >
                   {t('proceedToCheckout')}
                 </Link>

@@ -6,7 +6,7 @@ import { ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
-import { formatDiscountBadge, getThemeLabel } from '@/utils/themeLabels';
+import { formatDiscountBadge, getThemeLabel, getContrastTextColor } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -101,8 +101,8 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
           <button 
             onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart} 
             disabled={isOutOfStock}
-            style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: 'var(--primary-foreground, #ffffff)' } : {}}
-            className={`self-start px-6 py-2.5 text-sm font-semibold rounded-full transition-all ${isOutOfStock ? "opacity-50 cursor-not-allowed bg-gray-100 text-gray-400 border border-gray-300" : "hover:opacity-90"}`}
+            style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
+            className={`self-start px-6 py-2.5 text-sm font-semibold rounded-full transition-all ${isOutOfStock ? "opacity-50 cursor-not-allowed bg-gray-100 text-gray-400 border border-gray-300" : "hover:opacity-90 cursor-pointer"}`}
           >
             {getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}
           </button>
@@ -118,8 +118,8 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
           {savePercent > 0 && (
             <span
               style={{
-                backgroundColor: theme?.primaryColor || '#111827',
-                color: 'var(--primary-foreground, #ffffff)',
+                backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
+                color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
               }}
               className="text-[8px] sm:text-[9px] lg:text-[10px] font-bold uppercase tracking-wider px-1.5 sm:px-2 lg:px-3 py-0.5 sm:py-1 lg:py-1.5 rounded-full shadow-sm pointer-events-auto whitespace-nowrap"
             >
@@ -153,17 +153,28 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
           <div className="w-full h-full flex items-center justify-center text-gray-300 text-xs font-medium uppercase tracking-widest">No image</div>
         )}
         
-        {/* Hover Add to Cart */}
-        <div className="absolute inset-x-4 bottom-4 translate-y-0 opacity-100 md:translate-y-12 md:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
+        {/* Hover Add to Cart (desktop only) */}
+        <div className="hidden md:block absolute inset-x-4 bottom-4 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
           <button 
             onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart} 
             disabled={isOutOfStock}
-            style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: 'var(--primary-foreground, #ffffff)' } : {}}
-            className={`w-full py-3.5 text-sm font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 ${isOutOfStock ? "bg-gray-400 text-white cursor-not-allowed opacity-50 pointer-events-none" : "hover:opacity-90"}`}
+            style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
+            className={`w-full py-3.5 text-sm font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 ${isOutOfStock ? "bg-gray-400 text-white cursor-not-allowed opacity-50 pointer-events-none" : "hover:opacity-90 cursor-pointer"}`}
           >
             <ShoppingCart className="w-4 h-4" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
         </div>
       </Link>
+
+      {/* Mobile Add to Cart below image and above title/price */}
+      <div className="md:hidden mb-3">
+        <button 
+          onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart} 
+          disabled={isOutOfStock}
+          style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: 'var(--primary-foreground, #ffffff)' } : {}}
+          className={`w-full py-2.5 text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 ${isOutOfStock ? "bg-gray-400 text-white cursor-not-allowed opacity-50 pointer-events-none" : "hover:opacity-90 cursor-pointer"}`}
+        >
+          <ShoppingCart className="w-3.5 h-3.5" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
+      </div>
 
       <div className="flex flex-col px-1">
         <div className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">{product.brand || 'Minimal'}</div>

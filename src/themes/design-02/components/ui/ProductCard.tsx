@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ProductCardActions from "./ProductCardActions";
 import { getTranslation } from "@/utils/translations";
-import { formatDiscountBadge } from "@/utils/themeLabels";
+import { formatDiscountBadge, getContrastTextColor } from "@/utils/themeLabels";
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -178,8 +178,8 @@ export default function Design02ProductCard({
             {hasDiscount && (
               <div
                 style={{
-                  backgroundColor: primaryColor,
-                  color: "var(--primary-foreground, #ffffff)",
+                  backgroundColor: theme?.discountBadgeColor || primaryColor,
+                  color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
                 }}
                 className="px-1.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm truncate pointer-events-auto max-w-full"
               >
@@ -201,9 +201,12 @@ export default function Design02ProductCard({
             )}
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 bg-white/40 backdrop-blur-md border-t border-white/20 flex flex-col justify-end transition-all duration-300 translate-y-0 opacity-100 lg:translate-y-full lg:opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-1.5 sm:p-2 bg-white/40 backdrop-blur-md border-t border-white/20 flex-col justify-end transition-all duration-300 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
           <ProductCardActions product={product} theme={theme} />
         </div>
+      </div>
+      <div className="lg:hidden mb-2.5">
+        <ProductCardActions product={product} theme={theme} />
       </div>
       <h4
         style={theme?.titleColor ? { color: theme.titleColor } : undefined}

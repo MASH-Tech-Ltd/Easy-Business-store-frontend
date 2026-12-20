@@ -6,7 +6,7 @@ import { ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
-import { formatDiscountBadge, getThemeLabel } from '@/utils/themeLabels';
+import { formatDiscountBadge, getThemeLabel, getContrastTextColor } from '@/utils/themeLabels';
 import {
   getProductCardImageUrl,
   rememberLoadedProductImage,
@@ -113,8 +113,8 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
           {savePercent > 0 && (
             <span
               style={{
-                backgroundColor: theme?.primaryColor || '#111827',
-                color: 'var(--primary-foreground, #ffffff)',
+                backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
+                color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
               }}
               className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full z-10 shadow-xs"
             >
@@ -172,8 +172,8 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
         <button
           onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
           disabled={isOutOfStock}
-          className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl transition-all ${isOutOfStock ? 'bg-gray-200 border border-gray-300 text-gray-400 opacity-50 cursor-not-allowed' : 'text-white hover:opacity-90 active:scale-95 cursor-pointer'}`}
-          style={!isOutOfStock ? { backgroundColor: addToCartColor } : {}}
+          className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl transition-all ${isOutOfStock ? 'bg-gray-200 border border-gray-300 text-gray-400 opacity-50 cursor-not-allowed' : 'hover:opacity-90 active:scale-95 cursor-pointer'}`}
+          style={!isOutOfStock ? { backgroundColor: addToCartColor, color: getContrastTextColor(addToCartColor, theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
         >
           <ShoppingCart className="w-4 h-4" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
       </div>

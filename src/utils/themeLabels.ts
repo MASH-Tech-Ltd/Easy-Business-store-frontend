@@ -29,6 +29,46 @@ export function getThemeLabel(
   return fallback;
 }
 
+function parseHexBrightness(hex?: string): number | null {
+  if (typeof hex !== 'string') return null;
+  const clean = hex.trim().replace(/^#/, '');
+  let r: number, g: number, b: number;
+  if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+    r = parseInt(clean[0] + clean[0], 16);
+    g = parseInt(clean[1] + clean[1], 16);
+    b = parseInt(clean[2] + clean[2], 16);
+  } else if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+    r = parseInt(clean.slice(0, 2), 16);
+    g = parseInt(clean.slice(2, 4), 16);
+    b = parseInt(clean.slice(4, 6), 16);
+  } else {
+    return null;
+  }
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+/**
+ * Returns a readable text color for a given background hex color.
+ * If preferredTextColor has sufficient contrast against bgColor, it is preserved;
+ * otherwise falls back to white on dark backgrounds and black on light backgrounds.
+ */
+export function getContrastTextColor(
+  bgColor?: string,
+  preferredTextColor?: string
+): string {
+  const bgL = parseHexBrightness(bgColor) ?? 0.1;
+  const isBgDark = bgL < 0.55;
+  const safeContrast = isBgDark ? '#ffffff' : '#111827';
+
+  if (preferredTextColor) {
+    const textL = parseHexBrightness(preferredTextColor);
+    if (textL !== null && Math.abs(bgL - textL) >= 0.35) {
+      return preferredTextColor;
+    }
+  }
+  return safeContrast;
+}
+
 export function formatDiscountBadge({
   theme,
   language = 'en',

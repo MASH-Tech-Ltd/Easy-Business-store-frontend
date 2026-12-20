@@ -12,7 +12,7 @@ import {
   preloadProductMainImage,
 } from "@/utils/imageOptimizer";
 import { getTranslation } from "@/utils/translations";
-import { formatDiscountBadge, getThemeLabel } from "@/utils/themeLabels";
+import { formatDiscountBadge, getThemeLabel, getContrastTextColor } from "@/utils/themeLabels";
 import { useProductTracker } from "@/hooks/useProductTracker";
 
 interface ProductProps {
@@ -140,8 +140,11 @@ export default function ProductCard({
           (product.saveAmount && product.saveAmount > 0)) && (
           <div
             style={{
-              backgroundColor: theme?.primaryColor || "#111827",
-              color: "var(--primary-foreground, #ffffff)",
+              backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || "#111827",
+              color: getContrastTextColor(
+                theme?.discountBadgeColor || theme?.primaryColor || "#111827",
+                theme?.discountBadgeTextColor || theme?.primaryTextColor,
+              ),
             }}
             className="absolute top-2 left-2 text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1"
           >
@@ -223,7 +226,7 @@ export default function ProductCard({
               <button
                 onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
                 disabled={isOutOfStock}
-                className={`w-full flex items-center justify-center space-x-2 py-3 border-2 rounded-xl font-bold transition-opacity ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80'}`}
+                className={`w-full flex items-center justify-center space-x-2 py-3 border-2 rounded-xl font-bold transition-opacity ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80 cursor-pointer'}`}
                 style={!isOutOfStock ? {
                   borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
                   color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
@@ -235,9 +238,13 @@ export default function ProductCard({
               <button
                 onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
                 disabled={isOutOfStock}
-                className={`w-full flex items-center justify-center space-x-2 py-3 rounded-xl font-bold transition-opacity shadow-md ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
+                className={`w-full flex items-center justify-center space-x-2 py-3 rounded-xl font-bold transition-opacity shadow-md ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
                 style={!isOutOfStock ? {
-                  backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827'
+                  backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827',
+                  color: getContrastTextColor(
+                    theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827',
+                    theme?.buttonColors?.buyNowText || theme?.primaryTextColor,
+                  ),
                 } : {}}
               >
                 <Zap size={18} />
@@ -274,7 +281,7 @@ export default function ProductCard({
             <button
               onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
               disabled={isOutOfStock}
-              className={`flex items-center justify-center shrink-0 w-9 h-9 sm:w-full sm:h-auto sm:py-2.5 border-2 rounded-lg transition-opacity font-semibold ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80'}`}
+              className={`flex items-center justify-center shrink-0 w-9 h-9 sm:w-full sm:h-auto sm:py-2.5 border-2 rounded-lg transition-opacity font-semibold ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-100 border-gray-300 text-gray-400' : 'hover:opacity-80 cursor-pointer'}`}
               title="Add to Cart"
               style={!isOutOfStock ? {
                 borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827',
@@ -287,14 +294,15 @@ export default function ProductCard({
             <button
               onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
               disabled={isOutOfStock}
-              className={`flex-1 sm:w-full flex items-center justify-center gap-1 sm:gap-2 py-1.5 sm:py-2.5 rounded-lg transition-opacity shadow-sm font-semibold text-[10px] sm:text-xs md:text-sm ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'text-white hover:opacity-90'}`}
+              className={`flex-1 sm:w-full flex items-center justify-center gap-1 sm:gap-2 py-1.5 sm:py-2.5 rounded-lg transition-opacity shadow-sm font-semibold text-[10px] sm:text-xs md:text-sm ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
               title="Buy Now"
               style={!isOutOfStock ? {
-                backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827'
+                backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#111827',
+                color: theme?.buttonColors?.buyNowText || theme?.primaryTextColor || '#ffffff',
               } : {}}
             >
               <Zap size={14} className="shrink-0" />
-              <span className="truncate">{t("buyNow")}</span>
+              <span className="truncate">{getThemeLabel(theme, "buyNow", t("buyNow"))}</span>
             </button>
           </div>
         </div>

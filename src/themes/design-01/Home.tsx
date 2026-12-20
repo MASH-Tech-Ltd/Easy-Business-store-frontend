@@ -111,7 +111,7 @@ export default async function Design01Home({
                   key={cat._id}
                   className="flex flex-col items-center justify-start gap-2 sm:gap-3 min-w-[70px] sm:min-w-[100px] md:min-w-[120px] lg:min-w-[140px] snap-start cursor-pointer group"
                 >
-                  <div className="text-gray-600 group-hover:text-indigo-600 group-hover:-translate-y-1 sm:group-hover:-translate-y-2 group-hover:shadow-lg transition-all duration-300 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 flex items-center justify-center shrink-0 bg-gray-50 rounded-xl sm:rounded-2xl overflow-hidden border border-gray-100">
+                  <div className="text-gray-600 group-hover:text-black group-hover:-translate-y-1 sm:group-hover:-translate-y-2 group-hover:shadow-lg transition-all duration-300 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 flex items-center justify-center shrink-0 bg-gray-50 rounded-xl sm:rounded-2xl overflow-hidden border border-gray-100">
                     {cat.image?.secure_url ? (
                       <img
                         src={getCategoryCardImageUrl(cat.image?.secure_url)}
@@ -124,7 +124,7 @@ export default async function Design01Home({
                       </div>
                     )}
                   </div>
-                  <span className="text-[9px] lg:text-sm font-bold text-gray-800 text-center uppercase tracking-wider lg:tracking-wide group-hover:text-indigo-600 transition-colors leading-tight">
+                  <span className="text-[9px] lg:text-sm font-bold text-gray-900 text-center uppercase tracking-wider lg:tracking-wide group-hover:text-black transition-colors leading-tight">
                     {cat.name}
                   </span>
                 </Link>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Trash2, ArrowRight, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { getTranslation } from '@/utils/translations';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
 export default function CartClient05({ theme }: { theme?: any }) {
   const language = theme?.language || "en";
@@ -97,7 +98,7 @@ export default function CartClient05({ theme }: { theme?: any }) {
                     </div>
                     
                     <div className="col-span-3 text-right">
-                      <span className="text-base font-bold text-gray-900">{theme?.currencySymbol || '৳'} {Math.round(item.price * item.quantity).toLocaleString()}</span>
+                      <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="text-base font-bold text-gray-900">{theme?.currencySymbol || '৳'} {Math.round(item.price * item.quantity).toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -128,13 +129,13 @@ export default function CartClient05({ theme }: { theme?: any }) {
               <div className="pt-4 sm:pt-6 border-t border-gray-200 mb-4 sm:mb-8">
                 <div className="flex justify-between items-end">
                   <span className="text-sm sm:text-base font-bold text-gray-900">{t('total') || 'Total'}</span>
-                  <span className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight">{theme?.currencySymbol || '৳'} {total.toLocaleString()}</span>
+                  <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight">{theme?.currencySymbol || '৳'} {total.toLocaleString()}</span>
                 </div>
               </div>
 
               <Link prefetch={false} href="/checkout" 
-                style={theme?.primaryColor ? { backgroundColor: theme.primaryColor } : {}}
-                className="w-full bg-black text-white px-5 py-2.5 sm:px-6 sm:py-4 text-xs sm:text-sm rounded-full font-semibold hover:bg-gray-800 transition-colors shadow-sm flex items-center justify-center gap-2">
+                style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
+                className="w-full text-white px-5 py-2.5 sm:px-6 sm:py-4 text-xs sm:text-sm rounded-full font-semibold hover:opacity-90 transition-all shadow-sm flex items-center justify-center gap-2">
                 Proceed to Checkout <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
