@@ -9,6 +9,7 @@ import ProductCard06 from './components/ui/ProductCard';
 import Header06 from './components/layout/Header';
 import Footer06 from './components/layout/Footer';
 import FilterDrawer06 from './components/ui/FilterDrawer';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 import { getTranslation } from '@/utils/translations';
 
 export default async function CategoryPage06({ params, searchParams }: any) {
@@ -75,27 +76,16 @@ export default async function CategoryPage06({ params, searchParams }: any) {
     <div className="min-h-screen bg-white font-sans flex flex-col text-gray-900">
       <Header06 storeInfo={storeInfo} />
 
-      {/* Header Banner & Breadcrumbs */}
-      <div className="bg-[#FAFAFA] border-b border-gray-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-12">
-        <div className="max-w-[1400px] mx-auto text-center">
-          <h1 className="font-heading text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-2 sm:mb-3">
-            {categoryName}
-          </h1>
-          <div className="flex items-center justify-center text-xs font-semibold text-gray-400 uppercase tracking-widest gap-2">
-            <Link prefetch={false} href="/" className="hover:text-black transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link prefetch={false} href="/categories" className="hover:text-black transition-colors">
-              Categories
-            </Link>
-            <span>/</span>
-            <span className="text-gray-900">{categoryName}</span>
-          </div>
-        </div>
-      </div>
+      <PageTopHeader
+        title={categoryName}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Categories', href: '/categories' },
+          { label: categoryName },
+        ]}
+      />
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex-1 w-full">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 py-3 sm:py-8 flex-1 w-full">
         {/* Toolbar */}
         <div className="flex flex-col sm:flex-row items-center justify-between pb-6 mb-8 border-b border-gray-100 gap-4">
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">

@@ -10,6 +10,7 @@ import Header05 from './components/layout/Header';
 import Footer05 from './components/layout/Footer';
 import FilterDrawer from './components/ui/FilterDrawer';
 import { getTranslation } from '@/utils/translations';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 
 export default async function CategoryPage05({ params, searchParams }: any) {
 
@@ -78,18 +79,16 @@ export default async function CategoryPage05({ params, searchParams }: any) {
     <div className="min-h-screen bg-white font-sans flex flex-col">
       <Header05 storeInfo={info} />
 
-      <div className="pt-6 pb-4 px-6 lg:px-12 text-center">
-        <h1 className="text-xl sm:text-2xl lg:text-4xl font-bold text-gray-900 tracking-tight mb-2">{categoryData?.name || 'Category'}</h1>
-        <div className="flex items-center justify-center text-[13px] font-semibold text-gray-400 uppercase tracking-widest gap-3">
-          <Link prefetch={false} href="/" className="hover:text-black transition-colors">{t('home') || 'Home'}</Link>
-          <span className="text-gray-300">/</span>
-          <Link prefetch={false} href="/categories" className="hover:text-black transition-colors">{t('categories') || 'Categories'}</Link>
-          <span className="text-gray-300">/</span>
-          <span className="text-black">{categoryData?.name || 'Unknown'}</span>
-        </div>
-      </div>
+      <PageTopHeader
+        title={categoryData?.name || 'Category'}
+        breadcrumbs={[
+          { label: t('home') || 'Home', href: '/' },
+          { label: t('categories') || 'Categories', href: '/categories' },
+          { label: categoryData?.name || 'Unknown' },
+        ]}
+      />
 
-      <main className="max-w-[1400px] mx-auto px-6 lg:px-12 py-6 flex-1 w-full flex flex-col lg:flex-row gap-12">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 py-3 sm:py-8 flex-1 w-full flex flex-col lg:flex-row gap-4 lg:gap-12">
         <aside className="hidden lg:block w-[260px] shrink-0">
           <FilterSidebar05 categoryId={categoryId} availableBrands={availableBrands} theme={theme} />
         </aside>

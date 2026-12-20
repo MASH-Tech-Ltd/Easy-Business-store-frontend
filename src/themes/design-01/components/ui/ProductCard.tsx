@@ -233,7 +233,7 @@ export default function ProductCard({
                 } : {}}
               >
                 <ShoppingCart size={18} />
-                <span>{getThemeLabel(theme, "addToCart", t("addToCart"))}</span>
+                <span>{t("addToCart")}</span>
               </button>
               <button
                 onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
@@ -248,7 +248,7 @@ export default function ProductCard({
                 } : {}}
               >
                 <Zap size={18} />
-                <span>{getThemeLabel(theme, "buyNow", t("buyNow"))}</span>
+                <span>{t("buyNow")}</span>
               </button>
             </div>
           </div>
@@ -302,7 +302,7 @@ export default function ProductCard({
               } : {}}
             >
               <Zap size={14} className="shrink-0" />
-              <span className="truncate">{getThemeLabel(theme, "buyNow", t("buyNow"))}</span>
+              <span className="truncate">{t("buyNow")}</span>
             </button>
           </div>
         </div>

@@ -12,6 +12,7 @@ import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import { getTheme } from '@/core/api/store';
 import { getTranslation } from '@/utils/translations';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 
 async function getStoreInfo(tenantSlug: string) {
   try {
@@ -92,7 +93,7 @@ export default async function Design02CategoryPage({ params, searchParams }: any
   const availableBrands = brandsRes?.data || [];
   const pagination = productResponse.pagination || { total: 0, page: 1, totalPages: 1 };
 
-  const language = storeInfo?.language || 'en';
+  const language = theme?.language || 'en';
   const t = (key: any) => getTranslation(language, key);
   
   const currentPage = pagination.page;
@@ -101,24 +102,20 @@ export default async function Design02CategoryPage({ params, searchParams }: any
     <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans">
       <Header storeInfo={storeInfo} />
 
-      {/* Breadcrumb & Title Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-12 text-center border-b border-gray-50">
-        <div className="text-xs font-medium text-gray-400 mb-4 sm:mb-6 uppercase tracking-widest">
-          <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
-          <span className="mx-3">/</span>
-          <Link prefetch={false} href={`/category/${category?.slug || category?._id}`} className="hover:text-gray-900 transition-colors text-gray-900">
-            {category?.name || 'Category'}
-          </Link>
-        </div>
-        <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight">{category?.name || 'Category'}</h1>
-        {category?.description && (
-          <p className="mt-4 text-gray-500 font-light max-w-2xl mx-auto">{category.description}</p>
-        )}
-      </div>
+      <PageTopHeader
+        title={category?.name || 'Category'}
+        subtitle={category?.description}
+        breadcrumbs={[
+          { label: t('home') || 'Home', href: '/' },
+          { label: t('categories') || 'Categories', href: '/categories' },
+          { label: category?.name || 'Category' },
+        ]}
+        maxWidthClass="max-w-7xl"
+      />
 
       <Design02FilterDrawer categoryId={categoryId} availableBrands={availableBrands} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-12 flex-1 w-full flex flex-col gap-6 sm:gap-12">
+      <main className="max-w-7xl mx-auto px-3 sm:px-8 py-3 sm:py-10 flex-1 w-full flex flex-col gap-4 sm:gap-10">
         
         {/* Product Grid */}
         <section className="flex flex-col h-full w-full">

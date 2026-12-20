@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Search, ChevronRight } from 'lucide-react';
 import { getStoreLogoUrl } from '@/utils/imageOptimizer';
 import GlobalSearch06 from '../ui/GlobalSearch';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 export default function HeaderNavClient06({
   info,
@@ -345,6 +346,12 @@ export default function HeaderNavClient06({
 
               {/* Drawer Footer Contact / Info */}
               <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50/50">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-xs font-semibold text-gray-600">
+                    {isBn ? 'ভাষা / Language' : 'Language'}
+                  </span>
+                  <LanguageSwitcher compact />
+                </div>
                 {info?.contactPhone && (
                   <p className="text-xs text-gray-600 mb-1">
                     📞 {isBn ? 'হটলাইন:' : 'Hotline:'}{' '}

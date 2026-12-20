@@ -31,7 +31,7 @@ export default async function Design04Home({ tenantSlug }: { tenantSlug: string 
   const displayBestsellers = (bestsellers || []).slice(0, 8);
   const displayNewArrivals = (newArrivals || []).slice(0, 8);
 
-  const language = storeInfo?.language || 'en';
+  const language = theme?.language || 'en';
   const t = (key: any) => getTranslation(language, key);
 
   return (

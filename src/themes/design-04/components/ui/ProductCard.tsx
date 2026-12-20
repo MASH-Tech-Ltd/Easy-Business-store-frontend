@@ -175,7 +175,7 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
           className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl transition-all ${isOutOfStock ? 'bg-gray-200 border border-gray-300 text-gray-400 opacity-50 cursor-not-allowed' : 'hover:opacity-90 active:scale-95 cursor-pointer'}`}
           style={!isOutOfStock ? { backgroundColor: addToCartColor, color: getContrastTextColor(addToCartColor, theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
         >
-          <ShoppingCart className="w-4 h-4" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
+          <ShoppingCart className="w-4 h-4" />{t('addToCart') || 'Add to Cart'}</button>
       </div>
     </div>
   );

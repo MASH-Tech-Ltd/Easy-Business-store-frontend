@@ -10,6 +10,7 @@ import Header06 from './components/layout/Header';
 import Footer06 from './components/layout/Footer';
 import FilterDrawer06 from './components/ui/FilterDrawer';
 import { getTranslation } from '@/utils/translations';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 
 async function getStoreInfo(tenantSlug: string) {
   try {
@@ -65,30 +66,22 @@ export default async function ProductsPage06({ searchParams }: any) {
     <div className="min-h-screen bg-white font-sans flex flex-col text-gray-900">
       <Header06 storeInfo={storeInfo} />
 
-      {/* Header Banner & Breadcrumbs */}
-      <div className="bg-[#FAFAFA] border-b border-gray-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-12">
-        <div className="max-w-[1400px] mx-auto text-center">
-          <h1 className="font-heading text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-2 sm:mb-3">
-            Shop All Collections
-          </h1>
-          <div className="flex items-center justify-center text-xs font-semibold text-gray-400 uppercase tracking-widest gap-2">
-            <Link prefetch={false} href="/" className="hover:text-black transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-gray-900">Shop</span>
-          </div>
-        </div>
-      </div>
+      <PageTopHeader
+        title="Shop All Collections"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Shop' },
+        ]}
+      />
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-8 flex-1 w-full">
-        {/* Category Pills Slider if categories exist */}
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-12 py-3 sm:py-8 flex-1 w-full">
+        {/* Category Pills Slider if categories exist (Desktop) */}
         {categories.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
+          <div className="hidden sm:flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2.5 sm:pb-4 mb-4 sm:mb-6 scrollbar-none">
             <Link
               href="/products"
               prefetch={false}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-black text-white shadow-xs"
+              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold shrink-0 bg-black text-white shadow-2xs whitespace-nowrap"
             >
               All Items
             </Link>
@@ -97,7 +90,7 @@ export default async function ProductsPage06({ searchParams }: any) {
                 key={c._id}
                 href={`/category/${c.slug || c._id}`}
                 prefetch={false}
-                className="px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors"
+                className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors whitespace-nowrap"
               >
                 {c.name}
               </Link>

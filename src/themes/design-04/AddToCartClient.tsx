@@ -3,11 +3,10 @@
 import React, { useState, useMemo } from 'react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
-import { getTranslation } from '@/utils/translations';
+import { useTranslation } from '@/context/LanguageContext';
 
 export default function AddToCartClient({ product, theme }: { product: any; theme?: any }) {
-  const language = "en";
-  const t = (key: any) => getTranslation(language || 'en', key);
+  const { t } = useTranslation();
 
   const hasVariants = Boolean(product?.hasVariants && Array.isArray(product?.variants) && product.variants.length > 0);
 

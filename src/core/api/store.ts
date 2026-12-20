@@ -1,5 +1,6 @@
 import { storefrontFetch, getStorefrontApiUrl } from "../../utils/storefrontFetch";
 import { cache } from "react";
+import { cookies } from "next/headers";
 
 export const getStoreInfo = cache(async (tenantSlug: string, clientIp?: string) => {
   try {
@@ -10,7 +11,15 @@ export const getStoreInfo = cache(async (tenantSlug: string, clientIp?: string) 
     );
     if (!res.ok) return null;
     const json = await res.json();
-    return json.data;
+    const themeData = json.data;
+    try {
+      const cookieStore = await cookies();
+      const userLang = cookieStore.get("store_lang")?.value;
+      if (userLang === "en" || userLang === "bn") {
+        return themeData ? { ...themeData, language: userLang } : { language: userLang };
+      }
+    } catch {}
+    return themeData;
   } catch (err) {
     console.error(`[Storefront API Error] info for ${tenantSlug}:`, err);
     return null;
@@ -26,7 +35,15 @@ export const getFreshStoreInfo = async (tenantSlug: string, clientIp?: string) =
     );
     if (!res.ok) return null;
     const json = await res.json();
-    return json.data;
+    const themeData = json.data;
+    try {
+      const cookieStore = await cookies();
+      const userLang = cookieStore.get("store_lang")?.value;
+      if (userLang === "en" || userLang === "bn") {
+        return themeData ? { ...themeData, language: userLang } : { language: userLang };
+      }
+    } catch {}
+    return themeData;
   } catch (err) {
     console.error(`[Storefront API Error] fresh info for ${tenantSlug}:`, err);
     return null;
@@ -42,7 +59,15 @@ export const getTheme = cache(async (tenantSlug: string, clientIp?: string) => {
     );
     if (!res.ok) return null;
     const json = await res.json();
-    return json.data;
+    const themeData = json.data;
+    try {
+      const cookieStore = await cookies();
+      const userLang = cookieStore.get("store_lang")?.value;
+      if (userLang === "en" || userLang === "bn") {
+        return themeData ? { ...themeData, language: userLang } : { language: userLang };
+      }
+    } catch {}
+    return themeData;
   } catch (err) {
     console.error(`[Storefront API Error] theme for ${tenantSlug}:`, err);
     return null;
@@ -76,7 +101,15 @@ export const getTrackingConfig = cache(async (tenantSlug: string) => {
     );
     if (!res.ok) return null;
     const json = await res.json();
-    return json.data;
+    const themeData = json.data;
+    try {
+      const cookieStore = await cookies();
+      const userLang = cookieStore.get("store_lang")?.value;
+      if (userLang === "en" || userLang === "bn") {
+        return themeData ? { ...themeData, language: userLang } : { language: userLang };
+      }
+    } catch {}
+    return themeData;
   } catch (err) {
     console.error(`[Storefront API Error] tracking for ${tenantSlug}:`, err);
     return null;

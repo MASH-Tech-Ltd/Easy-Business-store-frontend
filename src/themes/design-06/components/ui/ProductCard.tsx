@@ -189,7 +189,7 @@ export default function ProductCard06({
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</span>
+              <span>{t('addToCart') || 'Add to Cart'}</span>
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default function ProductCard06({
             }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            <span>{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</span>
+            <span>{t('addToCart') || 'Add to Cart'}</span>
           </button>
         </div>
       </div>
@@ -283,7 +283,7 @@ export default function ProductCard06({
           }`}
         >
           <ShoppingBag className="w-3.5 h-3.5" />
-          <span>{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</span>
+          <span>{t('addToCart') || 'Add to Cart'}</span>
         </button>
       </div>
 

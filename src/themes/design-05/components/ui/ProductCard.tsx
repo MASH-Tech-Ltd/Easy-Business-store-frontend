@@ -104,7 +104,7 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
             style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
             className={`self-start px-6 py-2.5 text-sm font-semibold rounded-full transition-all ${isOutOfStock ? "opacity-50 cursor-not-allowed bg-gray-100 text-gray-400 border border-gray-300" : "hover:opacity-90 cursor-pointer"}`}
           >
-            {getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}
+            {t('addToCart') || 'Add to Cart'}
           </button>
         </div>
       </Link>
@@ -161,7 +161,7 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
             style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
             className={`w-full py-3.5 text-sm font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 ${isOutOfStock ? "bg-gray-400 text-white cursor-not-allowed opacity-50 pointer-events-none" : "hover:opacity-90 cursor-pointer"}`}
           >
-            <ShoppingCart className="w-4 h-4" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
+            <ShoppingCart className="w-4 h-4" />{t('addToCart') || 'Add to Cart'}</button>
         </div>
       </Link>
 
@@ -173,7 +173,7 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
           style={!isOutOfStock ? { backgroundColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#111827', color: 'var(--primary-foreground, #ffffff)' } : {}}
           className={`w-full py-2.5 text-xs font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 ${isOutOfStock ? "bg-gray-400 text-white cursor-not-allowed opacity-50 pointer-events-none" : "hover:opacity-90 cursor-pointer"}`}
         >
-          <ShoppingCart className="w-3.5 h-3.5" />{getThemeLabel(theme, 'addToCart', t('addToCart') || 'Add to Cart')}</button>
+          <ShoppingCart className="w-3.5 h-3.5" />{t('addToCart') || 'Add to Cart'}</button>
       </div>
 
       <div className="flex flex-col px-1">

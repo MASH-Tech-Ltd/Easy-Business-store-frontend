@@ -5,6 +5,7 @@ import Link from 'next/link';
 import FilterSidebar03 from './components/ui/FilterSidebar';
 import SortSelect03 from './components/ui/SortSelect';
 import ViewToggle03 from './components/ui/ViewToggle';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 import Pagination03 from './components/ui/Pagination';
 import FilterDrawer from './components/ui/FilterDrawer';
 import Design03ProductCard from './components/ui/ProductCard';
@@ -65,16 +66,20 @@ export default async function Design03ProductsPage({ searchParams }: any) {
       <Header03 storeInfo={storeInfo} />
 
       <main className="lg:ml-64 flex flex-col min-h-screen border-l border-white/10 bg-[#050505]">
-        {/* Breadcrumbs - Brutalist */}
-        <div className="w-full px-8 py-4 flex items-center text-xs font-mono uppercase tracking-widest text-gray-500 gap-3 border-b border-white/10 bg-black">
-          <Link prefetch={false} href="/" className="hover:text-cyan-400 transition-colors">ROOT</Link>
-          <span className="text-white/20">/</span>
-          <span className="text-white">ALL_PRODUCTS</span>
-        </div>
+        <PageTopHeader
+          title="ALL PRODUCTS"
+          subtitle="Browse our complete system database of hardware and electronics."
+          breadcrumbs={[
+            { label: 'ROOT', href: '/' },
+            { label: 'ALL_PRODUCTS' },
+          ]}
+          dark
+          maxWidthClass="max-w-full"
+        />
 
-        {/* Categories Bar */}
+        {/* Categories Bar (Desktop) */}
         {categories.length > 0 && (
-          <div className="border-b border-white/10 bg-[#080808] px-8 py-3 flex items-center gap-2 overflow-x-auto">
+          <div className="hidden sm:flex border-b border-white/10 bg-[#080808] px-8 py-3 items-center gap-2 overflow-x-auto">
             <Link
               prefetch={false}
               href="/products"
@@ -108,16 +113,7 @@ export default async function Design03ProductsPage({ searchParams }: any) {
 
           {/* Product Grid */}
           <section className="flex flex-col h-full bg-[#050505]">
-            <div className="p-8 md:p-12 border-b border-white/10 bg-black">
-              <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter uppercase mb-3 sm:mb-4 text-cyan-400">
-                ALL PRODUCTS
-              </h2>
-              <p className="text-gray-400 font-mono text-sm max-w-2xl">
-                Browse our complete system database of hardware and electronics.
-              </p>
-            </div>
-
-            <div className="p-4 md:px-8 border-b border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-black/50">
+            <div className="p-4 md:px-8 border-b border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 sm:gap-4 bg-black/50">
               <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-400">
                 [ RECORDS LOCATED: {products.length} / {pagination.total} ]
               </div>

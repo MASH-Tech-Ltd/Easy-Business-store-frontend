@@ -12,6 +12,7 @@ import FilterDrawer from "./components/ui/FilterDrawer";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { getTranslation } from "@/utils/translations";
+import PageTopHeader from "@/components/ui/PageTopHeader";
 
 import { getStoreInfo, getTheme } from "@/core/api/store";
 
@@ -96,9 +97,9 @@ export default async function CategoryPage({ params, searchParams }: any) {
 
   const categoryId = category?._id;
 
-  const language = storeInfo?.language || "en";
-  const t = (key: any) => getTranslation(language, key);
   const theme = themeData || {};
+  const language = theme?.language || "en";
+  const t = (key: any) => getTranslation(language, key);
 
   // Now fetch the products and brands with the correct categoryId
   const [productResponse, brandsRes] = categoryId
@@ -127,28 +128,14 @@ export default async function CategoryPage({ params, searchParams }: any) {
   return (
     <div className="min-h-screen bg-white text-gray-900 flex flex-col">
       <Header />
-      {/* Breadcrumb */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="max-w-[1400px] mx-auto px-6 py-4 flex items-center text-xs text-gray-500 font-semibold gap-2">
-          <Link
-            prefetch={false}
-            href="/"
-            className="hover:text-gray-900 flex items-center gap-1"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-              className="w-4 h-4"
-            >
-              <path d="M11.47 3.84a.75.75 0 011.06 0l8.99 9a.75.75 0 11-1.06 1.06l-4.635-4.643V20.25a.75.75 0 01-.75.75h-3.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75v4.5H3.75a.75.75 0 01-.75-.75V11.25l-2.025 2.025a.75.75 0 11-1.06-1.06l8.99-9zM12 5.093l-6.75 6.756v8.401h2.25v-4.5a2.25 2.25 0 012.25-2.25h4.5a2.25 2.25 0 012.25 2.25v4.5h2.25v-8.401L12 5.093z" />
-            </svg>
-            {t("home") || "Home"}
-          </Link>
-          <span>&rarr;</span>
-          <span className="text-gray-900">{category?.name || "Category"}</span>
-        </div>
-      </div>
+      <PageTopHeader
+        title={category?.name || "Category"}
+        breadcrumbs={[
+          { label: t("home") || "Home", href: "/" },
+          { label: t("categories") || "Categories", href: "/categories" },
+          { label: category?.name || "Category" },
+        ]}
+      />
 
       {/* Category Pills */}
       <div className="hidden lg:block border-b border-gray-100 bg-white">
@@ -173,7 +160,7 @@ export default async function CategoryPage({ params, searchParams }: any) {
         </div>
       </div>
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 sm:py-12 flex-1 w-full grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4 sm:gap-8">
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-12 flex-1 w-full grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-3 sm:gap-8">
         {/* Sidebar */}
         <aside className="hidden lg:block">
           <FilterSidebar
@@ -186,9 +173,6 @@ export default async function CategoryPage({ params, searchParams }: any) {
         {/* Product Grid */}
         <section className="flex flex-col h-full">
           <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 border-b border-gray-100 pb-4">
-            <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
-              {category?.name || "Category"}
-            </h2>
             <div className="flex flex-wrap items-center gap-2 sm:gap-4 border border-gray-200 rounded-md py-1.5 px-2 sm:px-3 bg-gray-50 w-full sm:w-auto">
               <div className="text-xs sm:text-sm font-semibold text-gray-500 whitespace-nowrap">
                 {pagination.total}{" "}

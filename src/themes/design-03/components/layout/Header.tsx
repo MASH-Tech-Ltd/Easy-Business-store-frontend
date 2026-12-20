@@ -6,49 +6,34 @@ import GlobalSearch03 from '../ui/GlobalSearch';
 import { getTranslation } from '@/utils/translations';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import { getTheme, getStoreInfo } from '@/core/api/store';
-import { HiOutlineHome, HiOutlineBuildingStorefront, HiOutlineSquares2X2 } from 'react-icons/hi2';
+import { getCategories } from '@/core/api/category';
+import MobileThemeDrawer from '@/components/ui/MobileThemeDrawer';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 export default async function Header03({ storeInfo }: { storeInfo?: any }) {
   const headersList = await headers();
   const tenantSlug = headersList.get('x-tenant-slug') || 'main';
-  const theme = await getTheme(tenantSlug);
+  const [theme, categories] = await Promise.all([
+    getTheme(tenantSlug),
+    getCategories(tenantSlug),
+  ]);
   const language = theme?.language || "en";
   const t = (key: any) => getTranslation(language, key);
 
   return (
     <>
-      {/* Mobile Top Bar */}
-      <header className="lg:hidden flex flex-col p-4 border-b border-white/10 bg-[#050505] sticky top-0 z-50 gap-4">
-        <div className="flex items-center justify-between gap-2 min-w-0">
-          <Link prefetch={false} href="/" className="flex items-center gap-2 min-w-0 flex-1">
-            {storeInfo?.logo && (
-              <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 aspect-square flex items-center justify-center border border-white/20 bg-white/5">
-                <img src={getStoreLogoUrl(storeInfo.logo)} alt="Logo" className="w-full h-full object-cover rounded-full aspect-square" />
-              </div>
-            )}
-            <span
-              style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-              className="store-title-font font-bold tracking-wider uppercase text-sm text-white truncate"
-            >
-              {storeInfo?.name || 'Store'}
-            </span>
-          </Link>
-          <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
-            <Link prefetch={false} href="/" aria-label="Home" title="Home" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineHome className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
-            </Link>
-            <Link prefetch={false} href="/products" aria-label="Products" title="Products" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineBuildingStorefront className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
-            </Link>
-            <Link prefetch={false} href="/categories" aria-label="Categories" title="Categories" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <HiOutlineSquares2X2 className="w-4 h-4 sm:w-[17px] sm:h-[17px]" strokeWidth={2} />
-            </Link>
-            <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="p-1 sm:p-1.5 text-white hover:text-cyan-400 transition-colors">
-              <ShoppingCart className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
-            </Link>
-          </div>
-        </div>
-        <GlobalSearch03 tenantSlug={tenantSlug} />
+      {/* Mobile Top Bar (like Theme 06): 3-line Menu + Logo + Search Icon + Cart */}
+      <header className="lg:hidden flex items-center justify-between px-3 py-3 border-b border-white/10 bg-[#050505] sticky top-0 z-50 gap-2">
+        <MobileThemeDrawer
+          info={storeInfo}
+          tenantSlug={tenantSlug}
+          categories={categories}
+          theme={theme}
+          dark
+        />
+        <Link prefetch={false} href="/cart" aria-label="Cart" title="Cart" className="p-1.5 text-white hover:text-cyan-400 transition-colors shrink-0">
+          <ShoppingCart className="w-5 h-5" />
+        </Link>
       </header>
 
       {/* Desktop Left Sidebar */}
@@ -109,7 +94,11 @@ export default async function Header03({ storeInfo }: { storeInfo?: any }) {
           </div>
         </nav>
 
-        <div className="mt-8 pt-8 border-t border-white/10 text-[9px] uppercase tracking-widest text-gray-600 font-mono">
+        <div className="mt-8 pt-6 border-t border-white/10 text-[9px] uppercase tracking-widest text-gray-600 font-mono space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-gray-400">LANG</span>
+            <LanguageSwitcher dark compact />
+          </div>
           <div className="flex items-center gap-2 mb-1">
             <div className="w-1.5 h-1.5 bg-green-500 rounded-none animate-pulse" />
             SYS.STATUS: ONLINE

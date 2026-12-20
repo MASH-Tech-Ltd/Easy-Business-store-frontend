@@ -27,7 +27,7 @@ export default async function Design03Home({ tenantSlug }: { tenantSlug: string 
     getStoreInfo(tenantSlug),
     getTheme(tenantSlug)
   ]);
-  const language = storeInfo?.language || "en";
+  const language = theme?.language || "en";
   const t = (key: any) => getTranslation(language || 'en', key);
 
 

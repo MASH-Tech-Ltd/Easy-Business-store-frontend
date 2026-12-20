@@ -5,13 +5,12 @@ import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 
-import { getTranslation } from '@/utils/translations';
+import { useTranslation } from '@/context/LanguageContext';
 import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
 
 export default function CartClient04({ theme, storeInfo }: { theme?: any; storeInfo?: any }) {
   const { cartItems, updateQuantity, removeFromCart, totalItems, totalPrice } = useCart();
-  const language = storeInfo?.language || 'en';
-  const t = (key: any) => getTranslation(language, key);
+  const { t } = useTranslation();
 
   return (
     <main className="max-w-[1400px] mx-auto px-3.5 sm:px-6 py-5 sm:py-16 flex-1 w-full">

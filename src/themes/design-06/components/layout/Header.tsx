@@ -8,6 +8,7 @@ import { getTranslation } from '@/utils/translations';
 import { getTheme, getStoreInfo } from '@/core/api/store';
 import { getCategories } from '@/core/api/category';
 import HeaderNavClient06 from './HeaderNavClient';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 export default async function Header06({ storeInfo }: { storeInfo?: any }) {
   const headersList = await headers();
@@ -77,6 +78,11 @@ export default async function Header06({ storeInfo }: { storeInfo?: any }) {
                 <circle cx="12" cy="7" r="4" />
               </svg>
             </Link>
+
+            {/* Desktop Language Switcher */}
+            <div className="hidden lg:flex items-center">
+              <LanguageSwitcher compact />
+            </div>
 
             {/* Cart Icon with badge */}
             <HeaderCartIcon06 />

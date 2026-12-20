@@ -3,11 +3,13 @@
 import React from 'react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
-import { getThemeLabel, getContrastTextColor } from '@/utils/themeLabels';
+import { useTranslation } from '@/context/LanguageContext';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
 export default function ProductCardActions03({ product, theme }: { product: any; theme?: any }) {
   const { addToCart } = useCart();
   const router = useRouter();
+  const { t, language } = useTranslation();
 
   const isOutOfStock = 
     product.isOutOfStock === true ||
@@ -49,7 +51,7 @@ export default function ProductCardActions03({ product, theme }: { product: any;
         className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'hover:opacity-90 cursor-pointer'}`}
         style={!isOutOfStock ? { backgroundColor: addToCartColor, borderColor: 'rgba(255,255,255,0.25)', color: getContrastTextColor(addToCartColor, theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
       >
-        {getThemeLabel(theme, 'addToCart', '[ ADD TO DATABANK ]')}
+        {language === 'bn' ? t('addToCart') : '[ ADD TO DATABANK ]'}
       </button>
       <button
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
@@ -57,7 +59,7 @@ export default function ProductCardActions03({ product, theme }: { product: any;
         className={`w-full font-black py-1.5 sm:py-2 px-2 border transition-all text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-900 border-gray-700 text-gray-400' : 'hover:opacity-90 cursor-pointer'}`}
         style={!isOutOfStock ? { backgroundColor: buyNowColor, borderColor: 'rgba(255,255,255,0.25)', color: getContrastTextColor(buyNowColor, theme?.buttonColors?.buyNowText || theme?.primaryTextColor) } : {}}
       >
-        {getThemeLabel(theme, 'buyNow', '[ INITIATE PURCHASE ]')}
+        {language === 'bn' ? t('buyNow') : '[ INITIATE PURCHASE ]'}
       </button>
     </div>
   );

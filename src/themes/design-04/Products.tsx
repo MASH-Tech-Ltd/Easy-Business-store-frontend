@@ -10,6 +10,7 @@ import Header04 from './components/layout/Header';
 import Footer04 from './components/layout/Footer';
 import FilterDrawer from './components/ui/FilterDrawer';
 import { getTranslation } from '@/utils/translations';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 
 async function getStoreInfo(tenantSlug: string) {
   try {
@@ -49,11 +50,9 @@ export default async function ProductsPage04({ searchParams }: any) {
     storefrontFetch(`${process.env.NEXT_PUBLIC_API_URL}/storefront/${tenantSlug}/brands`, { next: { revalidate: 60 } }).then(r => r.json()),
     storefrontFetch(`${process.env.NEXT_PUBLIC_API_URL}/storefront/${tenantSlug}/categories`, { next: { revalidate: 60 } }).then(r => r.json())
   ]);
-  const language = storeInfo?.language || "en";
-  const t = (key: any) => getTranslation(language || 'en', key);
-
-
   const theme = themeRes?.data;
+  const language = theme?.language || "en";
+  const t = (key: any) => getTranslation(language || 'en', key);
   const products = productResponse.data || [];
   const availableBrands = brandsRes?.data || [];
   const categories = categoriesRes?.data || [];
@@ -64,28 +63,26 @@ export default async function ProductsPage04({ searchParams }: any) {
     <div className="min-h-screen bg-gray-50 font-sans flex flex-col">
       <Header04 storeInfo={storeInfo} />
 
-      {/* Banner */}
-      <div className="bg-white border-b border-gray-100 py-12 px-6 text-center">
-        <h1 className="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight mb-3 sm:mb-4">{t('allProducts') || 'All Products'}</h1>
-        <div className="flex items-center justify-center text-sm font-semibold text-gray-400 gap-2">
-          <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">{t('home') || 'Home'}</Link>
-          <span>/</span>
-          <span className="text-gray-900">Products</span>
-        </div>
-      </div>
+      <PageTopHeader
+        title={t('allProducts') || 'All Products'}
+        breadcrumbs={[
+          { label: t('home') || 'Home', href: '/' },
+          { label: t('allProducts') || 'All Products' },
+        ]}
+      />
 
-      <main className="max-w-[1400px]  mx-auto px-6 py-12 flex-1 w-full">
-        {/* Categories Bar */}
+      <main className="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 sm:py-10 flex-1 w-full">
+        {/* Categories Bar (Desktop) */}
         {categories.length > 0 && (
-          <div className="mb-10">
-            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4 text-center">{t('categories') || 'Categories'}</h3>
-            <div className="flex flex-wrap justify-center gap-2">
-              <Link prefetch={false} href="/products" className="px-4 py-2 text-sm rounded-full border font-semibold transition-all bg-gray-900 border-gray-900 text-white shadow-sm">
+          <div className="hidden sm:block mb-10">
+            <h3 className="hidden sm:block text-sm font-bold text-gray-900 uppercase tracking-wider mb-4 text-center">{t('categories') || 'Categories'}</h3>
+            <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap justify-start sm:justify-center gap-1.5 sm:gap-2 pb-1.5 sm:pb-0 scrollbar-none">
+              <Link prefetch={false} href="/products" className="px-3 py-1 sm:px-4 sm:py-2 text-[11px] sm:text-sm rounded-full border font-semibold transition-all bg-gray-900 border-gray-900 text-white shadow-2xs shrink-0 whitespace-nowrap">
                 All
               </Link>
               {categories.map((c: any) => (
                 <Link prefetch={false} key={c._id} href={`/category/${c.slug || c._id}`}
-                  className="px-4 py-2 text-sm rounded-full border font-semibold transition-all border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white shadow-sm">
+                  className="px-3 py-1 sm:px-4 sm:py-2 text-[11px] sm:text-sm rounded-full border font-semibold transition-all border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white shadow-2xs shrink-0 whitespace-nowrap">
                   {c.name}
                 </Link>
               ))}

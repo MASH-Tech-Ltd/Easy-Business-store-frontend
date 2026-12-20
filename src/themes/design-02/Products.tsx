@@ -11,6 +11,7 @@ import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import { getStoreInfo, getTheme } from '@/core/api/store';
 import { getTranslation } from '@/utils/translations';
+import PageTopHeader from '@/components/ui/PageTopHeader';
 
 async function getAllProducts(tenantSlug: string, searchParams: any) {
   try {
@@ -58,7 +59,7 @@ export default async function Design02ProductsPage({ searchParams }: any) {
   const categories = categoriesRes?.data || [];
   const pagination = productResponse.pagination || { total: 0, page: 1, totalPages: 1 };
 
-  const language = storeInfo?.language || 'en';
+  const language = theme?.language || 'en';
   const t = (key: any) => getTranslation(language, key);
 
   const currentPage = pagination.page || 1;
@@ -69,29 +70,24 @@ export default async function Design02ProductsPage({ searchParams }: any) {
     <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans">
       <Header storeInfo={storeInfo} />
 
-      {/* Breadcrumb & Title Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-14 text-center border-b border-gray-50">
-        <div className="text-xs font-medium text-gray-400 mb-4 sm:mb-6 uppercase tracking-widest">
-          <Link prefetch={false} href="/" className="hover:text-gray-900 transition-colors">
-            {t('home') || 'Home'}
-          </Link>
-          <span className="mx-3">/</span>
-          <span className="text-gray-900 font-semibold">{t('allProducts') || 'All Products'}</span>
-        </div>
-        <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-gray-900">
-          {t('allProducts') || 'All Products'}
-        </h1>
-        <p className="mt-4 text-gray-500 font-light max-w-2xl mx-auto text-sm sm:text-base">
-          Browse our entire curated catalog with premium quality and instant delivery.
-        </p>
+      <PageTopHeader
+        title={t('allProducts') || 'All Products'}
+        subtitle="Browse our entire curated catalog with premium quality and instant delivery."
+        breadcrumbs={[
+          { label: t('home') || 'Home', href: '/' },
+          { label: t('allProducts') || 'All Products' },
+        ]}
+        maxWidthClass="max-w-7xl"
+      />
 
-        {/* Category Pills Bar */}
-        {categories.length > 0 && (
-          <div className="mt-8 flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
+      {/* Category Pills Bar (Desktop) */}
+      {categories.length > 0 && (
+        <div className="hidden sm:block border-b border-gray-100 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap justify-center gap-2">
             <Link
               prefetch={false}
               href="/products"
-              className="px-4 py-2 text-xs uppercase tracking-wider rounded-full border transition-all bg-gray-900 border-gray-900 text-white shadow-sm font-medium"
+              className="px-4 py-1.5 text-xs uppercase tracking-wider rounded-full border transition-all bg-gray-900 border-gray-900 text-white shadow-2xs font-medium"
             >
               All
             </Link>
@@ -100,18 +96,18 @@ export default async function Design02ProductsPage({ searchParams }: any) {
                 prefetch={false}
                 key={c._id}
                 href={`/category/${c.slug || c._id}`}
-                className="px-4 py-2 text-xs uppercase tracking-wider rounded-full border transition-all border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white shadow-sm font-medium"
+                className="px-4 py-1.5 text-xs uppercase tracking-wider rounded-full border transition-all border-gray-200 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white shadow-2xs font-medium"
               >
                 {c.name}
               </Link>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <Design02FilterDrawer categoryId="" availableBrands={availableBrands} theme={theme} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-12 flex-1 w-full flex flex-col gap-6 sm:gap-12">
+      <main className="max-w-7xl mx-auto px-3 sm:px-8 py-3 sm:py-10 flex-1 w-full flex flex-col gap-4 sm:gap-10">
         {/* Product Grid & Controls */}
         <section className="flex flex-col h-full w-full">
           <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center pb-3 border-b border-gray-100 gap-4 md:gap-0">
