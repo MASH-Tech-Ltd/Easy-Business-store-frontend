@@ -29,12 +29,12 @@ export default async function Header() {
                 <img src={getStoreLogoUrl(storeInfo.logo)} alt={storeInfo?.name || tenantSlug} className="w-full h-full object-cover rounded-full aspect-square" />
               </div>
             )}
-            <h1
+            <span
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
               className="store-title-font text-sm sm:text-lg md:text-xl lg:text-2xl font-black tracking-tight text-gray-900 uppercase truncate"
             >
               {storeInfo?.name || tenantSlug}
-            </h1>
+            </span>
           </Link>
           
           <nav className="flex md:hidden items-center gap-0.5 sm:gap-1.5 text-gray-800 shrink-0">

@@ -30,12 +30,12 @@ export default async function Header04({ storeInfo, theme: initialTheme }: { sto
                 <img src={getStoreLogoUrl(info.logo)} alt={info?.name || 'Store'} className="w-full h-full object-cover rounded-full aspect-square" />
               </div>
             ) : null}
-            <h1
+            <span
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
               className="store-title-font text-sm sm:text-lg md:text-xl lg:text-2xl font-black tracking-tight text-gray-900 uppercase truncate"
             >
               {info?.name || tenantSlug}
-            </h1>
+            </span>
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}

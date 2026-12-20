@@ -21,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = cleanMetaDescription(storeInfo?.description || defaultDesc);
   const logo = storeInfo?.logo || '';
 
+  const homeTitle = `${storeName} — Official Online Store`;
+
   return {
     applicationName: storeName,
     appleWebApp: {
@@ -29,14 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
       capable: true,
     },
     title: {
-      absolute: storeName,
+      absolute: homeTitle,
     },
     description,
     alternates: {
       canonical: `${baseUrl}/`,
     },
     openGraph: {
-      title: storeName,
+      title: homeTitle,
       description,
       url: `${baseUrl}/`,
       siteName: storeName,

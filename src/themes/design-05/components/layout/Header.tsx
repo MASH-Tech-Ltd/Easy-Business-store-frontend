@@ -34,12 +34,12 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
                 {(info?.name || tenantSlug).charAt(0).toUpperCase()}
               </div>
             )}
-            <h1
+            <span
               style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
               className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-tight text-gray-900 uppercase truncate"
             >
               {info?.name || tenantSlug}
-            </h1>
+            </span>
           </Link>
 
           {/* Small/Tablet Icon Navigation (<lg) */}

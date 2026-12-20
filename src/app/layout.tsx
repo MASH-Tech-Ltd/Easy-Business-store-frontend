@@ -263,16 +263,11 @@ export default async function RootLayout({
     const storeLogo = storeInfo?.logo;
 
     // Color scheme: amber for trial expired, red for subscription expired/no plan
-    const accentColor = isTrialExpired ? "#f59e0b" : "#ef4444";
-    const accentBg = isTrialExpired
-      ? "linear-gradient(135deg, #f59e0b, #d97706)"
-      : "linear-gradient(135deg, #ef4444, #b91c1c)";
-    const accentGlow = isTrialExpired
-      ? "rgba(245,158,11,0.4)"
-      : "rgba(239,68,68,0.4)";
+    const accentColor = isTrialExpired ? "#d97706" : "#dc2626";
+    const accentBg = accentColor;
     const ringColor = isTrialExpired
-      ? "rgba(245,158,11,0.5)"
-      : "rgba(239,68,68,0.5)";
+      ? "rgba(217,119,6,0.28)"
+      : "rgba(220,38,38,0.28)";
 
     return (
       <html lang="en">
@@ -282,34 +277,29 @@ export default async function RootLayout({
           <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
           <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
         </head>
-        <body className={`${inter.variable} font-sans antialiased text-white`}>
+        <body className={`${inter.variable} font-sans antialiased bg-gray-50 text-gray-900`}>
           <style
             dangerouslySetInnerHTML={{
               __html: `
-            @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-            @keyframes pulse-ring { 0% { transform: scale(0.92); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
-            @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+            @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+            @keyframes pulse-ring { 0% { transform: scale(0.92); opacity: 0.8; } 100% { transform: scale(1.32); opacity: 0; } }
+            @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
             .animate-float { animation: float 3s ease-in-out infinite; }
             .animate-pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite; }
-            .animate-fade-up { animation: fade-up 0.5s ease both; }
-            .animate-fade-up-1 { animation: fade-up 0.5s 0.08s ease both; }
-            .animate-fade-up-2 { animation: fade-up 0.5s 0.16s ease both; }
-            .animate-fade-up-3 { animation: fade-up 0.5s 0.24s ease both; }
+            .animate-fade-up { animation: fade-up 0.45s ease both; }
+            .animate-fade-up-1 { animation: fade-up 0.45s 0.08s ease both; }
+            .animate-fade-up-2 { animation: fade-up 0.45s 0.16s ease both; }
           `,
             }}
           />
 
-          {/* Full-screen gradient background */}
-          <div className="min-h-screen w-full bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] flex flex-col items-center justify-center p-3 sm:p-6 md:p-8 relative overflow-hidden">
-            {/* Decorative background blobs */}
-            <div className="absolute -top-16 -left-16 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-purple-600/15 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-16 -right-16 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-pink-600/15 blur-3xl pointer-events-none" />
-
+          {/* Blue-400 background */}
+          <div className="min-h-screen w-full bg-blue-900 flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
             {/* Card Container */}
-            <div className="animate-fade-up w-full max-w-[460px] bg-white/[0.06] backdrop-blur-2xl border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 text-center shadow-2xl relative z-10 mx-auto">
+            <div className="animate-fade-up w-full max-w-[460px] bg-white border border-black/10 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 text-center shadow-xl mx-auto">
               {/* Store Avatar & Status Icon */}
               <div className="animate-float mb-4 sm:mb-6 relative inline-block">
-                {/* Glowing Pulse Ring */}
+                {/* Pulse Ring */}
                 <div
                   className="animate-pulse-ring absolute -inset-2 rounded-full pointer-events-none"
                   style={{ border: `2px solid ${ringColor}` }}
@@ -319,15 +309,12 @@ export default async function RootLayout({
                   <img
                     src={getStoreLogoUrl(storeLogo)}
                     alt={storeName}
-                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full object-cover border-2 sm:border-[3px] border-white/20 shadow-lg mx-auto"
+                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-slate-800 shadow-sm mx-auto bg-slate-900"
                   />
                 ) : (
                   <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center shadow-lg mx-auto"
-                    style={{
-                      background: accentBg,
-                      boxShadow: `0 8px 24px ${accentGlow}`,
-                    }}
+                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center shadow-sm mx-auto"
+                    style={{ backgroundColor: accentBg }}
                   >
                     {isTrialExpired ? (
                       <svg
@@ -361,8 +348,8 @@ export default async function RootLayout({
 
                 {/* Status mini badge */}
                 <div
-                  className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 border-[#0f0c29] shadow-md"
-                  style={{ background: accentColor }}
+                  className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 border-white shadow-sm"
+                  style={{ backgroundColor: accentColor }}
                 >
                   {isTrialExpired ? (
                     <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -377,12 +364,12 @@ export default async function RootLayout({
               </div>
 
               {/* Store Name */}
-              <p className="animate-fade-up-1 text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/50 mb-1.5 sm:mb-2 truncate max-w-full px-2">
+              <p className="animate-fade-up-1 text-xs sm:text-sm font-semibold tracking-wider uppercase text-gray-500 mb-1.5 sm:mb-2 truncate max-w-full px-2">
                 {storeName}
               </p>
 
               {/* Main Heading */}
-              <h1 className="animate-fade-up-1 text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-2.5 sm:mb-3 leading-tight">
+              <h1 className="animate-fade-up-1 text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight mb-2.5 sm:mb-3 leading-tight">
                 {isTrialExpired
                   ? "Free Trial Ended"
                   : isExpired
@@ -393,7 +380,7 @@ export default async function RootLayout({
               </h1>
 
               {/* Description */}
-              <p className="animate-fade-up-2 text-xs sm:text-sm text-white/70 leading-relaxed mb-4 sm:mb-6 max-w-sm mx-auto">
+              <p className="animate-fade-up-2 text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 sm:mb-6 max-w-sm mx-auto">
                 {isTrialExpired
                   ? `The 5-day free trial for this store has ended. The owner needs to upgrade to a paid plan to bring the store back online.`
                   : isExpired
@@ -404,10 +391,10 @@ export default async function RootLayout({
               </p>
 
               {/* Info Box */}
-              <div className="animate-fade-up-2 bg-white/[0.05] border border-white/10 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 mb-4 sm:mb-6 text-left flex items-start gap-2.5 sm:gap-3">
-                <div className="shrink-0 mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-400/10 flex items-center justify-center">
+              <div className="animate-fade-up-2 bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 mb-4 sm:mb-6 text-left flex items-start gap-2.5 sm:gap-3">
+                <div className={`shrink-0 mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center ${isTrialExpired ? 'bg-amber-100' : 'bg-red-100'}`}>
                   <svg
-                    className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0"
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${isTrialExpired ? 'text-amber-600' : 'text-red-600'}`}
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -420,7 +407,7 @@ export default async function RootLayout({
                     />
                   </svg>
                 </div>
-                <div className="text-[11px] sm:text-xs text-white/60 leading-relaxed space-y-2 flex-1">
+                <div className="text-[11px] sm:text-xs text-gray-600 leading-relaxed space-y-2 flex-1">
                   <p>
                     {isTrialExpired
                       ? `Are you the store owner? Your free trial has ended. Log in to your merchant dashboard and choose a paid plan to go live again.`
@@ -428,29 +415,18 @@ export default async function RootLayout({
                         ? `Are you the store owner? Log in to your merchant dashboard and renew your subscription to bring your store back online.`
                         : `Are you the store owner? Visit your merchant dashboard to activate a subscription plan.`}
                   </p>
-                  {/* <a
-                    href="https://merchant.masheco.com/dashboard/subscription"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2 transition-colors pt-0.5"
-                  >
-                    <span>Go to Merchant Dashboard</span>
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a> */}
                 </div>
               </div>
 
               {/* Divider & Footer */}
-              <div className="border-t border-white/[0.08] pt-3 sm:pt-4">
-                <p className="text-[11px] text-white/30">
+              <div className="border-t border-gray-100 pt-3 sm:pt-4">
+                <p className="text-[11px] text-gray-400">
                   Powered by{" "}
                   <a
                     href="https://www.masheco.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/40 hover:text-white/70 font-semibold transition-colors"
+                    className="text-gray-700 hover:text-gray-900 font-semibold transition-colors"
                   >
                     MASH ECO
                   </a>
@@ -541,11 +517,6 @@ export default async function RootLayout({
 
         {/* Referrer Policy: Prevents CDN hotlinking blocks on custom domains */}
         <meta name="referrer" content="same-origin" />
-
-        {/* Explicit Site Name meta tags for Google Search */}
-        <meta property="og:site_name" content={storeName} />
-        <meta name="application-name" content={storeName} />
-        <meta name="apple-mobile-web-app-title" content={storeName} />
 
         {/* Explicit Favicons for Googlebot-Image, Google Favicon crawler, Search Results, & all browsers */}
         <link rel="icon" type="image/png" sizes="32x32" href={faviconUrl32} />
