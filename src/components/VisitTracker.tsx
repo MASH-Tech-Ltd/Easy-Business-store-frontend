@@ -15,16 +15,24 @@ export default function VisitTracker({ tenantId }: { tenantId: string }) {
 
     const trackVisit = async () => {
       try {
+        const today = new Date().toISOString().split('T')[0];
+        const visitCacheKey = `visit_recorded_${tenantId}_${today}`;
+        if (sessionStorage.getItem(visitCacheKey)) {
+          return;
+        }
+
         let sessionId = sessionStorage.getItem('visitor_session_id');
         if (!sessionId) {
           sessionId = crypto.randomUUID();
           sessionStorage.setItem('visitor_session_id', sessionId);
         }
 
+        sessionStorage.setItem(visitCacheKey, '1');
         await fetch('/api/visit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ tenantId, sessionId }),
+          keepalive: true,
         });
       } catch (error) {
         console.error('Failed to record visit', error);

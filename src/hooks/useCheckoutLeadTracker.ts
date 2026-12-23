@@ -41,10 +41,18 @@ export function getSavedCheckoutLeadId(): string | undefined {
   }
 }
 
+const LEAD_SYNC_INTERVAL_MS = 60_000; // Sync checkout lead changes every 1 minute
+
+function getLeadPendingStorageKey(): string {
+  if (typeof window === 'undefined') return 'checkout_lead_pending';
+  return `checkout_lead_pending_${window.location.host}`;
+}
+
 export function clearSavedCheckoutLeadId(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(getLeadStorageKey());
+    window.localStorage.removeItem(getLeadPendingStorageKey());
   } catch {
     // ignore storage errors
   }
@@ -120,30 +128,11 @@ export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void 
 
     const serialized = JSON.stringify(requestPayload);
     latestBodyRef.current = serialized;
-    if (serialized === lastSyncedBodyRef.current) return;
-
-    const timeoutId = setTimeout(async () => {
-      try {
-        const res = await fetch('/api/checkout-leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: serialized,
-          keepalive: true,
-        });
-        if (res.ok) {
-          lastSyncedBodyRef.current = serialized;
-          const json = await parseEncodedResponse(res).catch(() => null);
-          const returnedId = json?.leadId || json?.data?._id;
-          if (typeof returnedId === 'string' && returnedId) {
-            saveCheckoutLeadId(returnedId);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to track lead', err);
-      }
-    }, 1000);
-
-    return () => clearTimeout(timeoutId);
+    try {
+      window.localStorage.setItem(getLeadPendingStorageKey(), serialized);
+    } catch {
+      // ignore storage errors
+    }
   }, [
     firstName,
     lastName,
@@ -158,28 +147,73 @@ export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void 
     isProcessing,
   ]);
 
-  // Flush any unsent field change immediately if the user closes/hides the tab
+  // Batch sync pending checkout lead changes every 1 minute, and flush immediately on tab/browser close
   useEffect(() => {
-    const flushPendingLead = () => {
-      const pending = latestBodyRef.current;
-      if (!pending || pending === lastSyncedBodyRef.current) return;
-      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-        const blob = new Blob([pending], { type: 'application/json' });
-        navigator.sendBeacon('/api/checkout-leads', blob);
-        lastSyncedBodyRef.current = pending;
+    const syncPendingLead = async (useBeacon = false) => {
+      let pending = latestBodyRef.current;
+      if (!pending && typeof window !== 'undefined') {
+        try {
+          pending = window.localStorage.getItem(getLeadPendingStorageKey());
+        } catch {}
       }
+      if (!pending || pending === lastSyncedBodyRef.current) return;
+
+      if (useBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        const blob = new Blob([pending], { type: 'application/json' });
+        const sent = navigator.sendBeacon('/api/checkout-leads', blob);
+        if (sent) {
+          lastSyncedBodyRef.current = pending;
+          try {
+            window.localStorage.removeItem(getLeadPendingStorageKey());
+          } catch {}
+          return;
+        }
+      }
+
+      try {
+        const res = await fetch('/api/checkout-leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: pending,
+          keepalive: true,
+        });
+        if (res.ok) {
+          lastSyncedBodyRef.current = pending;
+          try {
+            window.localStorage.removeItem(getLeadPendingStorageKey());
+          } catch {}
+          const json = await parseEncodedResponse(res).catch(() => null);
+          const returnedId = json?.leadId || json?.data?._id;
+          if (typeof returnedId === 'string' && returnedId) {
+            saveCheckoutLeadId(returnedId);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to track lead', err);
+      }
+    };
+
+    const intervalId = setInterval(() => {
+      void syncPendingLead(false);
+    }, LEAD_SYNC_INTERVAL_MS);
+
+    const flushOnClose = () => {
+      void syncPendingLead(true);
     };
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        flushPendingLead();
+        void syncPendingLead(true);
       }
     };
 
-    window.addEventListener('pagehide', flushPendingLead);
+    window.addEventListener('pagehide', flushOnClose);
+    window.addEventListener('beforeunload', flushOnClose);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
-      window.removeEventListener('pagehide', flushPendingLead);
+      clearInterval(intervalId);
+      window.removeEventListener('pagehide', flushOnClose);
+      window.removeEventListener('beforeunload', flushOnClose);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);

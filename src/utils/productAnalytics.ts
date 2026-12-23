@@ -14,16 +14,49 @@ export interface TrackEventItem {
   timestamp: string;
 }
 
-const BATCH_FLUSH_INTERVAL_MS = 2500;
-const MAX_BATCH_SIZE = 20;
+const BATCH_FLUSH_INTERVAL_MS = 60_000; // 1 minute batch interval
+const MAX_BATCH_SIZE = 100;
+const QUEUE_STORAGE_KEY = 'mash_analytics_event_queue';
+const LAST_FLUSH_STORAGE_KEY = 'mash_analytics_last_flush';
 
 let eventQueue: TrackEventItem[] = [];
-let flushTimer: NodeJS.Timeout | null = null;
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let currentTenantId: string = '';
 
 // Session-level deduplication set: prevents duplicate impressions during the same browsing session
 const sessionImpressionSet = new Set<string>();
 const recentClickTimestamps = new Map<string, number>();
+
+const loadQueueFromStorage = (): { tenantId: string; events: TrackEventItem[] } => {
+  if (typeof window === 'undefined') return { tenantId: '', events: [] };
+  try {
+    const raw = window.localStorage.getItem(QUEUE_STORAGE_KEY);
+    if (!raw) return { tenantId: '', events: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      tenantId: typeof parsed?.tenantId === 'string' ? parsed.tenantId : '',
+      events: Array.isArray(parsed?.events) ? parsed.events : [],
+    };
+  } catch {
+    return { tenantId: '', events: [] };
+  }
+};
+
+const saveQueueToStorage = (tenantId: string, events: TrackEventItem[]) => {
+  if (typeof window === 'undefined') return;
+  try {
+    if (events.length === 0) {
+      window.localStorage.removeItem(QUEUE_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(
+        QUEUE_STORAGE_KEY,
+        JSON.stringify({ tenantId, events: events.slice(-MAX_BATCH_SIZE) })
+      );
+    }
+  } catch {
+    // ignore storage quota errors
+  }
+};
 
 /**
  * Determines if current client is an excluded bot, preview, or crawler
@@ -96,17 +129,31 @@ export const getVisitorId = (): string => {
  * Flushes queued events to the backend
  */
 export const flushAnalyticsQueue = async () => {
-  if (eventQueue.length === 0 || !currentTenantId) return;
+  const stored = loadQueueFromStorage();
+  const effectiveTenantId = currentTenantId || stored.tenantId;
+  const combinedEvents = eventQueue.length > 0 ? [...eventQueue] : stored.events;
 
-  const eventsToSend = [...eventQueue];
-  eventQueue = [];
+  if (combinedEvents.length === 0 || !effectiveTenantId) return;
+
+  const eventsToSend = combinedEvents.slice(0, MAX_BATCH_SIZE);
+  const remainingEvents = combinedEvents.slice(MAX_BATCH_SIZE);
+
+  eventQueue = remainingEvents;
+  saveQueueToStorage(effectiveTenantId, remainingEvents);
+
   if (flushTimer) {
     clearTimeout(flushTimer);
     flushTimer = null;
   }
 
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(LAST_FLUSH_STORAGE_KEY, String(Date.now()));
+    }
+  } catch {}
+
   const payload = {
-    tenantId: currentTenantId,
+    tenantId: effectiveTenantId,
     sessionId: getSessionId(),
     visitorId: getVisitorId(),
     events: eventsToSend,
@@ -119,7 +166,10 @@ export const flushAnalyticsQueue = async () => {
     if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
       const blob = new Blob([payloadStr], { type: 'application/json' });
       const sent = navigator.sendBeacon('/api/analytics/track', blob);
-      if (sent) return;
+      if (sent) {
+        if (remainingEvents.length > 0) scheduleFlush();
+        return;
+      }
     }
 
     await fetch('/api/analytics/track', {
@@ -131,27 +181,50 @@ export const flushAnalyticsQueue = async () => {
   } catch {
     // Fail silently: analytics failures must never interrupt storefront browsing
   }
+
+  if (remainingEvents.length > 0) {
+    scheduleFlush();
+  }
 };
 
 /**
- * Schedules a debounced batch flush
+ * Schedules a 1-minute batch flush
  */
 const scheduleFlush = () => {
   if (flushTimer) return;
   flushTimer = setTimeout(() => {
-    flushAnalyticsQueue();
+    flushTimer = null;
+    void flushAnalyticsQueue();
   }, BATCH_FLUSH_INTERVAL_MS);
 };
 
-// Auto-flush on page unload / hide
+// Restore cached events on load & auto-flush immediately on tab/browser close
 if (typeof window !== 'undefined') {
+  const initialStored = loadQueueFromStorage();
+  if (initialStored.events.length > 0 && initialStored.tenantId) {
+    currentTenantId = initialStored.tenantId;
+    eventQueue = initialStored.events;
+    let lastFlush = 0;
+    try {
+      lastFlush = Number(window.localStorage.getItem(LAST_FLUSH_STORAGE_KEY) || 0);
+    } catch {}
+    if (Date.now() - lastFlush >= BATCH_FLUSH_INTERVAL_MS) {
+      void flushAnalyticsQueue();
+    } else {
+      scheduleFlush();
+    }
+  }
+
   window.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      flushAnalyticsQueue();
+      void flushAnalyticsQueue();
     }
   });
   window.addEventListener('pagehide', () => {
-    flushAnalyticsQueue();
+    void flushAnalyticsQueue();
+  });
+  window.addEventListener('beforeunload', () => {
+    void flushAnalyticsQueue();
   });
 }
 
@@ -186,9 +259,10 @@ export const trackProductImpression = (params: {
     sourceSection: section,
     timestamp: new Date().toISOString(),
   });
+  saveQueueToStorage(currentTenantId, eventQueue);
 
   if (eventQueue.length >= MAX_BATCH_SIZE) {
-    flushAnalyticsQueue();
+    void flushAnalyticsQueue();
   } else {
     scheduleFlush();
   }
@@ -196,7 +270,7 @@ export const trackProductImpression = (params: {
 
 /**
  * Tracks a Product Click
- * Triggered on customer click that navigates to the product details page
+ * Queued in browser cache and flushed in 1-minute batches or immediately on tab close/navigation away
  */
 export const trackProductClick = (params: {
   productId: string;
@@ -224,8 +298,12 @@ export const trackProductClick = (params: {
     sourceSection: params.sourceSection || 'general',
     timestamp: new Date().toISOString(),
   });
+  saveQueueToStorage(currentTenantId, eventQueue);
 
-  // Flush clicks immediately so navigation doesn't drop the event
-  flushAnalyticsQueue();
+  if (eventQueue.length >= MAX_BATCH_SIZE) {
+    void flushAnalyticsQueue();
+  } else {
+    scheduleFlush();
+  }
 };
 
