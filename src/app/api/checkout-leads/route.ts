@@ -5,6 +5,12 @@ import { encodedJsonResponse } from '@/utils/apiPayload';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const rawPhone = typeof body?.phone === 'string' ? body.phone.replace(/[\s\-\(\)]/g, '') : '';
+    const phoneMatch = rawPhone.match(/^(?:\+?88)?(01[3-9]\d{8})$/);
+    if (!phoneMatch) {
+      return encodedJsonResponse({ success: false, skipped: true, message: 'Valid 11-digit BD phone required' }, { status: 200 });
+    }
+    body.phone = phoneMatch[1];
     
     const clientIp = extractClientIp(req.headers);
     

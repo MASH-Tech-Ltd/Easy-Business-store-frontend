@@ -67,9 +67,16 @@ function saveCheckoutLeadId(id: string): void {
   }
 }
 
+function normalizeValidBDPhone(raw?: string): string | null {
+  if (!raw) return null;
+  const cleaned = raw.replace(/[\s\-\(\)]/g, '');
+  const match = cleaned.match(/^(?:\+?88)?(01[3-9]\d{8})$/);
+  return match ? match[1] : null;
+}
+
 /**
  * Automatically tracks and updates abandoned checkout leads on the server
- * whenever any checkout field or cart item changes, including a beacon flush on tab close.
+ * only once a full, valid 11-digit BD phone number is entered.
  */
 export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void {
   const {
@@ -98,18 +105,14 @@ export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void 
       return;
     }
 
-    const hasAnyField = Boolean(
-      phone?.trim() ||
-        email?.trim() ||
-        firstName?.trim() ||
-        lastName?.trim() ||
-        address?.trim() ||
-        division?.trim() ||
-        district?.trim() ||
-        upazila?.trim()
-    );
-
-    if (!hasAnyField || isProcessing) return;
+    const validPhone = normalizeValidBDPhone(phone);
+    if (!validPhone || isProcessing) {
+      latestBodyRef.current = null;
+      try {
+        window.localStorage.removeItem(getLeadPendingStorageKey());
+      } catch {}
+      return;
+    }
 
     const leadId = getSavedCheckoutLeadId();
     const requestPayload = {
@@ -117,7 +120,7 @@ export function useCheckoutLeadTracker(payload: CheckoutLeadTrackPayload): void 
       firstName,
       lastName,
       email,
-      phone,
+      phone: validPhone,
       address,
       division,
       district,
