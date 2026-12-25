@@ -53,7 +53,7 @@ export default function Sidebar() {
   return (
     <aside className="w-64 bg-white border-r border-gray-200 text-gray-900 flex flex-col h-screen fixed left-0 top-0">
       <div className="h-16 flex items-center px-6 border-b border-gray-200">
-        <h1 className="text-lg font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent truncate w-full">
+        <h1 className="text-lg font-bold text-slate-900 truncate w-full">
           {storeName}
         </h1>
       </div>
@@ -67,7 +67,7 @@ export default function Sidebar() {
               href={item.path}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                 isActive
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-[0_0_15px_rgba(16,185,129,0.05)]'
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >

@@ -89,7 +89,7 @@ export default async function Header03({ storeInfo }: { storeInfo?: any }) {
                 <ShoppingCart className="w-4 h-4 text-cyan-400 opacity-50 group-hover:opacity-100" />
                 <span>Cart</span>
               </div>
-              <div className="w-1.5 h-1.5 bg-cyan-400 rounded-none shadow-[0_0_8px_#22d3ee] group-hover:scale-150 transition-all" />
+              <div className="w-1.5 h-1.5 bg-cyan-400 rounded-none transition-all" />
             </Link>
           </div>
         </nav>

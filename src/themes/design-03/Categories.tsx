@@ -41,7 +41,7 @@ export default async function Design03Categories({ tenantSlug }: { tenantSlug: s
           <div className="max-w-3xl">
             <div className="inline-block px-3 py-1 bg-cyan-400 text-black text-[10px] font-black uppercase tracking-widest mb-6">GLOBAL DIRECTORY</div>
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter leading-[0.9] uppercase mb-4 sm:mb-6">
-              CATEGORY <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">INDEX</span>
+              CATEGORY <br/><span className="text-gray-400">INDEX</span>
             </h2>
             <p className="text-lg text-gray-400 font-mono max-w-2xl">
               Access structural nodes and sub-directories.
