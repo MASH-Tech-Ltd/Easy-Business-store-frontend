@@ -71,8 +71,26 @@ export async function storefrontFetch(url: string, init?: RequestInit, clientIp?
     fetchHeaders.set('x-tenant-client-ip', ip);
   }
 
-  return fetch(resolvedUrl, {
+  const nextRevalidate = (init as any)?.next?.revalidate;
+  const keepLongCache = typeof nextRevalidate === 'number' && nextRevalidate >= 3600;
+  const fetchInit: RequestInit = {
     ...init,
     headers: fetchHeaders,
-  });
+  };
+
+  if (!keepLongCache) {
+    // Backend Redis handles caching with instant invalidation on merchant edits;
+    // avoid Next.js 60s Data Cache serving stale storefront data across navigations.
+    fetchInit.cache = 'no-store';
+    if ('next' in fetchInit && (fetchInit as any).next) {
+      const { revalidate: _drop, ...restNext } = (fetchInit as any).next;
+      if (Object.keys(restNext).length > 0) {
+        (fetchInit as any).next = restNext;
+      } else {
+        delete (fetchInit as any).next;
+      }
+    }
+  }
+
+  return fetch(resolvedUrl, fetchInit);
 }

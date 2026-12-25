@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
   // Hide server tech stack header for security
   poweredByHeader: false,
 
-  // Client-side Router Cache optimization (instant sub-10ms page navigation)
+  // Client-side Router Cache: always fetch fresh dynamic storefront data on navigation
   experimental: {
     staleTimes: {
-      dynamic: 60, // Cache dynamic server component trees in browser for 60s
-      static: 300, // Cache static segments in browser for 5 minutes
+      dynamic: 0, // Never serve stale dynamic pages (Home, All Products, Product Detail) from browser Router Cache
+      static: 30,
     },
   },
 
