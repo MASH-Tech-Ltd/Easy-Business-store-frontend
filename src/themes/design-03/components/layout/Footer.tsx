@@ -35,7 +35,10 @@ export default function Footer03({
               </div>
             )}
             <span
-              style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+              style={{
+                ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+              }}
               className="store-title-font text-white"
             >
               {storeInfo?.name || "Premium Store"}

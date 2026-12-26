@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { getStoreInfo } from "@/core/api/store";
+import { getStoreInfo, getTheme } from "@/core/api/store";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,7 +21,10 @@ export default async function NotFound() {
   const headersList = await headers();
   const tenantSlug = headersList.get("x-tenant-slug") || "Store";
   
-  const storeInfo = await getStoreInfo(tenantSlug);
+  const [storeInfo, theme] = await Promise.all([
+    getStoreInfo(tenantSlug),
+    getTheme(tenantSlug),
+  ]);
   const storeName = storeInfo?.name || (tenantSlug === 'main' ? 'our store' : tenantSlug);
   
   return (
@@ -64,7 +67,17 @@ export default async function NotFound() {
           </h2>
           
           <p className="text-gray-500 max-w-md mx-auto mb-10 leading-relaxed text-lg">
-            We couldn't find the page you were looking for on <strong>{storeName}</strong>. It may have been moved or removed.
+            We couldn't find the page you were looking for on{' '}
+            <strong
+              style={{
+                ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+              }}
+              className="store-brand-title"
+            >
+              {storeName}
+            </strong>
+            . It may have been moved or removed.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

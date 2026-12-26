@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductGallery from "@/components/ProductGallery";
 import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
 import AddToCartClient from "./AddToCartClient";
 import type { Metadata, ResolvingMetadata } from "next";
 import { getTranslation, TranslationKeys } from "@/utils/translations";
@@ -359,14 +360,7 @@ export default async function ProductPage({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-gray-100 py-12 mt-20 bg-white">
-        <div className="max-w-[1400px] mx-auto px-6 text-center text-gray-500 text-sm font-medium">
-          <p>
-            &copy; {new Date().getFullYear()}{" "}
-            {storeInfo?.name || tenantSlug.toUpperCase()}. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer storeInfo={storeInfo} theme={theme} />
     </div>
   );
 }

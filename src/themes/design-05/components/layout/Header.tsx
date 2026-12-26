@@ -46,7 +46,10 @@ export default async function Header05({ storeInfo }: { storeInfo?: any }) {
             </div>
           )}
           <span
-            style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+            style={{
+              ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+              ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+            }}
             className="store-title-font text-xl font-bold tracking-tight text-gray-900 uppercase truncate"
           >
             {info?.name || tenantSlug}

@@ -44,7 +44,7 @@ export function getStandardPolicyContent(
   <!-- Executive Overview -->
   <section class="space-y-4">
     <p class="text-xl font-medium text-gray-900 leading-relaxed">
-      Welcome to <strong class="text-primary font-bold">${storeName}</strong>, your premier destination for genuine, trendsetting, and dependable retail shopping in Bangladesh.
+      Welcome to <strong class="store-brand-title text-primary font-bold">${storeName}</strong>, your premier destination for genuine, trendsetting, and dependable retail shopping in Bangladesh.
     </p>
     <p class="leading-relaxed">
       <strong>${storeName}</strong> delivers an uncompromising standard of retail excellence, secure end-to-end purchasing, and rapid doorstep delivery across all 64 districts of Bangladesh.
@@ -180,7 +180,7 @@ export function getStandardPolicyContent(
   <!-- Preamble -->
   <section class="space-y-4">
     <p class="text-xl font-medium text-gray-900 leading-relaxed">
-      At <strong class="text-primary font-bold">${storeName}</strong>, your digital privacy and the security of your personal data are paramount.
+      At <strong class="store-brand-title text-primary font-bold">${storeName}</strong>, your digital privacy and the security of your personal data are paramount.
     </p>
     <p class="leading-relaxed">
       This comprehensive Privacy Policy details our data governance practices, describing what customer information is collected, how it is safeguarded, the exact purposes for which it is processed, and our strict non-disclosure commitments. By accessing <strong>${storeName}</strong> or placing an order on our platform, you acknowledge and consent to the data protocols described herein.
@@ -290,7 +290,7 @@ export function getStandardPolicyContent(
   <!-- Preamble -->
   <section class="space-y-4">
     <p class="text-xl font-medium text-gray-900 leading-relaxed">
-      Welcome to <strong class="text-primary font-bold">${storeName}</strong>. Please review these official Terms &amp; Conditions carefully before engaging with our platform or completing any order.
+      Welcome to <strong class="store-brand-title text-primary font-bold">${storeName}</strong>. Please review these official Terms &amp; Conditions carefully before engaging with our platform or completing any order.
     </p>
     <p class="leading-relaxed">
       These terms establish a legally binding retail agreement between the customer (hereinafter referred to as &ldquo;Buyer&rdquo; or &ldquo;You&rdquo;) and <strong>${storeName}</strong>. By placing an order, browsing our digital catalog, or submitting payment, you agree to comply with and be bound by the terms detailed below.
@@ -416,7 +416,7 @@ export function getStandardPolicyContent(
   <!-- Preamble -->
   <section class="space-y-4">
     <p class="text-xl font-medium text-gray-900 leading-relaxed">
-      At <strong class="text-primary font-bold">${storeName}</strong>, our highest priority is your complete happiness and confidence with every purchase.
+      At <strong class="store-brand-title text-primary font-bold">${storeName}</strong>, our highest priority is your complete happiness and confidence with every purchase.
     </p>
     <p class="leading-relaxed">
       We stand behind the quality, durability, and authenticity of our catalog. If an item arrives broken, defective, or inconsistent with your order specifications, our straightforward, transparent Return and Refund Policy is designed to protect your investment.

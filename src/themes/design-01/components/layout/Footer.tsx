@@ -8,15 +8,21 @@ import { cleanCopyright, cleanMetaDescription } from "@/utils/seo";
 import PoweredByBadge from "@/components/PoweredByBadge";
 import { getTheme, getStoreInfo } from "@/core/api/store";
 
-export default async function Footer() {
+export default async function Footer({
+  storeInfo: initialStoreInfo,
+  theme: initialTheme,
+}: {
+  storeInfo?: any;
+  theme?: any;
+} = {}) {
   const headersList = await headers();
   const tenantSlug = headersList.get("x-tenant-slug") || "main";
 
   if (tenantSlug === "main") return null;
 
   const [theme, storeInfo] = await Promise.all([
-    getTheme(tenantSlug),
-    getStoreInfo(tenantSlug),
+    initialTheme ? Promise.resolve(initialTheme) : getTheme(tenantSlug),
+    initialStoreInfo ? Promise.resolve(initialStoreInfo) : getStoreInfo(tenantSlug),
   ]);
 
   const footerSettings = theme?.footer || {};
@@ -64,7 +70,10 @@ export default async function Footer() {
                 </div>
               )}
               <span
-                style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+                style={{
+                  ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                  ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+                }}
                 className="store-title-font font-black text-xl text-gray-900 break-words max-w-[200px] sm:max-w-full leading-tight uppercase"
               >
                 {storeInfo?.name || tenantSlug.toUpperCase()}

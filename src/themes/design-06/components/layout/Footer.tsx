@@ -139,7 +139,10 @@ export default function Footer06({
                 </div>
               ) : null}
               <span
-                style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+                style={{
+                  ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                  ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+                }}
                 className="store-title-font text-xl sm:text-2xl font-bold tracking-widest uppercase text-gray-900"
               >
                 {storeName}

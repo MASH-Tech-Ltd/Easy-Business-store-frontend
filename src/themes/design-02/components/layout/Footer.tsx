@@ -38,7 +38,10 @@ export default function Footer({
               </div>
             ) : null}
             <span
-              style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+              style={{
+                ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+              }}
               className="store-title-font uppercase tracking-wider text-gray-900"
             >
               {storeInfo?.name || "Minimal Store"}

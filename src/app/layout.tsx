@@ -464,6 +464,7 @@ export default async function RootLayout({
   const primaryForeground = getContrastColor(primaryColor);
   const selectedFont = theme?.fontFamily || "Inter";
   const storeTitleFont = theme?.storeTitleFont || "Inter";
+  const storeTitleColor = theme?.storeTitleColor?.trim() || "";
   const encodedFont = encodeURIComponent(selectedFont).replace(/%20/g, "+");
   const encodedStoreTitleFont = encodeURIComponent(storeTitleFont).replace(/%20/g, "+");
   const googleFontHref = `https://fonts.googleapis.com/css2?family=${encodedFont}&display=swap`;
@@ -663,12 +664,7 @@ export default async function RootLayout({
             --font-heading: '${selectedFont}', var(--font-sans), sans-serif;
             --font-sans: '${selectedFont}', var(--font-${fontChoice}), sans-serif;
             --font-store-title: '${storeTitleFont}', sans-serif;
-          }
-          
-          /* Dedicated Store Title / Brand Logo Font (Header & Footer across all themes) */
-          .store-title-font,
-          .store-brand-title {
-            font-family: var(--font-store-title) !important;
+            ${storeTitleColor ? `--store-title-color: ${storeTitleColor};` : ''}
           }
           
           /* Dedicated Heading & Title Font across all themes and sections */
@@ -729,6 +725,15 @@ export default async function RootLayout({
           
           body, h1, h2, h3, h4, h5, h6, button, input, select {
             font-family: '${selectedFont}', var(--font-sans), sans-serif !important;
+          }
+
+          /* Dedicated Store Title / Brand Logo Font & Color (Header, Nav, Mobile Drawer, Footer & Storefront) */
+          .store-title-font,
+          .store-brand-title,
+          html[lang="bn"] .store-title-font,
+          html[lang="bn"] .store-brand-title {
+            font-family: var(--font-store-title), var(--font-hind-siliguri), sans-serif !important;
+            ${storeTitleColor ? `color: var(--store-title-color) !important;` : ''}
           }
           
           .bg-primary { background-color: var(--primary-color) !important; color: var(--primary-foreground) !important; }

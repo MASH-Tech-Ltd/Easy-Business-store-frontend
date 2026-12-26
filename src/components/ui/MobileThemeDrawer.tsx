@@ -35,6 +35,10 @@ export default function MobileThemeDrawer({
 
   const isBn = theme?.language === 'bn';
   const brandName = info?.name || tenantSlug || 'Store';
+  const brandTitleStyle: React.CSSProperties = {
+    ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+    ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -117,11 +121,7 @@ export default function MobileThemeDrawer({
               </div>
             )}
             <span
-              style={
-                theme?.storeTitleFont
-                  ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` }
-                  : undefined
-              }
+              style={brandTitleStyle}
               className={`store-title-font text-sm font-bold tracking-wider uppercase truncate ${
                 dark ? 'text-white' : 'text-gray-900'
               }`}
@@ -279,11 +279,7 @@ export default function MobileThemeDrawer({
                       </div>
                     )}
                     <span
-                      style={
-                        theme?.storeTitleFont
-                          ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` }
-                          : undefined
-                      }
+                      style={brandTitleStyle}
                       className={`store-title-font text-base font-bold tracking-wider uppercase truncate ${
                         dark ? 'text-white' : 'text-gray-900'
                       }`}

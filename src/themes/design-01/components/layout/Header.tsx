@@ -11,17 +11,27 @@ import { getCategories } from '@/core/api/category';
 import MobileThemeDrawer from '@/components/ui/MobileThemeDrawer';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
-export default async function Header() {
+export default async function Header({
+  storeInfo: initialStoreInfo,
+  theme: initialTheme,
+}: {
+  storeInfo?: any;
+  theme?: any;
+} = {}) {
   const headersList = await headers();
   const tenantSlug = headersList.get('x-tenant-slug') || 'main';
   const [storeInfo, theme, categories] = await Promise.all([
-    getStoreInfo(tenantSlug),
-    getTheme(tenantSlug),
+    initialStoreInfo ? Promise.resolve(initialStoreInfo) : getStoreInfo(tenantSlug),
+    initialTheme ? Promise.resolve(initialTheme) : getTheme(tenantSlug),
     getCategories(tenantSlug),
   ]);
 
   const language = theme?.language || "en";
   const t = (key: any) => getTranslation(language, key);
+  const brandTitleStyle: React.CSSProperties = {
+    ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+    ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+  };
   return (
     <>
       <header id="main-header" className="bg-white border-b border-gray-100 py-3 lg:py-5 sticky top-0 z-50 shadow-sm">
@@ -46,7 +56,7 @@ export default async function Header() {
             </div>
           )}
           <span
-            style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+            style={brandTitleStyle}
             className="store-title-font text-xl lg:text-2xl font-black tracking-tight text-gray-900 uppercase truncate"
           >
             {storeInfo?.name || tenantSlug}

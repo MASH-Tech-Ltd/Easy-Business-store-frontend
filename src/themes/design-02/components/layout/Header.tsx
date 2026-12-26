@@ -44,8 +44,11 @@ export default async function Header({ storeInfo }: { storeInfo: any }) {
                 </div>
               )}
               <span
-                style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
-                className="store-title-font uppercase tracking-wider truncate"
+                style={{
+                  ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+                  ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+                }}
+                className="store-title-font uppercase tracking-wider text-gray-900 truncate"
               >
                 {storeInfo?.name || 'Minimal Store'}
               </span>

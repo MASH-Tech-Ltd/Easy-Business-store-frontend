@@ -58,6 +58,10 @@ export default function HeaderNavClient06({
   }, [categories]);
 
   const brandName = info?.name || tenantSlug || 'Store';
+  const brandTitleStyle: React.CSSProperties = {
+    ...(theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : {}),
+    ...(theme?.storeTitleColor ? { color: theme.storeTitleColor } : {}),
+  };
 
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/';
@@ -100,7 +104,7 @@ export default function HeaderNavClient06({
           )}
 
           <span
-            style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+            style={brandTitleStyle}
             className="store-title-font text-sm sm:text-lg md:text-xl font-bold tracking-wider text-gray-900 uppercase group-hover:text-black transition-colors truncate"
           >
             {brandName}
@@ -245,7 +249,7 @@ export default function HeaderNavClient06({
                       </div>
                     )}
                     <span
-                      style={theme?.storeTitleFont ? { fontFamily: `'${theme.storeTitleFont}', sans-serif` } : undefined}
+                      style={brandTitleStyle}
                       className="store-title-font text-base font-bold tracking-wider uppercase text-gray-900 truncate"
                     >
                       {brandName}
