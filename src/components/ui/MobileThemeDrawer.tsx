@@ -4,9 +4,10 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, Search, ChevronRight } from 'lucide-react';
+import { Menu, X, Search, ChevronRight, Loader2 } from 'lucide-react';
 import { HiOutlineHome, HiOutlineBuildingStorefront, HiOutlineSquares2X2 } from 'react-icons/hi2';
-import { getStoreLogoUrl } from '@/utils/imageOptimizer';
+import { getStoreLogoUrl, getSearchThumbnailUrl } from '@/utils/imageOptimizer';
+import { parseEncodedResponse } from '@/utils/apiPayload';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 interface MobileThemeDrawerProps {
@@ -29,6 +30,8 @@ export default function MobileThemeDrawer({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -59,6 +62,133 @@ export default function MobileThemeDrawer({
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setSearchResults([]);
+      setIsSearching(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?query=${encodeURIComponent(trimmed)}&limit=8`);
+        const json = await parseEncodedResponse(res);
+        if (!cancelled) {
+          setSearchResults(Array.isArray(json?.data?.data) ? json.data.data : []);
+        }
+      } catch {
+        if (!cancelled) setSearchResults([]);
+      } finally {
+        if (!cancelled) setIsSearching(false);
+      }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery, tenantSlug]);
+
+  const closeAllAndClear = () => {
+    setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
+    setSearchQuery('');
+    setSearchResults([]);
+  };
+
+  const renderSearchResults = (compact = false) => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return null;
+
+    return (
+      <div
+        className={`mt-2.5 rounded-xl border overflow-hidden ${
+          dark ? 'bg-[#111] border-white/15 text-white' : 'bg-white border-gray-200 text-gray-900'
+        }`}
+      >
+        <div className={`${compact ? 'max-h-[240px]' : 'max-h-[55vh]'} overflow-y-auto divide-y ${dark ? 'divide-white/10' : 'divide-gray-100'}`}>
+          {isSearching ? (
+            <div className="p-4 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-400">
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>{isBn ? 'খোঁজা হচ্ছে...' : 'Searching...'}</span>
+            </div>
+          ) : searchResults.length > 0 ? (
+            <>
+              {searchResults.map((product: any) => {
+                const imgUrl = product.images?.[0]?.secure_url || product.image?.secure_url || product.image;
+                const price = product.discountedPrice || product.originalPrice || product.price || 0;
+                const slug = product.slug || product._id || product.id;
+                return (
+                  <Link
+                    key={product._id || product.id || slug}
+                    href={`/product/${slug}`}
+                    prefetch={false}
+                    onClick={closeAllAndClear}
+                    className={`flex items-center gap-3 p-2.5 transition-colors ${
+                      dark ? 'hover:bg-white/5' : 'hover:bg-gray-50'
+                    }`}
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-lg overflow-hidden shrink-0 border ${
+                        dark ? 'bg-black border-white/15' : 'bg-gray-50 border-gray-100'
+                      }`}
+                    >
+                      {imgUrl ? (
+                        <img
+                          src={getSearchThumbnailUrl(imgUrl)}
+                          alt={product.title || product.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400">
+                          No img
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className={`text-xs sm:text-sm font-semibold truncate ${dark ? 'text-white' : 'text-gray-900'}`}>
+                        {product.title || product.name}
+                      </p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className={`text-xs font-bold ${dark ? 'text-cyan-400' : 'text-gray-900'}`}>
+                          {theme?.currencySymbol || '৳'} {Number(price).toLocaleString()}
+                        </span>
+                        {product.originalPrice && product.originalPrice > price && (
+                          <span className="text-[11px] text-gray-400 line-through">
+                            {theme?.currencySymbol || '৳'} {Number(product.originalPrice).toLocaleString()}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+              <Link
+                href={`/products?search=${encodeURIComponent(trimmed)}`}
+                prefetch={false}
+                onClick={closeAllAndClear}
+                className={`block p-2.5 text-center text-xs font-semibold transition-colors ${
+                  dark
+                    ? 'bg-white/5 text-cyan-400 hover:bg-white/10'
+                    : 'bg-gray-50 text-gray-800 hover:bg-gray-100'
+                }`}
+              >
+                {isBn ? `"${trimmed}" এর সব ফলাফল দেখুন` : `View all results for "${trimmed}"`}
+              </Link>
+            </>
+          ) : (
+            <div className="p-4 text-center text-xs sm:text-sm text-gray-400">
+              {isBn ? `"${trimmed}" এর কোনো পণ্য পাওয়া যায়নি` : `No products found for "${trimmed}"`}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -208,12 +338,25 @@ export default function MobileThemeDrawer({
                       isBn ? 'পণ্য বা ক্যাটাগরি খুঁজুন...' : 'Search products, categories...'
                     }
                     autoFocus
-                    className={`w-full pl-10 pr-4 py-2.5 rounded-full border text-sm focus:outline-none ${
+                    className={`w-full pl-10 pr-9 py-2.5 rounded-full border text-sm focus:outline-none ${
                       dark
                         ? 'bg-[#111] border-white/20 text-white placeholder:text-gray-500 focus:border-cyan-400'
                         : 'bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-900'
                     }`}
                   />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('');
+                        setSearchResults([]);
+                      }}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -228,6 +371,7 @@ export default function MobileThemeDrawer({
                   <X className="w-5 h-5" />
                 </button>
               </form>
+              {renderSearchResults(false)}
             </div>
             <div className="flex-1 w-full" onClick={() => setMobileSearchOpen(false)} />
           </div>,
@@ -312,13 +456,27 @@ export default function MobileThemeDrawer({
                       placeholder={
                         isBn ? 'পণ্য বা ক্যাটাগরি খুঁজুন...' : 'Search products, categories...'
                       }
-                      className={`w-full pl-10 pr-4 py-2 rounded-full border text-xs sm:text-sm focus:outline-none ${
+                      className={`w-full pl-10 pr-9 py-2 rounded-full border text-xs sm:text-sm focus:outline-none ${
                         dark
                           ? 'bg-[#111] border-white/20 text-white placeholder:text-gray-500 focus:border-cyan-400'
                           : 'bg-gray-50/70 border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-gray-900'
                       }`}
                     />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          setSearchResults([]);
+                        }}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-gray-400 hover:text-gray-600 cursor-pointer"
+                        aria-label="Clear search"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </form>
+                  {renderSearchResults(true)}
                 </div>
 
                 {/* Drawer Navigation Links */}
