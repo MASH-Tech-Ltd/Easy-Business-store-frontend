@@ -30,6 +30,7 @@ export default function SortSelect06({ theme }: { theme?: any }) {
           className="appearance-none bg-white border border-gray-200 text-gray-800 text-xs sm:text-sm font-medium rounded-full pl-8 pr-8 py-2 hover:border-gray-400 focus:outline-none focus:ring-0 focus:border-gray-400 cursor-pointer transition-colors shadow-xs"
         >
           <option value="newest">{isBn ? 'লেটেস্ট কালেকশন' : 'Latest Arrivals'}</option>
+          <option value="bestselling">{isBn ? 'বেস্ট সেলিং' : 'Best Selling'}</option>
           <option value="price_asc">{isBn ? 'মূল্য: কম থেকে বেশি' : 'Price: Low to High'}</option>
           <option value="price_desc">{isBn ? 'মূল্য: বেশি থেকে কম' : 'Price: High to Low'}</option>
           <option value="discount_desc">{isBn ? 'সর্বোচ্চ ছাড়' : 'Highest Discount'}</option>

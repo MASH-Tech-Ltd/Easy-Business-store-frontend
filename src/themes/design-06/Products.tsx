@@ -99,21 +99,15 @@ export default async function ProductsPage06({ searchParams }: any) {
         )}
 
         {/* Toolbar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pb-6 mb-8 border-b border-gray-100 gap-4">
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
-            <div className="lg:hidden">
-              <FilterDrawer06
-                availableBrands={availableBrands}
-                theme={theme}
-              />
-            </div>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium">
-              Showing <span className="font-semibold text-gray-900">{products.length}</span> of{' '}
-              <span className="font-semibold text-gray-900">{pagination.total || products.length}</span> items
-            </p>
+        <div className="flex items-center justify-between pb-4 sm:pb-6 mb-5 sm:mb-8 border-b border-gray-100 gap-2 sm:gap-4">
+          <div className="lg:hidden">
+            <FilterDrawer06
+              availableBrands={availableBrands}
+              theme={theme}
+            />
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             <SortSelect06 theme={theme} />
             <ViewToggle06 view={isListView ? 'list' : 'grid'} />
           </div>
@@ -163,6 +157,11 @@ export default async function ProductsPage06({ searchParams }: any) {
               currentPage={Number(resolvedSearchParams.page) || 1}
               totalPages={pagination.totalPages || 1}
             />
+
+            <p className="mt-3 text-center text-xs sm:text-sm text-gray-500 font-medium">
+              Showing <span className="font-semibold text-gray-900">{products.length}</span> of{' '}
+              <span className="font-semibold text-gray-900">{pagination.total || products.length}</span> items
+            </p>
           </div>
         </div>
       </main>
