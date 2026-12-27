@@ -151,29 +151,31 @@ export default function Design03ProductCard({ product, isList = false, isBestSel
             </div>
           )}
           
-          {hasDiscount && (
-            <div
-              style={{
-                backgroundColor: theme?.discountBadgeColor || primaryColor,
-                color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
-              }}
-              className="absolute top-4 left-0 px-3 py-1 text-[10px] font-black uppercase tracking-widest border-y border-r border-white/20"
-            >
-              {formatDiscountBadge({
-                theme,
-                language,
-                originalPrice: product.originalPrice,
-                price,
-                saveAmount: product.saveAmount,
-              })}
-            </div>
-          )}
-          
-          {(isBestSelling && product.salesCount && product.salesCount > 20) && (
-            <div className="absolute top-4 right-0 bg-amber-500 text-black px-3 py-1 text-[10px] font-black uppercase tracking-widest z-10">
-              🔥 {product.salesCount}+ SOLD
-            </div>
-          )}
+          <div className="absolute top-2 sm:top-4 left-0 right-0 flex items-start justify-between flex-wrap gap-1 z-10 pointer-events-none">
+            {hasDiscount && (
+              <div
+                style={{
+                  backgroundColor: theme?.discountBadgeColor || primaryColor,
+                  color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
+                }}
+                className="px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest border-y border-r border-white/20 whitespace-nowrap"
+              >
+                {formatDiscountBadge({
+                  theme,
+                  language,
+                  originalPrice: product.originalPrice,
+                  price,
+                  saveAmount: product.saveAmount,
+                })}
+              </div>
+            )}
+            
+            {(isBestSelling && product.salesCount && product.salesCount > 20) && (
+              <div className="bg-amber-500 text-black px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-widest whitespace-nowrap ml-auto">
+                🔥 {product.salesCount}+ SOLD
+              </div>
+            )}
+          </div>
           
           {/* Tech crosshairs */}
           <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-white/30" />

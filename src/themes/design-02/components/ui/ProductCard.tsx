@@ -173,33 +173,29 @@ export default function Design02ProductCard({
             <span className="text-gray-400 text-sm">No Image</span>
           </div>
         )}
-        <div className="absolute top-2 left-2 right-2 sm:top-4 sm:left-4 sm:right-4 flex justify-between gap-1 z-10 pointer-events-none">
-          <div className="flex-1 flex justify-start overflow-hidden min-w-0">
-            {hasDiscount && (
-              <div
-                style={{
-                  backgroundColor: theme?.discountBadgeColor || primaryColor,
-                  color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
-                }}
-                className="px-1.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm truncate pointer-events-auto max-w-full"
-              >
-                {formatDiscountBadge({
-                  theme,
-                  language,
-                  originalPrice: product.originalPrice,
-                  price,
-                  saveAmount: product.saveAmount,
-                })}
-              </div>
-            )}
-          </div>
-          <div className="flex-1 flex justify-end overflow-hidden min-w-0">
-            {isBestSelling && product.salesCount && product.salesCount > 20 && (
-              <div className="px-1.5 py-0.5 sm:px-3 sm:py-1 bg-amber-500 text-white text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm truncate pointer-events-auto max-w-full">
-                🔥 {product.salesCount}+ Sold
-              </div>
-            )}
-          </div>
+        <div className="absolute top-1.5 left-1.5 right-1.5 sm:top-3 sm:left-3 sm:right-3 flex items-start justify-between flex-wrap gap-1 z-10 pointer-events-none">
+          {hasDiscount && (
+            <div
+              style={{
+                backgroundColor: theme?.discountBadgeColor || primaryColor,
+                color: getContrastTextColor(theme?.discountBadgeColor || primaryColor, theme?.discountBadgeTextColor || theme?.primaryTextColor),
+              }}
+              className="px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap pointer-events-auto"
+            >
+              {formatDiscountBadge({
+                theme,
+                language,
+                originalPrice: product.originalPrice,
+                price,
+                saveAmount: product.saveAmount,
+              })}
+            </div>
+          )}
+          {isBestSelling && product.salesCount && product.salesCount > 20 && (
+            <div className="px-1.5 py-0.5 sm:px-2.5 sm:py-1 bg-amber-500 text-white text-[9px] sm:text-xs font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap pointer-events-auto ml-auto">
+              🔥 {product.salesCount}+ Sold
+            </div>
+          )}
         </div>
         <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-1.5 sm:p-2 bg-white/40 backdrop-blur-md border-t border-white/20 flex-col justify-end transition-all duration-300 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
           <ProductCardActions product={product} theme={theme} />

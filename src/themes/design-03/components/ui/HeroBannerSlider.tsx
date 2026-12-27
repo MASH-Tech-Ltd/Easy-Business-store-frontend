@@ -74,7 +74,7 @@ export default function HeroBannerSlider03({ banner }: HeroBannerSliderProps) {
                 <Link
                   prefetch={false}
                   href={banner.buttonLink}
-                  className="inline-flex items-center justify-center px-12 py-5 bg-white text-black text-sm font-black uppercase tracking-[0.2em] hover:bg-cyan-400 transition-colors border border-transparent hover:border-white"
+                  className="inline-flex items-center justify-center px-4 py-2 sm:px-10 sm:py-4 bg-white text-black text-[11px] sm:text-sm font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] hover:bg-cyan-400 transition-colors border border-transparent hover:border-white"
                 >
                   {banner.buttonText}
                 </Link>

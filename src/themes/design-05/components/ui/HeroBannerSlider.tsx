@@ -78,7 +78,7 @@ export default function HeroBannerSlider05({ banner }: HeroBannerSliderProps) {
               <Link
                 prefetch={false}
                 href={banner.buttonLink}
-                className="inline-flex items-center justify-center bg-black text-white px-8 py-4 rounded-full font-semibold text-sm hover:bg-gray-800 transition-colors gap-2 group/btn shadow-md hover:shadow-lg"
+                className="inline-flex items-center justify-center bg-black text-white px-4 py-2 sm:px-8 sm:py-3.5 rounded-full font-semibold text-[11px] sm:text-sm hover:bg-gray-800 transition-colors gap-1.5 sm:gap-2 group/btn shadow-md hover:shadow-lg"
               >
                 {banner.buttonText}
                 <svg

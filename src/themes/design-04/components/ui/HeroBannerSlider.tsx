@@ -105,7 +105,7 @@ export default function HeroBannerSlider04({ banner, featuredProductImage }: Her
                 <Link
                   prefetch={false}
                   href={banner.buttonLink}
-                  className="inline-block font-bold px-6 py-2 sm:px-6 sm:py-2.5 md:px-10 md:py-4 rounded-full transition-colors shadow-xl lg:shadow-none bg-white text-gray-900 hover:bg-gray-100 lg:bg-gray-900 lg:text-white lg:hover:bg-gray-700 text-xs sm:text-sm md:text-base"
+                  className="inline-block font-bold px-3.5 py-1.5 sm:px-6 sm:py-2.5 md:px-10 md:py-4 rounded-full transition-colors shadow-xl lg:shadow-none bg-white text-gray-900 hover:bg-gray-100 lg:bg-gray-900 lg:text-white lg:hover:bg-gray-700 text-[11px] sm:text-sm md:text-base"
                 >
                   {banner.buttonText}
                 </Link>

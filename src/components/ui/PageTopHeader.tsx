@@ -31,12 +31,12 @@ export default function PageTopHeader({
       }`}
     >
       <div
-        className={`${maxWidthClass} mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-4 flex flex-col gap-1 sm:gap-1.5`}
+        className={`${maxWidthClass} mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5 flex flex-col items-center text-center gap-1 sm:gap-1.5`}
       >
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className={`flex items-center flex-wrap gap-1.5 text-[11px] sm:text-xs font-medium ${
+          className={`flex items-center justify-center flex-wrap gap-1.5 text-[11px] sm:text-xs font-medium ${
             dark ? 'text-gray-400 font-mono uppercase tracking-wider' : 'text-gray-500'
           }`}
         >
@@ -76,10 +76,10 @@ export default function PageTopHeader({
           })}
         </nav>
 
-        {/* Page Title (single, never duplicated) */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+        {/* Page Title (centered) */}
+        <div className="flex flex-col items-center text-center gap-1">
           <h1
-            className={`text-base sm:text-xl lg:text-2xl font-bold tracking-tight ${
+            className={`text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight ${
               dark ? 'text-cyan-400 uppercase font-black tracking-tighter' : 'text-gray-900'
             }`}
           >
@@ -87,7 +87,7 @@ export default function PageTopHeader({
           </h1>
           {subtitle && (
             <p
-              className={`hidden sm:block text-xs sm:text-sm truncate max-w-xl ${
+              className={`text-xs sm:text-sm max-w-2xl ${
                 dark ? 'text-gray-400 font-mono' : 'text-gray-500'
               }`}
             >

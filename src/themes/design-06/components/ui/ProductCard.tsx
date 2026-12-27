@@ -210,18 +210,24 @@ export default function ProductCard06({
     >
       {/* Image Container with portrait ratio */}
       <div className="relative aspect-[3/4] sm:aspect-[4/5] bg-[#F7F7F7] rounded-xl overflow-hidden border border-gray-200 group-hover:shadow-md transition-shadow">
-        {/* Top-left pill badge (Merchant Dashboard Color) */}
-        {displayBadge && (
-          <div
-            style={{
-              backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
-              color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
-            }}
-            className="absolute top-2.5 left-2.5 text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-md z-10 shadow-xs tracking-wide"
-          >
-            {displayBadge}
-          </div>
-        )}
+        <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-2.5 flex items-start justify-between flex-wrap gap-1 z-10 pointer-events-none">
+          {displayBadge && (
+            <div
+              style={{
+                backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
+                color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
+              }}
+              className="text-[9px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-xs tracking-wide whitespace-nowrap"
+            >
+              {displayBadge}
+            </div>
+          )}
+          {isBestSelling && product.salesCount && product.salesCount > 20 && (
+            <div className="bg-amber-500 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md shadow-xs whitespace-nowrap ml-auto">
+              🔥 {product.salesCount}+ Sold
+            </div>
+          )}
+        </div>
 
         {/* Out of Stock Overlay */}
         {isOutOfStock && (

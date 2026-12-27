@@ -114,7 +114,7 @@ export default function ProductCard05({ product, isList = false, isBestSelling =
   return (
     <div ref={trackRef} className="group flex flex-col bg-white rounded-2xl border border-gray-50 shadow-sm hover:shadow-md p-2.5 sm:p-3 overflow-hidden transition-all duration-300">
       <Link onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="block relative aspect-[4/5] bg-[#F8F9FA] rounded-2xl overflow-hidden mb-5">
-        <div className="absolute top-2 sm:top-3 left-2 sm:left-3 right-2 sm:right-3 flex justify-between items-start flex-nowrap gap-1 sm:gap-2 z-10 pointer-events-none overflow-hidden">
+        <div className="absolute top-2 sm:top-3 left-2 sm:left-3 right-2 sm:right-3 flex justify-between items-start flex-wrap gap-1 sm:gap-2 z-10 pointer-events-none">
           {savePercent > 0 && (
             <span
               style={{

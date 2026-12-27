@@ -49,13 +49,13 @@ export default function ProductCardActions({ product, theme }: { product: any, t
       <button 
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
         disabled={isOutOfStock}
-        className={`flex-1 font-medium py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-sm shadow transition-all text-[8px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
+        className={`flex-1 font-medium py-1.5 px-2 sm:py-2 sm:px-2.5 rounded-sm shadow transition-all text-[9px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
         style={!isOutOfStock ? { backgroundColor: addToCartColor, color: getContrastTextColor(addToCartColor, theme?.buttonColors?.addToCartText || theme?.primaryTextColor) } : {}}
       >{t('addToCart') || 'Add to Cart'}</button>
       <button 
         onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleBuyNow}
         disabled={isOutOfStock}
-        className={`flex-1 font-medium py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-sm shadow transition-all text-[8px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
+        className={`flex-1 font-medium py-1.5 px-2 sm:py-2 sm:px-2.5 rounded-sm shadow transition-all text-[9px] sm:text-[10px] uppercase tracking-wider text-center leading-tight ${isOutOfStock ? 'opacity-50 cursor-not-allowed bg-gray-400 text-gray-200' : 'hover:opacity-90 cursor-pointer'}`}
         style={!isOutOfStock ? { backgroundColor: buyNowColor, color: getContrastTextColor(buyNowColor, theme?.buttonColors?.buyNowText || theme?.primaryTextColor) } : {}}
       >{t('buyNow') || 'Buy Now'}</button>
     </div>

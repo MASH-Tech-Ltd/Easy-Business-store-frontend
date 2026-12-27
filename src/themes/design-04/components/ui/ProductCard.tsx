@@ -110,23 +110,30 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
       <Link onClick={handleProductClick} prefetch={false} href={`/product/${productSlug}`} onMouseEnter={handleMouseEnter} onTouchStart={handleMouseEnter} className="block cursor-default">
         {/* Image */}
         <div className="relative bg-gray-50 aspect-square flex items-center justify-center overflow-hidden">
-          {savePercent > 0 && (
-            <span
-              style={{
-                backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
-                color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
-              }}
-              className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full z-10 shadow-xs"
-            >
-              {formatDiscountBadge({
-                theme,
-                language,
-                originalPrice: product.originalPrice,
-                price,
-                saveAmount: product.saveAmount,
-              })}
-            </span>
-          )}
+          <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex items-start justify-between flex-wrap gap-1 z-10 pointer-events-none">
+            {savePercent > 0 && (
+              <span
+                style={{
+                  backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || '#111827',
+                  color: getContrastTextColor(theme?.discountBadgeColor || theme?.primaryColor || '#111827', theme?.discountBadgeTextColor || theme?.primaryTextColor),
+                }}
+                className="text-[9px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-xs whitespace-nowrap"
+              >
+                {formatDiscountBadge({
+                  theme,
+                  language,
+                  originalPrice: product.originalPrice,
+                  price,
+                  saveAmount: product.saveAmount,
+                })}
+              </span>
+            )}
+            {(isBestSelling && product.salesCount && product.salesCount > 20) && (
+              <div className="bg-amber-500 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full shadow-sm flex items-center gap-1 whitespace-nowrap ml-auto">
+                {product.salesCount}+ Sold
+              </div>
+            )}
+          </div>
           {isOutOfStock && (
             <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px] flex items-center justify-center z-20 pointer-events-none">
               <span className="bg-gray-900/90 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg border border-white/20 backdrop-blur-md">
@@ -145,11 +152,6 @@ export default function ProductCard04({ product, isList = false, isBestSelling =
             />
           ) : (
             <div className="text-gray-200 text-sm">No image</div>
-          )}
-          {(isBestSelling && product.salesCount && product.salesCount > 20) && (
-            <div className="absolute top-3 right-3 bg-amber-500 text-white text-[10px] font-bold px-2 py-1 rounded-full z-10 shadow-sm flex items-center gap-1">
-              {product.salesCount}+ Sold
-            </div>
           )}
         </div>
       </Link>

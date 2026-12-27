@@ -136,33 +136,36 @@ export default function ProductCard({
       <div
         className={`relative bg-gray-50 flex items-center justify-center overflow-hidden shrink-0 ${isList ? "w-56 h-56" : "aspect-square w-full"}`}
       >
-        {(savePercent > 0 ||
-          (product.saveAmount && product.saveAmount > 0)) && (
-          <div
-            style={{
-              backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || "#111827",
-              color: getContrastTextColor(
-                theme?.discountBadgeColor || theme?.primaryColor || "#111827",
-                theme?.discountBadgeTextColor || theme?.primaryTextColor,
-              ),
-            }}
-            className="absolute top-2 left-2 text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md flex items-center gap-1"
-          >
-            <Zap className="w-3 h-3" />
-            {formatDiscountBadge({
-              theme,
-              language: theme?.language || "en",
-              originalPrice: product.originalPrice,
-              price: product.discountedPrice,
-              saveAmount: product.saveAmount,
-            })}
-          </div>
-        )}
-        {isBestSelling && product.salesCount && product.salesCount > 20 && (
-          <div className="absolute top-2 right-2 bg-amber-500 text-white text-[11px] font-extrabold px-2 py-1 rounded-md z-10 shadow-md flex items-center gap-1">
-            🔥 {product.salesCount}+ Sold
-          </div>
-        )}
+        <div className="absolute top-1.5 left-1.5 right-1.5 sm:top-2 sm:left-2 sm:right-2 flex items-start justify-between flex-wrap gap-1 z-10 pointer-events-none">
+          {(savePercent > 0 || (product.saveAmount && product.saveAmount > 0)) && (
+            <div
+              style={{
+                backgroundColor: theme?.discountBadgeColor || theme?.primaryColor || "#111827",
+                color: getContrastTextColor(
+                  theme?.discountBadgeColor || theme?.primaryColor || "#111827",
+                  theme?.discountBadgeTextColor || theme?.primaryTextColor,
+                ),
+              }}
+              className="text-[9px] sm:text-[11px] font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-0.5 sm:gap-1 whitespace-nowrap"
+            >
+              <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+              <span>
+                {formatDiscountBadge({
+                  theme,
+                  language: theme?.language || "en",
+                  originalPrice: product.originalPrice,
+                  price: product.discountedPrice,
+                  saveAmount: product.saveAmount,
+                })}
+              </span>
+            </div>
+          )}
+          {isBestSelling && product.salesCount && product.salesCount > 20 && (
+            <div className="bg-amber-500 text-white text-[9px] sm:text-[11px] font-extrabold px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md shadow-md flex items-center gap-0.5 sm:gap-1 whitespace-nowrap ml-auto">
+              🔥 {product.salesCount}+ Sold
+            </div>
+          )}
+        </div>
         {isOutOfStock && (
           <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px] flex items-center justify-center z-20 pointer-events-none">
             <span className="bg-gray-900/90 text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg border border-white/20 backdrop-blur-md">
