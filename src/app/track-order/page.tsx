@@ -76,7 +76,7 @@ export default async function TrackOrderPage() {
         <div className="flex flex-col flex-1">
           <Suspense fallback={<div className="flex-grow flex items-center justify-center lg:ml-64">Loading...</div>}>
             <div className="flex-grow lg:ml-64 min-h-screen bg-[#050505] border-l border-white/10">
-              <TrackOrderContent tenantId={storeInfo?._id} />
+              <TrackOrderContent tenantId={storeInfo?._id} dark={true} />
             </div>
           </Suspense>
           <div className="lg:ml-64">
