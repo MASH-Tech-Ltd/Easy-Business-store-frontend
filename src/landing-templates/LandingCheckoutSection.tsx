@@ -177,67 +177,68 @@ export default function LandingCheckoutSection({
               </button>
             </div>
           ) : (
-            <form onSubmit={handleOrderSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-6 space-y-4">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900">বিলিং তথ্য</h3>
-
+            <form onSubmit={handleOrderSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+              {/* Left Column: Storefront-matched Contact & Delivery Info */}
+              <div className="lg:col-span-6 space-y-5">
                 <div>
-                  <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1">
-                    আপনার নামঃ <span className="text-red-500">*</span>
+                  <h3 className="text-xs sm:text-sm font-bold text-gray-900 mb-3">যোগাযোগ</h3>
+                  <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                    মোবাইল নাম্বার <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="আপনার সম্পূর্ণ নাম লিখুন"
-                    className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
-                  />
+                  <div className="flex rounded-lg border border-gray-200 bg-white overflow-hidden focus-within:ring-1 focus-within:ring-gray-900">
+                    <div className="flex items-center px-3 border-r border-gray-200 bg-gray-50 shrink-0">
+                      <span className="text-xs sm:text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                        <span className="w-3.5 h-3.5 bg-green-700 rounded-full flex items-center justify-center overflow-hidden">
+                          <span className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                        </span>
+                        (+880)
+                      </span>
+                    </div>
+                    <input
+                      type="tel"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      placeholder="01XXXXXXXXX"
+                      className="flex-1 min-w-0 px-3.5 py-2.5 text-sm focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-gray-900">ব্যক্তিগত তথ্য</h3>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                      আপনার নাম <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="আপনার সম্পূর্ণ নাম লিখুন"
+                      className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-900"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                      সম্পূর্ণ ঠিকানা <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={shippingAddress}
+                      onChange={(e) => setShippingAddress(e.target.value)}
+                      placeholder="বাড়ি নং, রোড, এলাকা, থানা ও জেলা"
+                      className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-900"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1">
-                    দেশ / অঞ্চল <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="বাংলাদেশ"
-                    className="w-full px-3.5 py-2.5 border border-gray-200 bg-gray-50 rounded-lg text-sm text-gray-700"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1">
-                    আপনার সম্পূর্ণ ঠিকানাঃ <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={shippingAddress}
-                    onChange={(e) => setShippingAddress(e.target.value)}
-                    placeholder="বাড়ি নং, রোড, এলাকা, থানা ও জেলা"
-                    className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1">
-                    আপনার মোবাইল নাম্বারঃ <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="01XXXXXXXXX"
-                    className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-gray-900"
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <h4 className="text-sm font-bold text-gray-800 mb-2">ডেলিভারি এলাকা</h4>
-                  <div className="border border-gray-200 rounded-lg divide-y divide-gray-200">
+                  <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-2">ডেলিভারি এলাকা</h4>
+                  <div className="border border-gray-200 rounded-lg divide-y divide-gray-200 bg-white">
                     <label className="flex items-center justify-between px-3.5 py-2.5 cursor-pointer hover:bg-gray-50">
                       <span className="flex items-center gap-2 text-sm text-gray-800">
                         <input
@@ -247,7 +248,7 @@ export default function LandingCheckoutSection({
                           onChange={() => setShippingZone('inside')}
                           className="accent-gray-900"
                         />
-                        ঢাকার ভেতরে:
+                        ঢাকার ভেতরে
                       </span>
                       <span className="text-sm font-semibold text-gray-900">
                         {insideFee.toFixed(2)}৳
@@ -262,7 +263,7 @@ export default function LandingCheckoutSection({
                           onChange={() => setShippingZone('outside')}
                           className="accent-gray-900"
                         />
-                        সারা বাংলাদেশ:
+                        সারা বাংলাদেশ
                       </span>
                       <span className="text-sm font-semibold text-gray-900">
                         {outsideFee.toFixed(2)}৳
@@ -272,10 +273,11 @@ export default function LandingCheckoutSection({
                 </div>
               </div>
 
+              {/* Right Column: Storefront-matched Order Summary */}
               <div className="lg:col-span-6 space-y-4">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900">আপনার অর্ডার</h3>
+                <h3 className="text-xs sm:text-sm font-bold text-gray-900">আপনার অর্ডার</h3>
 
-                <div className="border border-gray-200 rounded-xl overflow-hidden">
+                <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
                   <div className="flex justify-between px-4 py-2.5 bg-gray-50 text-xs font-bold text-gray-600 border-b border-gray-200">
                     <span>পণ্য</span>
                     <span>সাবটোটাল</span>
@@ -363,7 +365,7 @@ export default function LandingCheckoutSection({
                   <span>
                     {submitting
                       ? 'অর্ডার প্রসেস হচ্ছে...'
-                      : `${landingPage.checkoutButtonText || 'অর্ডার করুন'} ${totalPrice.toFixed(2)}৳`}
+                      : `${landingPage.checkoutButtonText || 'অর্ডার কনফার্ম করুন'} ${totalPrice.toFixed(2)}৳`}
                   </span>
                 </button>
               </div>
