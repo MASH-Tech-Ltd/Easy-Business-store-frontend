@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { usePathname } from 'next/navigation';
 
 interface AnnouncementBarProps {
   banner?: any;
@@ -7,6 +8,8 @@ interface AnnouncementBarProps {
 }
 
 export default function AnnouncementBar({ banner, currencySymbol }: AnnouncementBarProps) {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/lp/')) return null;
   if (!banner) return null;
 
   // Determine if announcement bar should be rendered
