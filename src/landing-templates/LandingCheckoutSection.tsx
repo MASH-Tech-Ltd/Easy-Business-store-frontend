@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Lock, Minus, Plus, Check, AlertCircle } from 'lucide-react';
 import { parseEncodedResponse } from '@/utils/apiPayload';
+import { bdLocations } from '@/data/locations';
 import type { LandingPageData, LandingProductData } from './types';
 
 interface LandingCheckoutSectionProps {
@@ -39,6 +40,13 @@ export default function LandingCheckoutSection({
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [shippingAddress, setShippingAddress] = useState('');
+  const [division, setDivision] = useState('Dhaka');
+  const [district, setDistrict] = useState('');
+  const [upazila, setUpazila] = useState('');
+
+  const divisionsList = bdLocations.map((d) => d.division);
+  const districtsList = bdLocations.find((d) => d.division === division)?.districts || [];
+  const upazilasList = districtsList.find((d) => d.district === district)?.upazilas || [];
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -69,6 +77,10 @@ export default function LandingCheckoutSection({
       setErrorMsg('আপনার সম্পূর্ণ ঠিকানা লিখুন');
       return;
     }
+    if (!division || !district || !upazila) {
+      setErrorMsg('অনুগ্রহ করে আপনার বিভাগ, জেলা এবং উপজেলা নির্বাচন করুন');
+      return;
+    }
     setSubmitting(true);
     try {
       const paymentLabel = 'Cash on Delivery';
@@ -80,7 +92,7 @@ export default function LandingCheckoutSection({
       const payload = {
         customerName: customerName.trim(),
         customerPhone: customerPhone.trim(),
-        shippingAddress: shippingAddress.trim(),
+        shippingAddress: `${shippingAddress.trim()}, ${upazila}, ${district}, ${division}`,
         note,
         subTotal,
         shippingCharge,
@@ -230,10 +242,76 @@ export default function LandingCheckoutSection({
                       required
                       value={shippingAddress}
                       onChange={(e) => setShippingAddress(e.target.value)}
-                      placeholder="বাড়ি নং, রোড, এলাকা, থানা ও জেলা"
+                      placeholder="বাড়ি নং, রোড, এলাকা"
                       className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-900"
                     />
                   </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                      বিভাগ (Division) <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={division}
+                      required
+                      onChange={(e) => {
+                        const nextDiv = e.target.value;
+                        setDivision(nextDiv);
+                        setDistrict('');
+                        setUpazila('');
+                        setShippingZone(nextDiv === 'Dhaka' ? 'inside' : 'outside');
+                      }}
+                      className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-900"
+                    >
+                      <option value="" disabled>বিভাগ নির্বাচন করুন</option>
+                      {divisionsList.map((div) => (
+                        <option key={div} value={div}>{div}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {division && (
+                    <div>
+                      <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                        জেলা (District) <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        value={district}
+                        required
+                        onChange={(e) => {
+                          const nextDist = e.target.value;
+                          setDistrict(nextDist);
+                          setUpazila('');
+                          setShippingZone(nextDist === 'Dhaka' ? 'inside' : 'outside');
+                        }}
+                        className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-900"
+                      >
+                        <option value="" disabled>জেলা নির্বাচন করুন</option>
+                        {districtsList.map((dist) => (
+                          <option key={dist.district} value={dist.district}>{dist.district}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  {district && (
+                    <div>
+                      <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                        উপজেলা / থানা (Subdistrict) <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        value={upazila}
+                        required
+                        onChange={(e) => setUpazila(e.target.value)}
+                        className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-900"
+                      >
+                        <option value="" disabled>উপজেলা / থানা নির্বাচন করুন</option>
+                        {upazilasList.map((u) => (
+                          <option key={u} value={u}>{u}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
 
                 <div>
