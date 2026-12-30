@@ -69,10 +69,13 @@ export default function LandingCheckoutSection({
       setErrorMsg('আপনার নাম লিখুন');
       return;
     }
-    if (!customerPhone.trim() || customerPhone.trim().length < 10) {
-      setErrorMsg('সঠিক মোবাইল নাম্বার দিন');
+    const cleanedPhone = customerPhone.replace(/[\s\-\(\)]/g, '');
+    const bdPhoneMatch = cleanedPhone.match(/^(?:\+?88|88)?(01[3-9]\d{8})$/);
+    if (!bdPhoneMatch) {
+      setErrorMsg('সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নাম্বার দিন (যেমন: 017XXXXXXXX)');
       return;
     }
+    const validPhone = bdPhoneMatch[1];
     if (!shippingAddress.trim()) {
       setErrorMsg('আপনার সম্পূর্ণ ঠিকানা লিখুন');
       return;
@@ -91,7 +94,7 @@ export default function LandingCheckoutSection({
 
       const payload = {
         customerName: customerName.trim(),
-        customerPhone: customerPhone.trim(),
+        customerPhone: validPhone,
         shippingAddress: `${shippingAddress.trim()}, ${upazila}, ${district}, ${division}`,
         note,
         subTotal,
