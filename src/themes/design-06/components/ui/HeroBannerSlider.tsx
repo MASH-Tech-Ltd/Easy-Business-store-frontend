@@ -20,25 +20,11 @@ interface HeroBannerSliderProps {
 
 const DEFAULT_SLIDES = [
   {
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80',
-    title: 'Featured Collection',
-    subtitle: 'Premium Quality & Authentic Craftsmanship',
+    image: '/default-shop-banner.png',
+    title: '',
+    subtitle: '',
     link: '/products',
-    buttonText: 'Buy Now',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1600&q=80',
-    title: 'New Season Arrivals',
-    subtitle: 'Discover The Latest Trending Styles',
-    link: '/categories',
-    buttonText: 'Explore Collection',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1600&q=80',
-    title: 'Curated Deals & Offers',
-    subtitle: 'Handpicked Picks With Fast Nationwide Delivery',
-    link: '/products',
-    buttonText: 'Shop New Arrivals',
+    buttonText: '',
   },
 ];
 
@@ -56,17 +42,19 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
   }, [banner]);
 
   const slides = React.useMemo(() => {
-    if (customImages.length > 0) {
-      return customImages.map((imgUrl, i) => ({
-        image: imgUrl,
-        title: banner?.title || (i === 0 ? 'Featured Collection' : 'Exclusive Arrivals'),
-        subtitle: banner?.subtitle || '',
-        description: banner?.description || '',
-        link: banner?.buttonLink || '/products',
-        buttonText: banner?.buttonText || 'Buy Now',
-      }));
-    }
-    return DEFAULT_SLIDES;
+    const sourceImages =
+      customImages.length > 0
+        ? customImages
+        : DEFAULT_SLIDES.map((s) => s.image);
+
+    return sourceImages.map((imgUrl) => ({
+      image: imgUrl,
+      title: banner?.title?.trim() || '',
+      subtitle: banner?.subtitle?.trim() || '',
+      description: banner?.description?.trim() || '',
+      link: banner?.buttonLink?.trim() || '/products',
+      buttonText: banner?.buttonText?.trim() || '',
+    }));
   }, [customImages, banner]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -89,6 +77,10 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
   }, [slides.length, isPaused, nextSlide]);
 
   const activeSlide = slides[currentIndex] || slides[0];
+  const hasOverlayContent = Boolean(
+    banner?.showBannerContent !== false &&
+      (activeSlide.title || activeSlide.subtitle || activeSlide.buttonText)
+  );
 
   return (
     <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 pt-3 sm:pt-6">
@@ -109,13 +101,13 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
             >
               <img
                 src={getBannerImageUrl(slide.image)}
-                alt={slide.title}
+                alt={slide.title || 'Store Banner'}
                 className={`w-full h-full object-cover object-center transform transition-transform duration-10000 ${
                   isActive ? 'scale-105' : 'scale-100'
                 }`}
               />
               {/* Dark Luxury Vignette & Overlay (only when banner content is visible) */}
-              {banner?.showBannerContent !== false && (
+              {hasOverlayContent && (
                 <>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/35" />
                   <div className="absolute inset-0 bg-black/25" />
@@ -126,7 +118,7 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
         })}
 
         {/* Slide Content - Centered */}
-        {banner?.showBannerContent !== false && (
+        {hasOverlayContent && (
           <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center justify-center animate-in fade-in duration-700">
             {activeSlide.subtitle && (
               <span className="inline-block bg-black text-white text-[9px] sm:text-xs font-semibold tracking-[0.15em] sm:tracking-[0.2em] uppercase px-2.5 py-0.5 sm:px-4 sm:py-1.5 rounded sm:rounded-md border border-white/15 mb-1.5 sm:mb-4 shadow-md">
@@ -134,20 +126,24 @@ export default function HeroBannerSlider06({ banner }: HeroBannerSliderProps) {
               </span>
             )}
 
-            <h2 className="font-heading text-base xs:text-xl sm:text-3xl md:text-5xl text-white font-normal tracking-tight max-w-3xl leading-[1.15] mb-2.5 sm:mb-6 drop-shadow-md">
-              {activeSlide.title}
-            </h2>
+            {activeSlide.title && (
+              <h2 className="font-heading text-base xs:text-xl sm:text-3xl md:text-5xl text-white font-normal tracking-tight max-w-3xl leading-[1.15] mb-2.5 sm:mb-6 drop-shadow-md">
+                {activeSlide.title}
+              </h2>
+            )}
 
-            <div className="flex items-center justify-center">
-              <Link
-                href={activeSlide.link || '/products'}
-                prefetch={false}
-                className="inline-flex items-center gap-1 sm:gap-2 bg-white text-gray-900 font-semibold px-3 py-1 sm:px-6 sm:py-2.5 rounded-full text-[10px] sm:text-xs md:text-sm hover:bg-gray-100 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm group cursor-pointer"
-              >
-                <ShoppingCart className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-gray-900 group-hover:-rotate-6 transition-transform" />
-                <span>{activeSlide.buttonText || 'Buy Now'}</span>
-              </Link>
-            </div>
+            {activeSlide.buttonText && (
+              <div className="flex items-center justify-center">
+                <Link
+                  href={activeSlide.link || '/products'}
+                  prefetch={false}
+                  className="inline-flex items-center gap-1 sm:gap-2 bg-white text-gray-900 font-semibold px-3 py-1 sm:px-6 sm:py-2.5 rounded-full text-[10px] sm:text-xs md:text-sm hover:bg-gray-100 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm group cursor-pointer"
+                >
+                  <ShoppingCart className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-gray-900 group-hover:-rotate-6 transition-transform" />
+                  <span>{activeSlide.buttonText}</span>
+                </Link>
+              </div>
+            )}
           </div>
         )}
 
