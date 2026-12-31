@@ -78,5 +78,16 @@ export const themeRegistry: Record<string, any> = {
     Header: dynamic(() => import('./design-07/components/layout/Header')),
     Footer: dynamic(() => import('./design-07/components/layout/Footer')),
   },
+  'design-08': {
+    Home: dynamic(() => import('./design-08/Home')),
+    Product: dynamic(() => import('./design-08/Product')),
+    Category: dynamic(() => import('./design-08/Category')),
+    Categories: dynamic(() => import('./design-08/Categories')),
+    Products: dynamic(() => import('./design-08/Products')),
+    Cart: dynamic(() => import('./design-08/Cart')),
+    Checkout: dynamic(() => import('./design-08/Checkout')),
+    Header: dynamic(() => import('./design-08/components/layout/Header')),
+    Footer: dynamic(() => import('./design-08/components/layout/Footer')),
+  },
 };
 
