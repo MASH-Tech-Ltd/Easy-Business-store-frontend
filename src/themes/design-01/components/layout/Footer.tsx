@@ -45,10 +45,7 @@ export default async function Footer({
     termsAndConditions: footerSettings.policies?.termsAndConditions || "",
     returnPolicy: footerSettings.policies?.returnPolicy || "",
   };
-  const copyrightText = cleanCopyright(
-    footerSettings.copyrightText ||
-    `© ${new Date().getFullYear()} ${storeInfo?.name || tenantSlug.toUpperCase()}. All rights reserved.`
-  );
+  const copyrightText = `© ${new Date().getFullYear()} ${storeInfo?.name || tenantSlug.toUpperCase()}. All rights reserved.`;
 
   const language = theme?.language || "en";
   const t = (key: TranslationKeys) => getTranslation(language, key);

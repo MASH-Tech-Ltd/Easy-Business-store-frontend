@@ -57,10 +57,7 @@ export default function Footer05({
   const socialLinks = footer.socialLinks || {};
   const contactInfo = footer.contactInfo || {};
   const policies = footer.policies || {};
-  const copyrightText = cleanCopyright(
-    footer.copyrightText ||
-    `© ${year} ${storeInfo?.name || "Minimal Store"}. All rights reserved.`
-  );
+  const copyrightText = `© ${year} ${storeInfo?.name || "Minimal Store"}. All rights reserved.`;
   return (
     <footer className="bg-white border-t border-gray-100 mt-auto pt-20 pb-10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">

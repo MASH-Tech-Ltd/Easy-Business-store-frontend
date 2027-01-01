@@ -21,10 +21,7 @@ export default function Footer04({
   const socialLinks = footer.socialLinks || {};
   const contactInfo = footer.contactInfo || {};
   const policies = footer.policies || {};
-  const copyrightText = cleanCopyright(
-    footer.copyrightText ||
-    `© ${year} ${storeInfo?.name || "Store"}. All rights reserved.`
-  );
+  const copyrightText = `© ${year} ${storeInfo?.name || "Store"}. All rights reserved.`;
 
   return (
     <footer className="bg-white border-t border-gray-100 mt-auto">

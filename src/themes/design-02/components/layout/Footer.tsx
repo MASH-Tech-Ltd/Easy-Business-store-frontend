@@ -18,10 +18,7 @@ export default function Footer({
   const socialLinks = footer.socialLinks || {};
   const contactInfo = footer.contactInfo || {};
   const policies = footer.policies || {};
-  const copyrightText = cleanCopyright(
-    footer.copyrightText ||
-    `© ${year} ${storeInfo?.name || "Minimal Store"}. All rights reserved.`
-  );
+  const copyrightText = `© ${year} ${storeInfo?.name || "Minimal Store"}. All rights reserved.`;
 
   return (
     <footer className="py-12 sm:py-16 bg-gray-50 text-gray-900 border-t border-gray-100 mt-auto">

@@ -16,9 +16,7 @@ export default function Footer03({
   const t = (key: any) => getTranslation(language, key);
   const year = new Date().getFullYear();
   const footer = theme?.footer;
-  const copyrightText = cleanCopyright(
-    footer?.copyrightText || `© ${year} ${storeInfo?.name || "Premium Store"}`
-  );
+  const copyrightText = `© ${year} ${storeInfo?.name || "Premium Store"}. All rights reserved.`;
 
   return (
     <footer className="bg-black border-t border-white/10 mt-auto text-white font-mono">
