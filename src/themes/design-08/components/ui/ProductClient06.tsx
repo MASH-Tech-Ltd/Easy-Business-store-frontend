@@ -6,6 +6,7 @@ import { ShoppingBag, Star, Check, ZoomIn } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import { getTranslation } from '@/utils/translations';
+import { getContrastTextColor } from '@/utils/themeLabels';
 import {
   getProductMainImageUrl,
   getOptimizedImageUrl,
@@ -422,7 +423,10 @@ export default function ProductClient06({
             </span>
           )}
 
-          <h1 className="font-heading text-[19px] sm:text-[23px] md:text-[26px] lg:text-[30px] font-bold text-gray-900 tracking-tight mb-2 break-words">
+          <h1
+            style={theme?.titleColor ? { color: theme.titleColor } : undefined}
+            className="font-heading text-[19px] sm:text-[23px] md:text-[26px] lg:text-[30px] font-bold text-gray-900 tracking-tight mb-2 break-words"
+          >
             {product?.title || product?.name}
           </h1>
 
@@ -459,7 +463,10 @@ export default function ProductClient06({
 
           {/* Price Block */}
           <div className="flex items-baseline gap-3 mb-5 pb-4 border-b border-gray-100 flex-wrap">
-            <span className="font-bold text-[20px] sm:text-[24px] md:text-[26px] text-gray-900">
+            <span
+              style={theme?.priceColor || theme?.primaryColor ? { color: theme?.priceColor || theme?.primaryColor } : undefined}
+              className="font-bold text-[20px] sm:text-[24px] md:text-[26px] text-gray-900"
+            >
               {theme?.currencySymbol || '৳'}{' '}{basePrice.toLocaleString()}
             </span>
             {hasDiscount && (
@@ -468,7 +475,15 @@ export default function ProductClient06({
               </span>
             )}
             {hasDiscount && (
-              <span className="text-[15px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+              <span
+                style={{
+                  backgroundColor: theme?.discountBadgeColor || '#ecfdf5',
+                  color: theme?.discountBadgeColor
+                    ? getContrastTextColor(theme.discountBadgeColor, theme?.discountBadgeTextColor || '#ffffff')
+                    : '#059669',
+                }}
+                className="text-[13px] sm:text-[14px] font-bold px-2.5 py-1 rounded-full"
+              >
                 {language === 'bn'
                   ? `সাশ্রয় ${theme?.currencySymbol || '৳'} ${(originalPrice - basePrice).toLocaleString()} (${savePercent}%)`
                   : `Save ${theme?.currencySymbol || '৳'} ${(originalPrice - basePrice).toLocaleString()} (${savePercent}%)`}
@@ -641,16 +656,27 @@ export default function ProductClient06({
                 disabled={!inStock}
                 style={
                   inStock
-                    ? {
-                        borderColor: theme?.buttonColors?.addToCart || theme?.primaryColor || '#ea580c',
-                        color: theme?.buttonColors?.addToCart || theme?.primaryColor || '#ea580c',
-                      }
+                    ? theme?.buttonColors?.addToCart
+                      ? {
+                          backgroundColor: theme.buttonColors.addToCart,
+                          borderColor: theme.buttonColors.addToCart,
+                          color: getContrastTextColor(
+                            theme.buttonColors.addToCart,
+                            theme?.buttonColors?.addToCartText || theme?.primaryTextColor
+                          ),
+                        }
+                      : {
+                          borderColor: theme?.primaryColor || '#ea580c',
+                          color: theme?.primaryColor || '#ea580c',
+                        }
                     : {}
                 }
                 className={`w-full py-2.5 sm:py-3 px-3 sm:px-5 rounded-lg font-semibold text-[13px] sm:text-[14px] transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer border-2 ${
                   !inStock
                     ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed'
-                    : 'bg-white hover:bg-slate-50'
+                    : theme?.buttonColors?.addToCart
+                      ? 'hover:opacity-90'
+                      : 'bg-white hover:bg-slate-50'
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -663,7 +689,13 @@ export default function ProductClient06({
                 disabled={!inStock}
                 style={
                   inStock
-                    ? { backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#ea580c' }
+                    ? {
+                        backgroundColor: theme?.buttonColors?.buyNow || theme?.primaryColor || '#ea580c',
+                        color: getContrastTextColor(
+                          theme?.buttonColors?.buyNow || theme?.primaryColor || '#ea580c',
+                          theme?.buttonColors?.buyNowText || theme?.primaryTextColor
+                        ),
+                      }
                     : {}
                 }
                 className={`w-full py-2.5 sm:py-3 px-3 sm:px-5 rounded-lg font-semibold text-[13px] sm:text-[14px] transition-all duration-200 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer ${

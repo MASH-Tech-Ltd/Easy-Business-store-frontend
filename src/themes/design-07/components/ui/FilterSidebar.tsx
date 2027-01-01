@@ -63,7 +63,7 @@ export default function FilterSidebar06({
       <div className="flex items-center justify-between pb-4 border-b border-gray-100">
         <h3 className="font-semibold text-gray-900 flex items-center gap-2">
           <Filter className="w-4 h-4 text-gray-500" />
-          Filter Collection
+          {theme?.language === 'bn' ? 'ফিল্টার করুন' : 'Filter Collection'}
         </h3>
         {hasActiveFilters && (
           <button
@@ -72,7 +72,7 @@ export default function FilterSidebar06({
             className="text-xs font-medium text-gray-400 hover:text-black flex items-center gap-1 transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
-            Reset
+            {theme?.language === 'bn' ? 'রিসেট' : 'Reset'}
           </button>
         )}
       </div>
@@ -80,7 +80,7 @@ export default function FilterSidebar06({
       <form onSubmit={applyFilters} className="space-y-6">
         {/* Availability */}
         <div>
-          <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-3">Availability</label>
+          <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-3">{theme?.language === 'bn' ? 'স্টক অবস্থা' : 'Availability'}</label>
           <label className="flex items-center gap-2.5 cursor-pointer text-sm text-gray-700 select-none">
             <input
               type="checkbox"
@@ -88,14 +88,14 @@ export default function FilterSidebar06({
               onChange={(e) => setInStock(e.target.checked)}
               className="w-4 h-4 rounded border-gray-300 text-black focus:ring-black accent-black"
             />
-            <span>In Stock Only</span>
+            <span>{theme?.language === 'bn' ? 'শুধুমাত্র স্টকে থাকা পণ্য' : 'In Stock Only'}</span>
           </label>
         </div>
 
         {/* Price Range */}
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-3">
-            Price Range ({theme?.currencySymbol || '৳'})
+            {theme?.language === 'bn' ? 'মূল্য পরিসীমা' : 'Price Range'} ({theme?.currencySymbol || '৳'})
           </label>
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -141,7 +141,7 @@ export default function FilterSidebar06({
           type="submit"
           className="w-full py-2.5 bg-black hover:bg-gray-800 text-white rounded-full text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer"
         >
-          Apply Filters
+          {theme?.language === 'bn' ? 'ফিল্টার প্রয়োগ করুন' : 'Apply Filters'}
         </button>
       </form>
     </div>

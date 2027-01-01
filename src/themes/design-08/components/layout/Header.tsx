@@ -50,7 +50,7 @@ export default async function Header08({ storeInfo }: { storeInfo?: any }) {
             href="/track-order"
             prefetch={false}
             aria-label={isBn ? 'অর্ডার ট্র্যাক' : 'Track Order'}
-            className="hidden sm:flex flex-row items-center gap-1.5 text-slate-700 hover:text-orange-600 transition-colors px-2 py-1.5 rounded-lg hover:bg-slate-50"
+            className="hidden sm:flex flex-row items-center gap-1.5 text-slate-700 hover:text-slate-950 transition-colors px-2 py-1.5 rounded-lg hover:bg-slate-50"
           >
             <Truck className="w-5 h-5 sm:w-[21px] sm:h-[21px] shrink-0" strokeWidth={1.85} />
             <span className="text-[12px] sm:text-[13px] font-semibold whitespace-nowrap">

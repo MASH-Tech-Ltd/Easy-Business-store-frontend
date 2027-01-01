@@ -46,7 +46,8 @@ export default function CheckoutClient06({
   theme?: any;
   storeInfo?: any;
 }) {
-  const language = storeInfo?.language || 'en';
+  const language = theme?.language || storeInfo?.language || 'bn';
+  const isBn = language === 'bn';
   const t = (key: any) => getTranslation(language || 'en', key);
 
   const {
@@ -326,7 +327,7 @@ export default function CheckoutClient06({
             href="/"
             className="bg-gray-100 text-gray-800 px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-colors"
           >
-            Return to Home
+            {isBn ? 'হোমে ফিরে যান' : 'Return to Home'}
           </Link>
         </div>
       </div>
@@ -337,7 +338,7 @@ export default function CheckoutClient06({
     <div className="flex-1 bg-white py-5 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-12">
         <h1 className="font-heading text-xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-12 tracking-tight leading-snug">
-          Checkout
+          {isBn ? 'চেকআউট' : 'Checkout'}
         </h1>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14">
@@ -345,12 +346,12 @@ export default function CheckoutClient06({
           <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-8 border border-gray-100 shadow-xs space-y-4 sm:space-y-6">
               <h2 className="font-heading text-base sm:text-xl font-bold text-gray-900 pb-2 sm:pb-3 border-b border-gray-200 leading-snug">
-                1. Delivery Details
+                {isBn ? '১. ডেলিভারির তথ্য' : '1. Delivery Details'}
               </h2>
 
               <div>
                 <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                  Full Name *
+                  {isBn ? 'পুরো নাম *' : 'Full Name *'}
                 </label>
                 <input
                   type="text"
@@ -368,7 +369,7 @@ export default function CheckoutClient06({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                    Mobile Phone Number *
+                    {isBn ? 'মোবাইল নম্বর *' : 'Mobile Phone Number *'}
                   </label>
                   <input
                     type="tel"
@@ -385,7 +386,7 @@ export default function CheckoutClient06({
 
                 <div>
                   <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                    Email Address (Optional)
+                    {isBn ? 'ইমেইল (ঐচ্ছিক)' : 'Email Address (Optional)'}
                   </label>
                   <input
                     type="email"
@@ -404,7 +405,7 @@ export default function CheckoutClient06({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                    Division *
+                    {isBn ? 'বিভাগ *' : 'Division *'}
                   </label>
                   <select
                     value={division}
@@ -419,7 +420,7 @@ export default function CheckoutClient06({
 
                 <div>
                   <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                    District *
+                    {isBn ? 'জেলা *' : 'District *'}
                   </label>
                   <select
                     value={district}
@@ -427,7 +428,7 @@ export default function CheckoutClient06({
                     required
                     className="w-full px-3 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black cursor-pointer"
                   >
-                    <option value="">Select District</option>
+                    <option value="">{isBn ? 'জেলা নির্বাচন করুন' : 'Select District'}</option>
                     {districtsList.map((d) => (
                       <option key={d.district} value={d.district}>{d.district}</option>
                     ))}
@@ -439,7 +440,7 @@ export default function CheckoutClient06({
 
                 <div>
                   <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1 sm:mb-1.5 leading-tight">
-                    Thana / Upazila *
+                    {isBn ? 'থানা / উপজেলা *' : 'Thana / Upazila *'}
                   </label>
                   <select
                     value={upazila}
@@ -448,7 +449,7 @@ export default function CheckoutClient06({
                     disabled={!district}
                     className="w-full px-3 py-2 sm:py-2.5 bg-white border border-gray-200 rounded-xl text-xs sm:text-sm leading-snug focus:outline-none focus:border-black cursor-pointer disabled:bg-gray-100"
                   >
-                    <option value="">Select Thana</option>
+                    <option value="">{isBn ? 'থানা নির্বাচন করুন' : 'Select Thana'}</option>
                     {upazilasList.map((u) => (
                       <option key={u} value={u}>{u}</option>
                     ))}
@@ -461,7 +462,7 @@ export default function CheckoutClient06({
 
               <div>
                 <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-1.5">
-                  Detailed Address (House, Road, Area) *
+                  {isBn ? 'বিস্তারিত ঠিকানা (বাসা, রোড, এলাকা) *' : 'Detailed Address (House, Road, Area) *'}
                 </label>
                 <textarea
                   required
@@ -480,13 +481,13 @@ export default function CheckoutClient06({
             {/* Payment Method */}
             <div className="bg-[#FAFAFA] rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-4">
               <h2 className="font-heading text-xl font-bold text-gray-900 pb-3 border-b border-gray-200">
-                2. Payment Method
+                {isBn ? '২. পেমেন্ট পদ্ধতি' : '2. Payment Method'}
               </h2>
               <div className="border-2 border-black rounded-xl p-4 bg-white flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-5 h-5 rounded-full border-4 border-black flex items-center justify-center" />
                   <div>
-                    <h4 className="font-bold text-xs sm:text-sm text-gray-900">Cash on Delivery (COD)</h4>
+                    <h4 className="font-bold text-xs sm:text-sm text-gray-900">{isBn ? 'ক্যাশ অন ডেলিভারি (COD)' : 'Cash on Delivery (COD)'}</h4>
                     <p className="text-xs text-gray-500">Pay cash upon receiving your boutique parcel.</p>
                   </div>
                 </div>
@@ -499,7 +500,7 @@ export default function CheckoutClient06({
           <div className="lg:col-span-5">
             <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-8 border border-gray-100 shadow-xs space-y-4 sm:space-y-6 sticky top-28">
               <h3 className="font-heading text-sm sm:text-lg font-bold text-gray-900 pb-2.5 sm:pb-3 border-b border-gray-200 leading-snug">
-                Order Review ({items.length} items)
+                {isBn ? `অর্ডার রিভিউ (${items.length} টি পণ্য)` : `Order Review (${items.length} items)`}
               </h3>
 
               {/* Items preview */}
@@ -523,7 +524,7 @@ export default function CheckoutClient06({
                         </p>
                       )}
                       <p className="text-xs text-gray-600 mt-0.5">
-                        Qty: {it.quantity} × {theme?.currencySymbol || '৳'} {it.price.toLocaleString()}
+                        {isBn ? 'পরিমাণ:' : 'Qty:'} {it.quantity} × {theme?.currencySymbol || '৳'} {it.price.toLocaleString()}
                       </p>
                     </div>
                     <span className="text-xs font-bold text-gray-900">
@@ -549,7 +550,7 @@ export default function CheckoutClient06({
               {/* Price Calculations */}
               <div className="space-y-2.5 pt-4 border-t border-gray-200 text-xs sm:text-sm text-gray-600">
                 <div className="flex justify-between">
-                  <span>Subtotal</span>
+                  <span>{isBn ? 'সাবটোটাল' : 'Subtotal'}</span>
                   <span className="font-semibold text-gray-900">
                     {theme?.currencySymbol || '৳'}{' '}{subtotal.toLocaleString()}
                   </span>
@@ -573,7 +574,7 @@ export default function CheckoutClient06({
                   </span>
                 </div>
                 <div className="flex justify-between pt-3 border-t border-gray-200 text-sm sm:text-base font-bold text-gray-900">
-                  <span>Total Amount</span>
+                  <span>{isBn ? 'সর্বমোট' : 'Total Amount'}</span>
                   <span className="text-base sm:text-xl">
                     {theme?.currencySymbol || '৳'}{' '}{total.toLocaleString()}
                   </span>
@@ -585,12 +586,12 @@ export default function CheckoutClient06({
                 disabled={isProcessing}
                 className="w-full py-2.5 sm:py-4 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                {isProcessing ? 'Processing Order...' : 'Confirm Order (Cash on Delivery)'}
+                {isProcessing ? (isBn ? 'অর্ডার প্রসেস হচ্ছে...' : 'Processing Order...') : (isBn ? 'অর্ডার নিশ্চিত করুন (ক্যাশ অন ডেলিভারি)' : 'Confirm Order (Cash on Delivery)')}
               </button>
 
               <div className="flex items-center justify-center gap-2 text-xs text-gray-500 pt-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>SSL Secured & Verified Cash on Delivery</span>
+                <span>{isBn ? 'নিরাপদ ও যাচাইকৃত ক্যাশ অন ডেলিভারি' : 'SSL Secured & Verified Cash on Delivery'}</span>
               </div>
             </div>
           </div>

@@ -9,7 +9,8 @@ import { getCartThumbnailUrl } from '@/utils/imageOptimizer';
 import { getContrastTextColor } from '@/utils/themeLabels';
 
 export default function CartClient06({ theme }: { theme?: any }) {
-  const language = theme?.language || 'en';
+  const language = theme?.language || 'bn';
+  const isBn = language === 'bn';
   const t = (key: any) => getTranslation(language || 'en', key);
 
   const { cartItems: items, updateQuantity, removeFromCart, totalPrice: subtotal } = useCart();
@@ -24,9 +25,9 @@ export default function CartClient06({ theme }: { theme?: any }) {
         <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-6 border border-gray-100">
           <ShoppingBag className="w-8 h-8 text-gray-400" />
         </div>
-        <h2 className="font-heading text-3xl font-bold text-gray-900 mb-3 tracking-tight">Your Cart is Empty</h2>
+        <h2 className="font-heading text-3xl font-bold text-gray-900 mb-3 tracking-tight">{isBn ? 'আপনার কার্ট খালি' : 'Your Cart is Empty'}</h2>
         <p className="text-gray-500 text-xs sm:text-sm max-w-sm mx-auto mb-8 leading-relaxed">
-          Looks like you haven&apos;t added any modest couture pieces yet. Discover our curated catalog.
+          {isBn ? 'এখনও কোনো পণ্য কার্টে যোগ করা হয়নি। আমাদের কালেকশন ঘুরে দেখুন।' : "Looks like you haven't added any items yet. Discover our curated catalog."}
         </p>
         <Link
           prefetch={false}
@@ -34,7 +35,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
           style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
           className="text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-90 transition-all shadow-md"
         >
-          Explore Collection
+          {isBn ? 'পণ্য দেখুন' : 'Explore Collection'}
         </Link>
       </div>
     );
@@ -44,16 +45,16 @@ export default function CartClient06({ theme }: { theme?: any }) {
     <div className="flex-1 bg-white py-5 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-12">
         <h1 className="font-heading text-xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-12 tracking-tight leading-snug">
-          Shopping Bag ({items.length})
+          {isBn ? `শপিং কার্ট (${items.length})` : `Shopping Bag (${items.length})`}
         </h1>
 
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 lg:gap-14">
           {/* Items Table */}
           <div className="flex-1">
             <div className="hidden md:grid grid-cols-12 gap-4 text-xs font-bold text-gray-400 uppercase tracking-widest pb-4 border-b border-gray-100 mb-6">
-              <div className="col-span-6">Product</div>
-              <div className="col-span-3 text-center">Quantity</div>
-              <div className="col-span-3 text-right">Total</div>
+              <div className="col-span-6">{isBn ? 'পণ্য' : 'Product'}</div>
+              <div className="col-span-3 text-center">{isBn ? 'পরিমাণ' : 'Quantity'}</div>
+              <div className="col-span-3 text-right">{isBn ? 'মোট' : 'Total'}</div>
             </div>
 
             <div className="divide-y divide-gray-100">
@@ -144,22 +145,22 @@ export default function CartClient06({ theme }: { theme?: any }) {
             </div>
           </div>
 
-          {/* Order Summary Sidebar */}
+          {/* {isBn ? 'অর্ডার সারাংশ' : 'Order Summary'} Sidebar */}
           <div className="w-full lg:w-80 shrink-0">
             <div className="bg-[#FAFAFA] rounded-2xl p-4 sm:p-6 border border-gray-100 shadow-xs space-y-3 sm:space-y-4">
               <h3 className="font-heading text-sm sm:text-lg font-bold text-gray-900 pb-2.5 sm:pb-3 border-b border-gray-200 leading-snug">
-                Order Summary
+                {isBn ? 'অর্ডার সারাংশ' : 'Order Summary'}
               </h3>
 
               <div className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-gray-600 leading-snug">
                 <div className="flex justify-between">
-                  <span>Subtotal</span>
+                  <span>{isBn ? 'সাবটোটাল' : 'Subtotal'}</span>
                   <span className="font-semibold text-gray-900">
                     {theme?.currencySymbol || '৳'}{' '}{subtotal.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Estimated Shipping</span>
+                  <span>{isBn ? 'আনুমানিক ডেলিভারি চার্জ' : 'Estimated Shipping'}</span>
                   <span className="font-semibold text-gray-900">
                     {shippingEstimate > 0 ? `${theme?.currencySymbol || '৳'} ${shippingEstimate.toLocaleString()}` : 'Free'}
                   </span>
@@ -167,7 +168,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
               </div>
 
               <div className="pt-3 sm:pt-4 border-t border-gray-200 flex justify-between items-baseline">
-                <span className="font-bold text-sm sm:text-base text-gray-900">Total</span>
+                <span className="font-bold text-sm sm:text-base text-gray-900">{isBn ? 'সর্বমোট' : 'Total'}</span>
                 <span style={{ color: theme?.priceColor || theme?.primaryColor || '#111827' }} className="font-bold text-base sm:text-xl text-gray-900">
                   {theme?.currencySymbol || '৳'}{' '}{total.toLocaleString()}
                 </span>
@@ -179,7 +180,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
                 style={{ backgroundColor: theme?.primaryColor || '#111827', color: getContrastTextColor(theme?.primaryColor || '#111827', theme?.primaryTextColor) }}
                 className="w-full py-2.5 sm:py-4 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm mt-3 sm:mt-4 cursor-pointer"
               >
-                <span>Proceed to Checkout</span>
+                <span>{isBn ? 'চেকআউট করুন' : 'Proceed to Checkout'}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -189,7 +190,7 @@ export default function CartClient06({ theme }: { theme?: any }) {
                   href="/products"
                   className="text-xs text-gray-500 hover:text-black underline transition-colors"
                 >
-                  Continue Shopping
+                  {isBn ? 'কেনাকাটা চালিয়ে যান' : 'Continue Shopping'}
                 </Link>
               </div>
             </div>

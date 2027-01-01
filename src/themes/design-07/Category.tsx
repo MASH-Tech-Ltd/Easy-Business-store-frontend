@@ -1,4 +1,6 @@
 import { storefrontFetch } from '../../utils/storefrontFetch';
+import { getStoreInfo, getTheme } from '@/core/api/store';
+import { getCategories } from '@/core/api/category';
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import FilterSidebar06 from './components/ui/FilterSidebar';
@@ -21,15 +23,13 @@ export default async function CategoryPage06({ params, searchParams }: any) {
   const headersList = await headers();
   const tenantSlug = headersList.get('x-tenant-slug') || 'main';
 
-  const [storeInfoRes, themeRes, categoriesRes] = await Promise.all([
-    storefrontFetch(`${process.env.NEXT_PUBLIC_API_URL}/storefront/${tenantSlug}/info`, { next: { revalidate: 60 } }),
-    storefrontFetch(`${process.env.NEXT_PUBLIC_API_URL}/storefront/${tenantSlug}/theme`, { next: { revalidate: 60 } }),
-    storefrontFetch(`${process.env.NEXT_PUBLIC_API_URL}/storefront/${tenantSlug}/categories`, { next: { revalidate: 60 } }),
+  const [storeInfo, theme, categoriesDataRaw] = await Promise.all([
+    getStoreInfo(tenantSlug),
+    getTheme(tenantSlug),
+    getCategories(tenantSlug),
   ]);
-
-  const storeInfo = storeInfoRes.ok ? (await storeInfoRes.json()).data : null;
-  const theme = themeRes.ok ? (await themeRes.json()).data : null;
-  const categoriesData = categoriesRes.ok ? (await categoriesRes.json()).data || [] : [];
+  const categoriesData = Array.isArray(categoriesDataRaw) ? categoriesDataRaw : [];
+  const isBn = theme?.language === 'bn';
 
   const categoryData = categoriesData.find(
     (c: any) => c.slug === categoryId || c._id === categoryId
@@ -70,7 +70,7 @@ export default async function CategoryPage06({ params, searchParams }: any) {
   // Extract available brands
   const brands = Array.from(new Set(products.map((p: any) => p.brand).filter(Boolean))) as string[];
 
-  const categoryName = categoryData?.name || 'Collection';
+  const categoryName = categoryData?.name || (isBn ? 'কালেকশন' : 'Collection');
 
   return (
     <div className="min-h-screen bg-white font-sans flex flex-col text-gray-900">
@@ -79,8 +79,8 @@ export default async function CategoryPage06({ params, searchParams }: any) {
       <PageTopHeader
         title={categoryName}
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Categories', href: '/categories' },
+          { label: isBn ? 'হোম' : 'Home', href: '/' },
+          { label: isBn ? 'ক্যাটাগরি' : 'Categories', href: '/categories' },
           { label: categoryName },
         ]}
       />
@@ -117,15 +117,15 @@ export default async function CategoryPage06({ params, searchParams }: any) {
           <div className="flex-1 min-w-0">
             {products.length === 0 ? (
               <div className="py-24 text-center bg-gray-50 rounded-2xl p-8">
-                <h3 className="font-heading text-xl font-bold text-gray-900 mb-2">No products found</h3>
+                <h3 className="font-heading text-xl font-bold text-gray-900 mb-2">{isBn ? 'কোনো পণ্য পাওয়া যায়নি' : 'No products found'}</h3>
                 <p className="text-gray-500 text-sm mb-6">
-                  Try adjusting your filters or search criteria.
+                  {isBn ? 'ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।' : 'Try adjusting your filters or search criteria.'}
                 </p>
                 <Link
                   href={`/category/${categoryId}`}
                   className="inline-block px-6 py-2.5 bg-black text-white text-xs font-semibold rounded-full hover:bg-gray-800 transition-colors"
                 >
-                  Clear Filters
+                  {isBn ? 'ফিল্টার রিসেট করুন' : 'Clear Filters'}
                 </Link>
               </div>
             ) : isListView ? (

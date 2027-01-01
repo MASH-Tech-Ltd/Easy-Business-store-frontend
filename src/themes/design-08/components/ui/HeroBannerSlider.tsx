@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { getBannerImageUrl } from '@/utils/imageOptimizer';
+import { getContrastTextColor } from '@/utils/themeLabels';
 
 interface HeroBannerSliderProps {
   banner?: {
@@ -14,7 +15,7 @@ interface HeroBannerSliderProps {
     description?: string;
     buttonText?: string;
     buttonLink?: string;
-    showOverlay?: boolean;
+    showBannerContent?: boolean;
   };
   theme?: any;
 }
@@ -75,7 +76,8 @@ export default function HeroBannerSlider08({ banner, theme }: HeroBannerSliderPr
     }));
   }, [mainImages, banner]);
 
-  const showOverlay = banner?.showOverlay !== false;
+  const showOverlay = banner?.showBannerContent !== false;
+  const ctaText = getContrastTextColor(accentColor, theme?.primaryTextColor);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % slides.length);
@@ -141,20 +143,20 @@ export default function HeroBannerSlider08({ banner, theme }: HeroBannerSliderPr
           ))}
 
           {hasTextContent && (
-            <div className="relative z-20 h-full flex items-center px-5 sm:px-8 lg:px-12">
+            <div className="relative z-20 h-full flex items-center px-4 sm:px-8 lg:px-12">
               <div className="max-w-lg text-white">
                 {currentSlide.subtitle && (
-                  <span className="inline-block text-[13px] sm:text-[15px] font-bold uppercase tracking-wider text-orange-300 mb-1.5 sm:mb-2">
+                  <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-200 mb-1 sm:mb-2">
                     {currentSlide.subtitle}
                   </span>
                 )}
                 {currentSlide.title && (
-                  <h1 className="font-heading text-[21px] sm:text-[33px] lg:text-[39px] font-extrabold leading-tight mb-2 sm:mb-3">
+                  <h1 className="font-heading text-base sm:text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight mb-1.5 sm:mb-3 line-clamp-2">
                     {currentSlide.title}
                   </h1>
                 )}
                 {currentSlide.description && (
-                  <p className="text-[15px] sm:text-[17px] text-slate-200 line-clamp-2 mb-3 sm:mb-5">
+                  <p className="text-[11px] sm:text-sm text-slate-200 line-clamp-2 mb-2.5 sm:mb-5">
                     {currentSlide.description}
                   </p>
                 )}
@@ -162,8 +164,8 @@ export default function HeroBannerSlider08({ banner, theme }: HeroBannerSliderPr
                   <Link
                     href={currentSlide.link}
                     prefetch={false}
-                    style={{ backgroundColor: accentColor }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-[15px] sm:text-[17px] font-bold text-white shadow-sm hover:opacity-90 transition-opacity"
+                    style={{ backgroundColor: accentColor, color: ctaText }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-lg text-[11px] sm:text-sm font-bold shadow-sm hover:opacity-90 transition-opacity"
                   >
                     <span>{currentSlide.buttonText}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -19,10 +19,10 @@ export default function HeaderCartIcon08({
       prefetch={false}
       href="/cart"
       aria-label={isBn ? 'কার্ট' : 'Shopping Cart'}
-      className="text-slate-800 hover:text-orange-600 transition-colors px-1.5 sm:px-2 py-1.5 rounded-lg hover:bg-slate-50 flex flex-row items-center gap-1.5 relative group cursor-pointer shrink-0"
+      className="text-slate-800 hover:text-slate-950 transition-colors px-1.5 sm:px-2 py-1.5 rounded-lg hover:bg-slate-50 flex flex-row items-center gap-1.5 relative group cursor-pointer shrink-0"
     >
       <ShoppingCart
-        className="w-5 h-5 sm:w-[22px] sm:h-[22px] text-slate-800 group-hover:text-orange-600 transition-colors shrink-0"
+        className="w-5 h-5 sm:w-[22px] sm:h-[22px] text-slate-800 group-hover:text-slate-950 transition-colors shrink-0"
         strokeWidth={2}
       />
       <span
